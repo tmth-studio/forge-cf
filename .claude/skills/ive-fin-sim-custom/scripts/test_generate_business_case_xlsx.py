@@ -4,7 +4,7 @@
 Builds the workbook from example-model.yaml, then evaluates every formula in it with the
 `formulas` package (an independent spreadsheet engine — not Excel, not this script) and
 compares the named cells with the Python model. If the two agree, the formulas in the
-workbook say what the model says. Also asserts the Check tab reads ALL CHECKS PASS.
+workbook say what the model says. Also asserts the Check tab reads all checks agree (RD-076: no verdict words).
 
     python3 test_generate_business_case_xlsx.py
 Prints one line: PASS or FAIL with the first mismatch.
@@ -100,7 +100,7 @@ def main():
         got = vals.get(cell_key(names[nm]))
         if got is None or abs(float(got) - float(exp)) > 1e-6 * max(1.0, abs(exp)):
             failures.append(f"{nm}: workbook {got!r} vs model {exp!r}")
-    for nm, exp in (("verdict", R["verdict"]), ("all_checks", "ALL CHECKS PASS")):
+    for nm, exp in (("verdict", gen.band_words(R["fmos"])), ("all_checks", "all checks agree")):
         got = vals.get(cell_key(names[nm]))
         if got != exp:
             failures.append(f"{nm}: workbook {got!r} vs model {exp!r}")
@@ -120,7 +120,7 @@ def main():
         for f_ in failures[1:]:
             print("       " + f_)
         sys.exit(1)
-    print(f"PASS — {len(expect)+2} named cells agree with the model; Check tab reads ALL CHECKS PASS; forecast balances over {len(R['forecast'])} years; FMOS {R['fmos']:.1%} {R['verdict']}")
+    print(f"PASS — {len(expect)+2} named cells agree with the model; Check tab reads all checks agree; forecast balances over {len(R['forecast'])} years; FMOS {R['fmos']:.1%} {R['verdict']}")
 
 
 
@@ -148,13 +148,13 @@ def test_v13_blocks():
     vals = evaluate(xlsx)
     fails = []
     g = lambda nm: vals.get(cell_key(names[nm]))  # noqa: E731
-    if g("verdict") != "FAIL":
-        fails.append(f"B8 should read FAIL on the ruled reading -0.40, got {g('verdict')!r}")
-    if g("verdict_central") != R["verdict"]:
-        fails.append(f"verdict_central {g('verdict_central')!r} vs {R['verdict']!r}")
+    if g("verdict") != "under 15%":
+        fails.append(f"B8 should read under 15% on the ruled reading -0.40, got {g('verdict')!r}")
+    if g("verdict_central") != gen.band_words(R["fmos"]):
+        fails.append(f"verdict_central {g('verdict_central')!r} vs {gen.band_words(R['fmos'])!r}")
     if abs(float(g("rd_cogs_rebuilt")) - cogs) > 1e-9:
         fails.append(f"live formula reading {g('rd_cogs_rebuilt')!r} vs {cogs!r}")
-    if g("readings_checks") != "ALL PASS":
+    if g("readings_checks") != "all agree":
         fails.append(f"reading checks {g('readings_checks')!r}")
     vals0 = {k: v["value"] for k, v in gen.collect_inputs(m).items()}
     Rc = gen.price_case_values(m, vals0, p2)
@@ -164,15 +164,15 @@ def test_v13_blocks():
         fails.append("price case revenue year 1 differs from the model at that fee")
     if abs(float(g("pc1_margin_of_safety")) - Rc["fmos"]) > 1e-9:
         fails.append("price case margin differs")
-    if g("all_checks") != "ALL CHECKS PASS":
+    if g("all_checks") != "all checks agree":
         fails.append("Check tab broke with the v1.3 blocks")
-    # the other direction: a file whose ruled reading passes reads PASS in B8
+    # the other direction: a file whose ruled reading is 25% or more reads that band in B8
     m["readings"]["items"][0]["from"]["path"] = "a.b.0"
     m["readings"]["items"][0].pop("from"); m["readings"]["items"][0]["value"] = 0.30
     xlsx2, _, _ = gen.build(m, tempfile.mkdtemp())
     names2 = {n: dn.attr_text for n, dn in load_workbook(xlsx2).defined_names.items()}
-    if evaluate(xlsx2).get(cell_key(names2["verdict"])) != "PASS":
-        fails.append("B8 should read PASS on a ruled reading of 0.30")
+    if evaluate(xlsx2).get(cell_key(names2["verdict"])) != "25% or more":
+        fails.append("B8 should read 25% or more on a ruled reading of 0.30")
     try:
         m["readings"]["items"].append({"name": "bad", "formula": "__import__('os')"})
         gen.build(m, tempfile.mkdtemp())

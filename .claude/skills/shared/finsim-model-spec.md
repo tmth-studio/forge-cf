@@ -1,4 +1,10 @@
-# Fin-sim model data file — specification (v1.3, 23 September 2026)
+# Fin-sim model data file — specification (v1.5, 11 November 2026)
+
+**v1.5 (11 November 2026, Head of R&D, RD-081, VA-192; object-after 13 November 2026 with the Head of Verification's countersignature):** a top-level `scale` block. The at-scale volume a year (units × transactions per unit per month × 12) must equal the market size times the share at scale. The market size is read from the venture's market model, where C2 states it for each customer group. The share at scale is argued at C4 (conversion among those reached) and C7 (reach through gateway partners). The builder prints the volume as a share of the market. It stops the run if that share is above 100%, if the market size is not the record's figure, or if the volume does not equal market size × share. A model dated on or after 13 November 2026 without the block is refused. An earlier model builds and prints a warning. Reason: a simulation ran on 20.6 million bookings a year with no market size behind it. Against the range then held for the market, that volume was between 10% and 760% of it (feedback log, 11 November 2026). The block sits at top level so no cell address or number moves. Every v1.4 file dated before 13 November 2026 is still valid.
+
+**Record figures (11 November 2026, Head of R&D, RD-082, RD-083, RD-086, VA-193; object-after 13 November 2026 with the Head of Verification's countersignature):** this spec governs the model file. The figures a challenge record prints from it are checked by `.claude/skills/shared/generators/check_record_sums.py --gate`. Each cost is a `COST LINE`, each printed result a `SUM` line, and each cost the text says is in a row an `IN COST LINE` claim. A result that does not recalculate fails the financial limb. No cell, block or number in this spec moves.
+
+**v1.4 (9 November 2026, Head of R&D, RD-076; no change to the data file):** the builder now marks and words the workbook itself. An input whose tier is 4 or blank, or whose source starts with "assumed" or "inferred", prints red on tab 1 in columns B to E. A cell off tab 1 that only repeats such an input prints red, and any number typed off tab 1 prints red. No cell carries a verdict word: tab 10 B8 shows the band (25% or more, 15% to 24%, under 15%) and says it is a reading, not a verdict; tab 19 and tab 20 say "agrees" or "differs" and "all checks agree". The scenario switch on tab 1 B4 takes a fourth value: 4 moves every input to its adverse end, so tab 10 B6 at B4 = 4 reproduces the worst-corner figure live, and a cell beside the worst corner says whether they agree. Scenarios 2 and 3 are all-low and all-high, not worst and best. Reason: the Head of Verification found the red marks and word changes were made by a separate step after the build, the worst corner was typed in with no live check, and B4 = 2 gave −30% against a worst corner of −90% on the the reference venture size-mix model (6 November 2026). No number in any built workbook changes; the check proves it on two models. Every v1.3 file is still valid.
 
 **v1.3 (23 September 2026, Venture Architect, the reference venture; object-after 25 September 2026 17:00 BST):** two optional blocks, `readings` and `price_cases`. With `readings.verdict_reading` set, the verdict cell on tab 10 (B8) reads that reading, not the central margin in B6; the central verdict moves to tab 20 as `verdict_central`. Reason: under VA-171 the verdict is taken on the pessimistic value, which the workbook's central model does not compute, and the the reference venture run-2 audit (NCR-194) found B8 reading the central value while the record ruled on another. New tabs are appended as 20 and 21, so no existing cell address moves. A file without either block builds exactly as before; the test proves it, and a second test proves both new blocks in both directions.
 
@@ -30,6 +36,16 @@ Test: `.claude/skills/ive-fin-sim-custom/scripts/test_generate_business_case_xls
 | `unit_population` | reachable population one operating unit serves. Number of units = reachable ÷ this, rounded up |
 | `penetration_steady_state` | share of the unit's viable population that becomes customers |
 | `transactions_per_customer_per_month` | frequency |
+
+### `scale` — the volume read from a market size (v1.5, VA-192)
+| key | meaning |
+|---|---|
+| `tam_model` | path to the venture's market model, relative to this file |
+| `segments` | the customer groups in that model the volume is drawn from |
+| `market_size` | `{value, unit, source}`. `value` equals the sum of the named groups' `market_size.count.value` in the market model, within 0.5% |
+| `share_at_scale` | TPM record `{value, low, high, tier, source}` plus `argued_at: {C4, C7}`, each naming the argument in that challenge's record. Above 0 and at or below 1 |
+
+The builder checks that the volume a year equals `market_size.value` × `share_at_scale.value`, within 1%. It writes the line "volume X a year = Y% of a market of Z" to the run output and the cell index.
 
 ### `products` — list, up to four (the Start Up Loans sales sheet holds four)
 `name` · `share_of_transactions` (shares sum to 1) · `price` (the interim price — the credible price from the value ceiling work, not the price clearing the target margin) · `cost_of_goods` per transaction.
@@ -71,14 +87,14 @@ Rules the forecast keeps, stated on the tabs: a cohort of units opens at the sta
 - `value` — a literal number or text.
 - `formula` — a live formula over other readings, written `{rd:name}`, and Master inputs, written `{in:key}` (for example `{in:product.0.cogs}`). Only `+ - * /` and brackets are allowed.
 
-An item may carry `check_against` (`rd:name` or `in:key`) and `check_tolerance`; column G then reads PASS or FAIL, and `readings_checks` reads ALL PASS when every check passes. `owner` names a role, never a person. Tier 4 readings print red. Each item is named `rd_<name>` and listed in the cell index.
+An item may carry `check_against` (`rd:name` or `in:key`) and `check_tolerance`; column G then reads "agrees" or "differs", and `readings_checks` reads "all agree" when every check agrees (v1.4). `owner` names a role, never a person. Tier 4 readings print red. Each item is named `rd_<name>` and listed in the cell index.
 
 ### `price_cases` — optional, the forecast at other fees (v1.3)
 A list of `{price, label, status}`. For each case the builder scales every product price so revenue per transaction equals `price`, holds every other input at its base value, and writes the forecast statements by year (revenue, operating profit, profit after tax, closing cash, net assets), the central margin of safety and the lowest closing cash on tab 21. They are values computed by the builder, labelled as not live; the prices on tab 1 drive every other tab. The first block on tab 21 is the tab 1 price, linked live. Names: `pc<N>_revenue_year_<Y>`, `pc<N>_operating_profit_year_<Y>`, `pc<N>_profit_after_tax_year_<Y>`, `pc<N>_closing_cash_year_<Y>`, `pc<N>_net_assets_year_<Y>`, `pc<N>_<measure>_total`, `pc<N>_margin_of_safety`, `pc<N>_lowest_closing_cash`, with N counting from 1.
 
 ## What the builder computes (so the file need not)
 
-Number of units · customer base · transactions · revenue and cost of goods by product · hours, headcount and cost by role · depreciation · running cost · working capital · start-up charge · investment return · tax · head-office total and its allocation per unit · whole cost per unit and per transaction · interim price · margin of safety = (price − cost) ÷ cost · verdict against the registry gates (25% pass, 15% borderline) · price clearing the target margin = cost × (1 + target) · that price by product (same uplift) · one-at-a-time sensitivity and the binding input · worst-corner margin · unit and venture profit and loss · year-one sales, cash flow and the stress test · the roll-out, the loan schedule and asset replacement by year · the forecast profit and loss, cash flow and balance sheet by year · the Check tab.
+Number of units · customer base · transactions · revenue and cost of goods by product · hours, headcount and cost by role · depreciation · running cost · working capital · start-up charge · investment return · tax · head-office total and its allocation per unit · whole cost per unit and per transaction · interim price · margin of safety = (price − cost) ÷ cost · band against the registry gates (25% or more, 15% to 24%, under 15%; a reading, not a verdict, v1.4) · price clearing the target margin = cost × (1 + target) · that price by product (same uplift) · one-at-a-time sensitivity and the binding input · worst-corner margin · unit and venture profit and loss · year-one sales, cash flow and the stress test · the roll-out, the loan schedule and asset replacement by year · the forecast profit and loss, cash flow and balance sheet by year · the Check tab.
 
 ## Where the numbers come from
 

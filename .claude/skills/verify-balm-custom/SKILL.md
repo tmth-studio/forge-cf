@@ -66,6 +66,10 @@ If no transcription file exists: ask the user for the design decisions they want
 
 ---
 
+## R1 form space (VA-185; Head of Verification, 7 November 2026)
+
+R1 is complete only with the `FORM SPACE` block, exit 0 from `balm-challenge-1-custom/scripts/check_form_space.py`, a `form_space:` line in each gate verdict, and the `FORM SPACE READ` block in item 31 of `run-verification-standard.md`. Compare the maps of tested rows: where all keep one map after three loop-backs, confirm from the record that the list was regenerated. A record from before 7 November 2026 stands as written, and takes the block in a new dated file before it can pass this.
+
 ## Step 1 — Assess each challenge
 
 Work through all ten challenges in order. For each, assess every named sub-requirement against the completeness criteria below. Assign one of three statuses:

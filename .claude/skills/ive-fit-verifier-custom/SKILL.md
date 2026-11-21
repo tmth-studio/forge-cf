@@ -15,7 +15,7 @@ Do not include value claims or cost assumptions from mechanisms not yet establis
 
 ## Moving a design to engineering: an IVE pass (Tom, 6 November 2026)
 
-Tom: "lets stick to ours", then "Yes, IVE pass". The test is item 30 of the run verification standard, v0.5 (`04-Projects/TMTH_Venture_Studio/Forge/WS1/run-verification-standard.md`). This section does not change the challenge gates below.
+Tom: "lets stick to ours", then "Yes, IVE pass". The test is item 30 of the run verification standard, v0.6, where desk figures earn at best "provisional" and "verified" needs the deciding inputs measured (`04-Projects/TMTH_Venture_Studio/Forge/WS1/run-verification-standard.md`). This section does not change the challenge gates below.
 
 **Item 30 reads two margins at the all-worst case, volume included. Both must be 25 per cent or more, and a borderline is a fail:**
 - fit margin at each challenge: price ceiling ÷ cost floor − 1
@@ -23,7 +23,7 @@ Tom: "lets stick to ours", then "Yes, IVE pass". The test is item 30 of the run 
 
 **Who decides:** this skill prints the readings. The Head of Verification gives the verdict. A PASS in Step 6 of this skill is a gate label, not an IVE pass.
 
-**The other two gates:** 25% per requirement, with its 15–24 and under-15 bands, decides whether design continues. 60% at Phase II, with its 25–59 and under-25 bands, decides Phase II capital. All-worst margins print at each challenge and decide only at item 30.
+**The other two gates:** 25% per requirement, with its 15–24 and under-15 bands, is printed at each challenge as a warning and does not stop the run (Tom, 9 November 2026: "Just optimise for creating something that passes all challenges"; the run stops at C10, where item 30 decides). A low reading tells the later challenges what they must close. 60% at Phase II, with its 25–59 and under-25 bands, decides Phase II capital. All-worst margins print at each challenge and decide only at item 30.
 
 **Not IVE marks, not read for a verdict (standard, line 86):** margin 50, customer return 50 or 300, 2.25 and 6, the money-at-risk band, price solved at 25 or 40, stated at-scale volume. These are FIT Startup's and stay a reference under that name. Older records keep their dates; their verdicts are not rewritten. The text this section replaced is in `04-Projects/TMTH_Venture_Studio/R_and_D/rd-068-ive-restored-2026-11-06.md`.
 
@@ -66,7 +66,7 @@ Gate thresholds — **TWO gates** (canonical single source: `04-Projects/TMTH_Ve
 **Per-requirement / F1→F2 early-warning gate** — this is the gate the design loop runs after each requirement. It decides whether design continues. It is not item 30's test.
 - **≥ 25%**: PASS — clears the per-requirement minimum. Proceed.
 - **15–24%**: BORDERLINE — proceed only with the gap logged as a critical Phase II assumption. PASS and BORDERLINE stay labels on the gate reading, and the gate reading decides whether design continues. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering.
-- **< 15%**: FAIL — return to R1 or R2.
+- **< 15%**: FAIL label — printed as a warning. The run continues to the next challenge, which works on the gap (Tom, 9 November 2026). Return to R1 or R2 only where no later challenge can move the binding input.
 
 **Phase II capital gate** — after all 10 requirements, the go/no-go for Phase II capital.
 - **≥ 60%**: PASS — clears the IVE Phase II target (avg complex-project overrun is 62%, Flyvbjerg & Gardner 2023).
@@ -86,6 +86,10 @@ Is the Workaround Strategy grounded in a proven theory (social learning, peer ac
 This skill runs all three checks. F is quantitative. I and T are qualitative.
 
 ---
+
+## R1 form space (VA-185; Head of Verification, 7 November 2026)
+
+At R1, run `balm-challenge-1-custom/scripts/check_form_space.py` on the record. Any exit other than 0 is a finding. Exit 0 is not enough: print the `FORM SPACE READ` block in item 31 of `run-verification-standard.md`. A reading of "this form fails" is admissible. A reading against a family of forms is admissible only with `rejects_family: yes`, exit 0, and `screening_reasons` holding for every screened-out row.
 
 ## Step 1: Establish context
 
@@ -179,6 +183,21 @@ Label it: **Price Ceiling (£X per unit)**.
 > # fill it in, then:
 > python3 .claude/skills/shared/generators/fit_margin.py <venture>-fit-model-at-C<N>.yaml
 > ```
+>
+> **Then recalculate the record (VA-193, RD-082/083/086, 11 Nov 2026).** The margin the
+> checker gives is pasted into the record. Every result the record prints must then be
+> recalculated from the lines printed beside it:
+>
+> ```
+> python3 -I .claude/skills/shared/generators/check_record_sums.py --gate <record>
+> ```
+>
+> It adds each COST LINE, recalculates each SUM, checks each IN COST LINE claim, refuses a
+> percentage in the gate verdict block that no SUM gives, refuses text that says a cost is
+> in a row without an IN COST LINE claim, and checks each KMC TRACE against an itemised KMC
+> cost line. Exit 1 fails the financial limb until the record is repaired. Why: The reference venture run 2
+> printed −94.5%, −53.9% and −71.5% where its own figures give −94.4%, −52.8% and −70.8%, and
+> said a £20 fee was in a cost it never entered (audit, 11 Nov 2026).
 >
 > **The output block below is unprintable without the checker's output.** A verdict
 > stated without it is not a verdict. If the checker refuses, the gate has no

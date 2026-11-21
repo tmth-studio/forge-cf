@@ -53,6 +53,31 @@ def sum_rows(col, r1, r2):
 
 FMOS_PASS, FMOS_BORDER = 0.25, 0.15
 
+# RD-076 (Head of R&D, 9 Nov 2026, at the Head of Verification's request): the workbook carries no
+# verdict words and paints assumed figures red at build, so no marking step after the build is needed.
+READING_NOTE = "A reading, not a verdict. The Head of Verification decides."
+BAND_WORDS = ("25% or more", "15% to 24%", "under 15%")
+
+
+def band_words(v):
+    """The band a margin of safety sits in, in words that are not a verdict."""
+    return BAND_WORDS[0] if v >= FMOS_PASS else (BAND_WORDS[1] if v >= FMOS_BORDER else BAND_WORDS[2])
+
+
+def band_formula(ref):
+    return f'=IF({ref}>={FMOS_PASS},"{BAND_WORDS[0]}",IF({ref}>={FMOS_BORDER},"{BAND_WORDS[1]}","{BAND_WORDS[2]}"))'
+
+
+def agree_formula(a, b_, tol=0.00001):
+    return f'=IF(ABS({a}-{b_})<{tol},"agrees","differs")'
+
+
+def is_assumed(v):
+    """Red at build: tier 4, no tier, or a source that says assumed or inferred (checklist item 26)."""
+    tier = str(v.get("tier", "")).strip().upper()
+    src = str(v.get("source", "")).strip().lower()
+    return tier in ("4", "T4", "RED", "") or src.startswith(("assumed", "inferred"))
+
 INPUT = Font(color="1F4FA8")            # inputs in blue, the modelling convention
 BOLD = Font(bold=True)
 HEAD = Font(bold=True, color="FFFFFF")
@@ -66,6 +91,7 @@ RED = Font(color="C00000")              # derived or assumed readings, red (spec
 READINGS_TAB, PRICE_CASES_TAB = "20 Readings", "21 Price cases"
 READING_UNITS = {}  # reading defined names -> the unit the model states, filled while building (NCR-211)
 EXTRA_VALUES = {}  # reading and price-case defined names -> base value, filled while building (spec v1.3)
+RED_ROWS = set()  # tab 1 rows painted red as assumed, filled while building (RD-076)
 
 
 def _dotted(doc, path):
@@ -257,6 +283,72 @@ def label_for(key, m):
     if key in LINE_LABELS:
         return LINE_LABELS[key]
     return key
+
+
+SCALE_RULE_FROM = "2026-11-13"   # VA-192, RD-081: models dated on or after this carry the scale block
+SCALE_LINE = [""]                # the printed volume-as-share-of-market line for the last build
+
+
+class ScaleRefusal(ValueError):
+    """The at-scale volume is not built from a market size and a share at scale (VA-192)."""
+
+
+def check_scale(m, R):
+    """VA-192 (RD-081). The at-scale volume a year is the market size times the share at scale.
+
+    S1  a model dated on or after SCALE_RULE_FROM carries a `scale` block
+    S2  scale.market_size is read from the market model: it equals the sum of the named groups' counts
+    S3  scale.share_at_scale names its argument at C4 and at C7
+    S4  the share at scale, and the volume as a share of the market, are at or below 100%
+    S5  the model's volume a year equals market size x share at scale (a volume typed in is refused)
+    Returns a dict for printing, or None for an older model with no block (it is warned)."""
+    volume = R["units"] * R["trans"] * 12
+    dated = str(m["venture"].get("date", ""))
+    s = m.get("scale")
+    if not s:
+        if dated >= SCALE_RULE_FROM:
+            raise ScaleRefusal("S1: no scale block. Build the at-scale volume as market size x share at scale "
+                               "(spec v1.5, VA-192)")
+        return {"line": f"WARNING (VA-192): volume {volume:,.0f} a year has no market size behind it; "
+                        f"model dated {dated or 'undated'}, before {SCALE_RULE_FROM}, so it builds"}
+    ms, sh = s.get("market_size") or {}, s.get("share_at_scale") or {}
+    tam_path = s.get("tam_model", "")
+    if tam_path and not os.path.isabs(tam_path):
+        tam_path = os.path.join(m.get("_model_dir", "."), tam_path)
+    try:
+        with open(tam_path, encoding="utf-8") as fh:
+            tam = yaml.safe_load(fh)
+    except OSError:
+        raise ScaleRefusal(f"S2: the market model {s.get('tam_model')!r} cannot be read. The market size is read from it")
+    wanted = s.get("segments") or []
+    segs = {g.get("id"): g for g in (tam.get("proposed_segments") or {}).get("segments", []) or []}
+    total = 0.0
+    for sid in wanted:
+        cnt = ((segs.get(sid) or {}).get("market_size") or {}).get("count") or {}
+        if not isinstance(cnt.get("value"), (int, float)):
+            raise ScaleRefusal(f"S2: group {sid} has no market_size count in the market model")
+        total += cnt["value"]
+    mv = ms.get("value")
+    if not wanted or not isinstance(mv, (int, float)) or mv <= 0 or abs(mv - total) > 0.005 * max(total, 1):
+        raise ScaleRefusal(f"S2: scale.market_size {mv!r} is not the sum of the named groups' counts in the market "
+                           f"model ({total:,.0f}). The market size is read from the record, not typed in")
+    argued = sh.get("argued_at") or {}
+    for ch in ("C4", "C7"):
+        if not str(argued.get(ch) or "").strip():
+            raise ScaleRefusal(f"S3: share_at_scale names no argument at {ch}. The share is argued at C4 and C7 "
+                               f"and read from there")
+    share = sh.get("value")
+    if not isinstance(share, (int, float)) or share <= 0 or share > 1:
+        raise ScaleRefusal(f"S4: share at scale {share!r} is not above 0 and at or below 100%")
+    of_market = volume / mv
+    if of_market > 1:
+        raise ScaleRefusal(f"S4: the volume is {of_market:.0%} of the market. A share above 100% stops the run")
+    built = mv * share
+    if abs(volume - built) > 0.01 * built:
+        raise ScaleRefusal(f"S5: the model's volume, {volume:,.0f} a year, is not market size {mv:,.0f} x share "
+                           f"{share:.1%} = {built:,.0f}. Build the volume from the market size; do not enter it")
+    return {"line": f"volume {volume:,.0f} a year = {of_market:.1%} of a market of {mv:,.0f} "
+                    f"({ms.get('unit', 'units a year')}); share at scale {share:.1%}, argued at C4 and C7"}
 
 
 def compute(m, values):
@@ -560,31 +652,39 @@ def build(m, out_dir):
     inputs = collect_inputs(m)
     base_vals = {k: v["value"] for k, v in inputs.items()}
     R = compute(m, base_vals)
+    SCALE_LINE[0] = check_scale(m, R)["line"]   # VA-192: refuses before any file is written
     b = Book(m)
     RD = plan_readings(m, base_vals)
     EXTRA_VALUES.clear()
     READING_UNITS.clear()
+    RED_ROWS.clear()
     slug = m["venture"]["slug"]
     cur = m["venture"].get("currency", "GBP")
 
     # ---- 1 Master Control ------------------------------------------------------------------
     ws = b.sheet("1 Master", [46, 14, 14, 14, 14, 12, 6, 60, 10, 30])
     b.title(ws, f"{m['venture']['name']} — Master Control of variables and assumed values",
-            "Blue cells are inputs. Change them here only; every other tab is formulas. Scenario 1 = base, 2 = low end of every band, 3 = high end.")
-    ws["A4"] = "Scenario (1 base · 2 low · 3 high)"
+            "Blue cells are inputs; red cells are assumed (tier 4, no tier, or a source that says assumed). Change them here only; every other tab is formulas. "
+            "Scenario 1 = base. 2 = low end of every band and 3 = high end of every band: each moves costs and revenues the same way, so neither is the worst case. "
+            "4 = adverse end of every band: this reproduces the worst corner on tab 10.")
+    ws["A4"] = "Scenario (1 base · 2 low · 3 high · 4 adverse)"
     ws["A4"].font = BOLD
     ws["B4"] = 1
     ws["B4"].font = INPUT
-    b.name("scenario", ws, "B4", "Scenario switch: 1 base, 2 all-low, 3 all-high")
+    b.name("scenario", ws, "B4", "Scenario switch: 1 base, 2 all-low, 3 all-high, 4 every input at its adverse end (the worst corner)")
     scen = b.a(ws, "B4")
     b.header(ws, 6, ["Variable", "Active value", "Base", "Low", "High", "Unit", "Tier", "Source", "Adverse end", "Key"])
     row = 7
     for k, v in inputs.items():
         ws.cell(row=row, column=1, value=label_for(k, m))
-        ws.cell(row=row, column=2, value=f"=CHOOSE({scen},C{row},D{row},E{row})")
+        ws.cell(row=row, column=2, value=f'=CHOOSE({scen},C{row},D{row},E{row},IF(I{row}="high",E{row},IF(I{row}="low",D{row},C{row})))')
+        red_row = is_assumed(v)
+        if red_row:
+            RED_ROWS.add(row)
+            ws.cell(row=row, column=2).font = RED
         for col, key in ((3, "value"), (4, "low"), (5, "high")):
             c = ws.cell(row=row, column=col, value=v[key])
-            c.font = INPUT
+            c.font = RED if red_row else INPUT
             c.number_format = PCT if v["unit"] == "share" else (MONEY2 if v["unit"] == cur and v["value"] < 100 else '#,##0.####')
         ws.cell(row=row, column=2).number_format = ws.cell(row=row, column=3).number_format
         ws.cell(row=row, column=6, value=v["unit"])
@@ -934,16 +1034,16 @@ def build(m, out_dir):
     # ---- 10 Pricing ------------------------------------------------------------------------
     ws = b.sheet("10 Pricing", [58, 16, 16, 16, 16])
     b.title(ws, "Pricing — cost floor, interim price, margin of safety, price clearing the target margin",
-            "Margin of safety = (price − cost) ÷ cost. Gate: 25% or more passes; 15% to 24% borderline; under 15% fails. Price clearing the target margin = cost × (1 + target margin). IFC steps 4 and 5.")
+            "Margin of safety = (price − cost) ÷ cost. Bands: 25% or more; 15% to 24%; under 15%. Price clearing the target margin = cost × (1 + target margin). IFC steps 4 and 5. " + READING_NOTE)
     rows10 = [
         ("Whole cost per transaction (cost floor)", f"={CPT}", MONEY2),
         ("Interim price per transaction (revenue ÷ transactions, at the prices on tab 1)", f"={REV}/{TRANS}", MONEY2),
         ("Margin of safety = (price − cost) ÷ cost", "=(B5-B4)/B4", PCT),
         ("Target margin of safety", f"={I['finance.target_margin']}", PCT),
-        (("Verdict — on the ruled reading, tab 20 row %d (%s); the central margin in B6 is read on tab 20 as verdict_central"
-          % (RD["by"][RD["verdict_reading"]]["row"], RD["verdict_reading"])) if RD and RD["verdict_reading"] else "Verdict",
-         (f'=IF({RD["by"][RD["verdict_reading"]]["ref"]}>={FMOS_PASS},"PASS",IF({RD["by"][RD["verdict_reading"]]["ref"]}>={FMOS_BORDER},"BORDERLINE","FAIL"))'
-          if RD and RD["verdict_reading"] else f'=IF(B6>={FMOS_PASS},"PASS",IF(B6>={FMOS_BORDER},"BORDERLINE","FAIL"))'), None),
+        (("Band of the ruled reading, tab 20 row %d (%s); the central margin in B6 is banded on tab 20. "
+          % (RD["by"][RD["verdict_reading"]]["row"], RD["verdict_reading"]) + READING_NOTE) if RD and RD["verdict_reading"]
+         else "Band of the margin of safety in B6. " + READING_NOTE,
+         (band_formula(RD["by"][RD["verdict_reading"]]["ref"]) if RD and RD["verdict_reading"] else band_formula("B6")), None),
         ("Price clearing the target margin, per transaction = cost × (1 + target)", "=B4*(1+B7)", MONEY2),
         ("Price uplift needed to reach target (required ÷ interim)", "=B9/B5", PCT),
         ("Margin from failure: margin of safety less the 15% floor (percentage points)", f"=B6-{FMOS_BORDER}", PCT),
@@ -959,8 +1059,8 @@ def build(m, out_dir):
         ws[f"A{r_}"].font = ws[f"B{r_}"].font = BOLD
     FMOS = b.name("margin_of_safety", ws, "B6", "Margin of safety at the interim price, base scenario")
     b.name("interim_price", ws, "B5", "Interim price per transaction")
-    b.name("verdict", ws, "B8", ("Verdict on the ruled reading (tab 20): PASS, BORDERLINE or FAIL" if RD and RD["verdict_reading"]
-                                 else "Verdict on the margin of safety: PASS, BORDERLINE or FAIL"))
+    b.name("verdict", ws, "B8", ("Band of the ruled reading (tab 20): 25% or more, 15% to 24% or under 15%. " + READING_NOTE if RD and RD["verdict_reading"]
+                                 else "Band of the margin of safety: 25% or more, 15% to 24% or under 15%. " + READING_NOTE))
     REQ = b.name("required_price", ws, "B9", "Price per transaction clearing the target margin of safety")
     UPLIFT = b.name("price_uplift_to_target", ws, "B10", "Price clearing the target margin as a share of the interim price (that price ÷ interim); above 100% an uplift is needed, below 100% none is")
     b.name("margin_from_failure", ws, "B11", "Margin of safety less the 15% floor, in percentage points")
@@ -988,8 +1088,11 @@ def build(m, out_dir):
     er = sr + 2 + len(sens)
     ws.cell(row=er, column=1, value="Binding input (largest fall in the margin of safety)").font = BOLD
     ws.cell(row=er, column=2, value=label_for(sens[0][0], m) if sens else "none banded")
-    ws.cell(row=er + 1, column=1, value="Margin of safety with every input at its adverse end (worst corner)").font = BOLD
+    ws.cell(row=er + 1, column=1, value="Margin of safety with every input at its adverse end (worst corner). Computed by the builder; "
+            "set tab 1 B4 to 4 to reproduce it live in B6. Inputs move one by one to their adverse ends: a line the model holds "
+            "as a separate input, such as a payment out of money collected, is not capped by the line it depends on").font = BOLD
     ws.cell(row=er + 1, column=2, value=worst).number_format = PCT
+    ws.cell(row=er + 1, column=3, value=f'=IF({scen}<>4,"set tab 1 B4 to 4 to check",{agree_formula("B6", f"B{er+1}")[1:]})')
     ws.cell(row=er + 2, column=1, value="Margin of safety at base, as computed by the builder (must equal B6)")
     ws.cell(row=er + 2, column=2, value=fmos0).number_format = PCT
     b.name("binding_input", ws, f"B{er}", "The input whose adverse end lowers the margin of safety most")
@@ -1477,7 +1580,7 @@ def build(m, out_dir):
 
     # ---- 19 Check --------------------------------------------------------------------------
     ws = b.sheet("19 Check", [70, 18, 18, 12])
-    b.title(ws, "Check — the headline figures recomputed a second way, and the forecast reconciled", "Every row must read PASS. If one reads FAIL the workbook has been edited in a way that broke it.")
+    b.title(ws, "Check — the headline figures recomputed a second way, and the forecast reconciled", "Every row must read agrees. If one reads differs, the workbook has been edited in a way that broke it. These rows test the arithmetic, not the business.")
     b.header(ws, 4, ["Check", "First value", "Second value", "Result"])
     cf = "'14 Cash flow'"
     checks = [
@@ -1499,15 +1602,15 @@ def build(m, out_dir):
         ws.cell(row=r_, column=2, value=f1).number_format = '#,##0.0000'
         ws.cell(row=r_, column=3, value=f2).number_format = '#,##0.0000'
         if i == 6:
-            ws.cell(row=r_, column=4, value=f'=IF({scen}<>1,"n/a",IF(ABS(B{r_}-C{r_})<0.00001,"PASS","FAIL"))')
+            ws.cell(row=r_, column=4, value=f'=IF({scen}<>1,"n/a",IF(ABS(B{r_}-C{r_})<0.00001,"agrees","differs"))')
         else:
-            ws.cell(row=r_, column=4, value=f'=IF(ABS(B{r_}-C{r_})<0.00001,"PASS","FAIL")')
+            ws.cell(row=r_, column=4, value=agree_formula(f"B{r_}", f"C{r_}"))
     ce = 4 + len(checks)
     ws.cell(row=ce + 2, column=1, value="All checks").font = BOLD
-    ws.cell(row=ce + 2, column=4, value=f'=IF(COUNTIF(D5:D{ce},"FAIL")=0,"ALL CHECKS PASS","CHECK FAILED")').font = BOLD
+    ws.cell(row=ce + 2, column=4, value=f'=IF(COUNTIF(D5:D{ce},"differs")=0,"all checks agree","check failed")').font = BOLD
     ws.cell(row=ce + 3, column=1, value="Scenario in force on tab 1 (1 = base)")
     ws.cell(row=ce + 3, column=4, value=f"={scen}")
-    b.name("all_checks", ws, f"D{ce+2}", "ALL CHECKS PASS when every check row passes")
+    b.name("all_checks", ws, f"D{ce+2}", "all checks agree when every check row agrees")
 
     # ---- 20 Readings (spec v1.3, optional) --------------------------------------------------
     if RD:
@@ -1543,20 +1646,20 @@ def build(m, out_dir):
                 kind, key = rec["check_against"].split(":", 1)
                 other = RD["by"][key]["ref"] if kind == "rd" else I[key]
                 tol = rec.get("check_tolerance", 0.00001)
-                ws.cell(row=r_, column=7, value=f'=IF(ABS(B{r_}-{other})<{tol},"PASS","FAIL")')
+                ws.cell(row=r_, column=7, value=agree_formula(f"B{r_}", other, tol))
             nm = "rd_" + rec["name"]
             b.name(nm, ws, f"B{r_}", rec.get("label", rec["name"]))
             EXTRA_VALUES[nm] = rec["val"]
             READING_UNITS[nm] = rec.get("unit", "")
         r_ = RD["items"][-1]["row"] + 2
-        ws.cell(row=r_, column=1, value="Verdict on the central margin of safety (tab 10, B6) — the builder's own reading").font = BOLD
-        ws.cell(row=r_, column=2, value=f'=IF({FMOS}>={FMOS_PASS},"PASS",IF({FMOS}>={FMOS_BORDER},"BORDERLINE","FAIL"))')
-        b.name("verdict_central", ws, f"B{r_}", "Verdict on the central margin of safety (tab 10, B6)")
-        EXTRA_VALUES["verdict_central"] = R["verdict"]
+        ws.cell(row=r_, column=1, value="Band of the central margin of safety (tab 10, B6). " + READING_NOTE).font = BOLD
+        ws.cell(row=r_, column=2, value=band_formula(FMOS))
+        b.name("verdict_central", ws, f"B{r_}", "Band of the central margin of safety (tab 10, B6). " + READING_NOTE)
+        EXTRA_VALUES["verdict_central"] = band_words(R["fmos"])
         ws.cell(row=r_ + 1, column=1, value="All reading checks").font = BOLD
-        ws.cell(row=r_ + 1, column=7, value=f'=IF(COUNTIF(G5:G{RD["items"][-1]["row"]},"FAIL")=0,"ALL PASS","CHECK FAILED")')
-        b.name("readings_checks", ws, f"G{r_+1}", "ALL PASS when every reading check passes")
-        EXTRA_VALUES["readings_checks"] = "ALL PASS"
+        ws.cell(row=r_ + 1, column=7, value=f'=IF(COUNTIF(G5:G{RD["items"][-1]["row"]},"differs")=0,"all agree","check failed")')
+        b.name("readings_checks", ws, f"G{r_+1}", "all agree when every reading check agrees")
+        EXTRA_VALUES["readings_checks"] = "all agree"
         ws.freeze_panes = "B5"
 
     # ---- 21 Price cases (spec v1.3, optional) -----------------------------------------------
@@ -1616,6 +1719,26 @@ def build(m, out_dir):
                 EXTRA_VALUES["pc%d_lowest_closing_cash" % j] = min(y["cash"] for y in Rc["forecast"])
             r_ = rr + 3
 
+    # ---- red marks off tab 1 (RD-076) -------------------------------------------------------
+    # A cell that only repeats a red tab 1 input is red; a number typed off tab 1 in blue is an
+    # input with no band or tier on tab 1, so it is assumed and red.
+    import re as _re
+    master = b.wb["1 Master"]
+    ref_re = _re.compile(r"='%s'!\$B\$(\d+)" % _re.escape(master.title))
+    for w in b.wb.worksheets:
+        if w.title == master.title:
+            continue
+        for row_ in w.iter_rows():
+            for c in row_:
+                v = c.value
+                if isinstance(v, str):
+                    mo = ref_re.fullmatch(v)
+                    if mo and int(mo.group(1)) in RED_ROWS:
+                        c.font = RED
+                elif isinstance(v, (int, float)) and not isinstance(v, bool) and c.font is not None \
+                        and c.font.color is not None and isinstance(c.font.color.rgb, str) and c.font.color.rgb.endswith("1F4FA8"):
+                    c.font = RED
+
     # ---- write -----------------------------------------------------------------------------
     os.makedirs(out_dir, exist_ok=True)
     xlsx = os.path.join(out_dir, f"{slug}-business-case-evidence.xlsx")
@@ -1668,7 +1791,7 @@ def write_cell_index(b, m, R, xlsx, path):
         "unit_own_cost": R["unit_own_cost"], "ho_costs": R["ho_costs"], "ho_total": R["ho_total"],
         "ho_allocated_per_unit": R["ho_alloc"], "whole_cost_per_unit": R["unit_whole_cost"],
         "cost_per_transaction": R["cost_per_trans"], "margin_of_safety": R["fmos"], "interim_price": R["interim_price"],
-        "verdict": R["verdict"], "required_price": R["required_price"], "binding_input": R["binding_input"],
+        "verdict": band_words(R["fmos"]), "required_price": R["required_price"], "binding_input": R["binding_input"],
         "margin_of_safety_worst_corner": R["fmos_worst_corner"], "unit_surplus": R["unit_surplus"],
         "unit_surplus_at_required": R["required_price"] * R["trans"] - R["unit_whole_cost"],
         "venture_surplus_per_month": R["venture_surplus"], "venture_surplus_per_year": R["venture_surplus"] * 12,
@@ -1678,7 +1801,7 @@ def write_cell_index(b, m, R, xlsx, path):
         "loan_repayment_per_month": R["loan_payment"], "lowest_closing_balance": R["min_closing"],
         "lowest_closing_balance_stress": R["min_closing_stress"], "closing_balance_month12": R["months"][-1]["closing"],
         "cash_needed": max(0.0, -R["min_closing"]), "cash_needed_stress": max(0.0, -R["min_closing_stress"]),
-        "all_checks": "ALL CHECKS PASS", "scenario": 1,
+        "all_checks": "all checks agree", "scenario": 1,
         "price_uplift_to_target": R["uplift"], "margin_from_failure": R["fmos"] - FMOS_BORDER,
         "price_fall_to_floor": R["interim_price"] - R["cost_per_trans"] * (1 + FMOS_BORDER),
         "forecast_revenue_total": sum(y["revenue"] for y in R["forecast"]),
@@ -1693,7 +1816,7 @@ def write_cell_index(b, m, R, xlsx, path):
     rdv = (m.get("readings") or {}).get("verdict_reading")
     if rdv:
         _v = EXTRA_VALUES["rd_" + rdv]
-        val_by_name["verdict"] = "PASS" if _v >= FMOS_PASS else ("BORDERLINE" if _v >= FMOS_BORDER else "FAIL")
+        val_by_name["verdict"] = band_words(_v)
     for y in R["forecast"]:
         n_ = y["year"]
         val_by_name[f"forecast_revenue_year_{n_}"] = y["revenue"]
@@ -1738,10 +1861,12 @@ def write_cell_index(b, m, R, xlsx, path):
         for k, end, val, fm, d in R["sensitivity"]:
             f.write(f"| {label_for(k, m)} | {end} | {fm:.1%} | {d:+.1%} |\n")
         f.write(f"\nBinding input: **{R['binding_input']}**. Margin of safety at the worst corner (every input adverse): **{R['fmos_worst_corner']:.1%}**. "
-                f"Verdict at base: **{R['verdict']}** ({R['fmos']:.1%} against a 25% gate).\n")
+                f"Reading at base: {R['fmos']:.1%}, band {band_words(R['fmos'])}. Set tab 1 B4 to 4 to reproduce the worst corner live. " + READING_NOTE + "\n")
+        if SCALE_LINE[0]:
+            f.write(f"\nMarket share at scale (VA-192): {SCALE_LINE[0]}.\n")
         if rdv:
-            f.write(f"\nRuled verdict (tab 10, B8): **{val_by_name['verdict']}**, read on `rd_{rdv}` = {EXTRA_VALUES['rd_' + rdv]:.1%} (tab 20). "
-                    f"The central verdict above is `verdict_central`.\n")
+            f.write(f"\nRuled reading (tab 10, B8): band {val_by_name['verdict']}, read on `rd_{rdv}` = {EXTRA_VALUES['rd_' + rdv]:.1%} (tab 20). "
+                    f"The central band above is `verdict_central`. " + READING_NOTE + "\n")
 
 
 def main():
@@ -1752,8 +1877,13 @@ def main():
         m = yaml.safe_load(f)
     m["_model_dir"] = os.path.dirname(os.path.abspath(sys.argv[1]))
     out_dir = sys.argv[2] if len(sys.argv) > 2 else os.path.dirname(os.path.abspath(sys.argv[1]))
-    xlsx, cells, R = build(m, out_dir)
+    try:
+        xlsx, cells, R = build(m, out_dir)
+    except ScaleRefusal as exc:
+        print(f"REFUSED (VA-192) {exc}")
+        sys.exit(1)
     print(f"workbook:   {xlsx}")
+    print(f"market:     {SCALE_LINE[0]}")
     print(f"cell index: {cells}")
     print(f"units {R['units']} · transactions/unit/month {R['trans']:,.0f} · cost per transaction {R['cost_per_trans']:,.2f} · "
           f"interim price {R['interim_price']:,.2f} · margin of safety {R['fmos']:.1%} {R['verdict']} · price clearing target margin {R['required_price']:,.2f} · "

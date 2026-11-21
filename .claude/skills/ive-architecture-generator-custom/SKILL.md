@@ -163,6 +163,7 @@ For each surviving candidate, state explicitly:
 - What changes at the BFF level
 - What stays the same
 - What the critical assumption is (the condition that must be true for the mechanism to work in this context)
+- Its allocation map, when the generator is run for forms: who owns, bears risk, receives the upside, pays the running cost and holds control (`shared/form-space.md`)
 
 ---
 

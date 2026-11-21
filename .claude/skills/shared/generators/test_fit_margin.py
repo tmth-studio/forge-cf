@@ -159,7 +159,13 @@ def main():
     # --- the surplus fraction is a fraction ---
     def bad_fraction(m):
         m["price_ceiling"]["customer_surplus_fraction"]["value"] = 1.4
-    results.append(case("a surplus fraction above one is refused", bad_fraction, 2, "between 0 and 1"))
+    results.append(case("a surplus fraction above one is refused", bad_fraction, 2, "at most 1"))
+
+    # RD-102 (18 Nov 2026): 1.0 is the upper limit (VA-191), read with no customer return taken off.
+    def full_fraction(m):
+        m["price_ceiling"]["customer_surplus_fraction"]["value"] = 1.0
+    results.append(case("a surplus fraction of exactly one is read as the upper limit", full_fraction, 0,
+                        "upper limit: no customer return taken off"))
 
     # --- a zero cost floor has no verdict ---
     def zero_floor(m):

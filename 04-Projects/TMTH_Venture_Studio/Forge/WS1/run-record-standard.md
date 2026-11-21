@@ -137,6 +137,8 @@ Three more things. A fingerprint of each stage's full system prompt (the preambl
 
 **Where a version is inferred, say so.** The Datum record names vault version `c0fbdc1b` for its three skill files with `vault_commit_inferred: true` and the reasoning written beside it. A reader must be able to tell a recorded version from a reconstructed one.
 
+**A vault run stamps its version (VA-195, RD-087, Head of R&D, 11 November 2026; object-after 13 November 2026).** For a vault run, the version mark is `method-stamp.jsonl` in the run folder, written by `.claude/skills/shared/generators/method_stamp.py` at run open and at each challenge close. Each line names the commit, whether the private repository holds it (`on_github`), and every method file changed but not committed, with its fingerprint. A run with no stamp is not reconstructed later; it is marked absent.
+
 ### `inputs.json`
 
 The starting inputs, and nothing the assistant wrote. On the service: the website, the text read from it, and every entry the person typed, with its stage and time — the same set the console's "held-out inputs" download already produces. For a vault run: the files read, each with its fingerprint; the files the run was forbidden; the starting figures as the run recorded them. Any instruction given mid-run goes here too. A mid-run instruction is an input the run did not start with.

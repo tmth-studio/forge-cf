@@ -23,7 +23,7 @@ This skill is a method, not a brief to be filled in by the runner. Execute it as
 
 - **Every required input is elicited, sourced, or proposed-and-confirmed — never silently invented.** Investment period, required IRR, at-scale geography, relevant industry, penetration rate, candidate breadth, and any threshold must be either stated by the user, taken verbatim from a cited source in this skill, or **proposed by the runner as an explicitly flagged assumption that the user confirms before it is used** (see Step 1). The runner must never silently infer, default, or invent any of them. "Global", "2.5%", "£100M" — none of these may appear as settled values unless the user said so, a cited source carries them, or the user confirmed the runner's flagged proposal.
 - **Method defaults are stated and confirmed, never applied silently.** Where the method or its source genuinely carries a default value — for example 2.5% penetration, 8% terminal discount, 10% net margin — the runner states it explicitly as "method default per [source]" and gets the user's explicit confirmation before using it. A default is a proposal, not a fact.
-- **No invented screening thresholds.** The runner must not introduce a revenue, enterprise-value, or "Prime" bar of its own. The screen's required-price line is *derived* from the user-confirmed investment parameters via the Step 4 calculation — it is not a number the runner makes up. The only gates that apply are the method's own: the loss-to-price ratio (Step 4) and the market-creation-margin / workaround-plausibility gates. No other threshold may be introduced.
+- **No invented screening thresholds.** The runner must not introduce a revenue, enterprise-value, or "Prime" bar of its own. The screen's required-price line is *derived* from the user-confirmed investment parameters via the Step 4 calculation — it is not a number the runner makes up. The only gates that apply are the method's own: the loss-to-price ratio (Step 4) and the market-creation-margin / workaround-plausibility gates. No other threshold may be introduced. A proposal still marked pending in the feedback log is not a gate; a worst-corner ratio or 1 ÷ S may order the list and never strikes (VA-186, RD-074, 9 November 2026).
 - **The runner does not select the PCO.** It presents the completed Step 4 grid and the user selects in Step 5. The runner may recommend a use case with reasoning, but the selection is the user's. Do not declare "X is the PCO" on the user's behalf.
 - **Every estimated or placeholder number is visibly flagged as unvalidated.** House rule: flag invented stats visibly. Mark any figure that is an estimate, assumption, or placeholder — for example with `⚠ UNVALIDATED` or red — so the user can systematically replace it. Never present an assumed number as if it were established.
 - **If a required input is missing, propose it and stop for confirmation.** Do not proceed on an *unconfirmed* value. The runner drafts a best proposal with its basis, flags it `⚠ ASSUMED`, and waits. A missing investment parameter or penetration rate is a hard stop on *proceeding* — it is not a hard stop on *proposing*.
@@ -426,7 +426,7 @@ Penetration Rate here follows the same rule as in the conversion above — user-
 2. **Is the loss large enough?** Is the customer loss (money, fear, stress) big enough that the required price is rational for them to pay?
 3. **Is a credible workaround possible?** Does a solution exist — in principle — that could eliminate the key cost without reproducing the conventional BFF's cost structure?
 
-**The one strike rule.** Questions 1 and 2 are tested together by the loss-to-price ratio, because the ratio is their product (loss × penetration × group ÷ required revenue). A case is **struck** when, at base parameters, the ratio is below one, or when the answer to question 3 is no. Between one and two the case stays **in the PCO, marked marginal**, with the input whose measurement would move it across a band edge named. Two and above is a viable direction. For every struck case, state which factor failed — group or loss — and the measurement that would reopen it. Sensitivities report which verdicts move; they do not change the verdict at base. The runner does not rescue a case by lowering a parameter. Parameters are set before the screen. A later change by the party who holds it is recorded with who set it, and every case reruns. A measurement of a case's own group or loss, or a VA-167 re-read, is recorded with its source and that case reruns (RD-063; text by the Head of Verification, 6 Nov 2026). A case is never struck relative to another case.
+**The one strike rule.** Questions 1 and 2 are tested together by the loss-to-price ratio, because the ratio is their product (loss × penetration × group ÷ required revenue). A case is **struck** when, at base parameters, the ratio is below one, or when the answer to question 3 is no. The tier of the base inputs does not change this: a case struck on Tier 4 figures is struck, and its reopening measurement is named below. Item 30's rule that desk margins decide nothing governs the verdict on a designed venture, not this screen (Head of R&D, 11 November 2026, ruling on form ledger row 77). Between one and two the case stays **in the PCO, marked marginal**, with the input whose measurement would move it across a band edge named. Two and above is a viable direction. For every struck case, state which factor failed — group or loss — and the measurement that would reopen it. Sensitivities report which verdicts move; they do not change the verdict at base. The runner does not rescue a case by lowering a parameter. Parameters are set before the screen. A later change by the party who holds it is recorded with who set it, and every case reruns. A measurement of a case's own group or loss, or a VA-167 re-read, is recorded with its source and that case reruns (RD-063; text by the Head of Verification, 6 Nov 2026). A case is never struck relative to another case.
 
 **Output per levelled case:**
 
@@ -461,7 +461,7 @@ Once the user has selected, state the chosen PCO as a single sentence. Where the
 
 **Quality gate:** The PCO statement must:
 - Name a specific, observable condition (not a segment description)
-- State or imply the size of the group
+- State the size of the group, with its source. "Imply" was removed on 11 Nov 2026 (VA-194, RD-084): the the reference venture run 2 PCO implied a group and gave no size
 - Reference the scale of the customer loss
 - Imply the financial shape is viable (loss-to-price ratio passes the directionality test)
 
@@ -490,6 +490,11 @@ Use cases evaluated:
   2. [Name] — [Verdict] — [One-line rationale]
   3. [Name] — [Verdict] — [One-line rationale]
   [Continue for all evaluated]
+
+Screen as lines (VA-194, RD-084/085, 11 Nov 2026) — checked by scripts/check_pco_grid.py; C1 does not open without exit 0:
+  PCO PARAMS · required £[R] · penetration [p]% [· fee £[f], if the venture has a price yet]
+  PCO CASE [id] · rows [A, B] · group [n] · group source: [source] · row losses £[a], £[b] · loss £[lowest] · loss source: [source] · cost basis: [class] · volume basis: [class] · price £[R ÷ (n × p)] · ratio [loss ÷ price] · verdict viable | marginal | struck
+  PCO RECOMMENDED · [every case not struck] [· left out: [id] — [the delivery difference that makes it a separate PCO]]
 
 Prime Commercial Opportunity (selected by user): [One sentence — who, condition, financial shape]
 

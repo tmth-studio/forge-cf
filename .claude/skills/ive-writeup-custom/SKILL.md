@@ -1,6 +1,6 @@
 ---
 name: ive-writeup-custom
-description: Produce the venture's public-facing explainer — a write-up of what the venture is and does, in the style of The Economist. Complex architecture made simple and lucid, with ranged quantitative evidence woven into the prose. Runs over the full CDR, or after any single challenge — scoping its depth to whatever architecture exists so far.
+description: Produce the venture's public-facing explainer — a write-up of what the venture is and does, in the style of The Economist. Complex architecture made simple and lucid, with ranged quantitative evidence woven into the prose. Runs at any stage: a raw concept, the PCO, after any single challenge, or over the full CDR — claiming only what that stage's record holds (VA-201).
 ---
 
 # IVE Write-up — The Economist Brief
@@ -9,7 +9,7 @@ description: Produce the venture's public-facing explainer — a write-up of wha
 
 **Purpose:** Produce the thing you hand someone to make them *understand the business in five minutes*. Not a pitch deck, not a model, not a requirements list — an essay in the register of The Economist that takes the venture's architecture and renders it as a clear, honest, lightly wry argument: here is the puzzle, here is the insight that solves it, here is how it makes money, here is what is still a bet.
 
-**When to run:** At the END of the architecting process, over the full CDR (R1–R10). But it MUST also be runnable after ANY single challenge — adapting its depth to whatever architecture exists so far. After R1 it explains the cost-floor insight; after R7 it can tell the whole demand-and-access story; after R10 it is the complete venture explainer.
+**When to run:** At any stage. Before R1 (a raw concept or a PCO), write only the short stage write-up in "Stage formats" below. From R1, also the brief. At the END of the architecting process, over the full CDR (R1–R10). But it MUST also be runnable after ANY single challenge — adapting its depth to whatever architecture exists so far. After R1 it explains the cost-floor insight; after R7 it can tell the whole demand-and-access story; after R10 it is the complete venture explainer.
 
 **Output:** A single-file HTML brief in the house design system — headline + italic standfirst + 4–6 short sections of flowing argument, ranged quant woven inline, an understated honest close. Saved to the venture folder, opened in the browser.
 
@@ -99,6 +99,88 @@ Apply these before and during drafting. Each fixed a real stumble on a live vent
 
 ---
 
+## Stage formats — what a write-up may say at each stage (VA-201, RD-103, 18 November 2026)
+
+Tom, 18 November 2026: "Yes, send to R&D", on the question of a standard write-up for a new venture concept. This section is that standard. It covers every stage, from a raw idea to the full design record.
+
+**The question at every stage:** what has the record at this stage shown, and what is still a guess? A write-up claims only what its stage's record holds. A later stage adds parts; it never removes the earlier ones, except that gate 3 and the full stage have their own shapes (VA-201 amendments 3 and 4).
+
+**One opening for every stage** (Tom's template, RD-101, 11 November 2026):
+
+> Today, [the paying customer, counted] try to get [outcome] by [routine].
+
+The second sentence changes with the stage, as the table says.
+
+| Stage | Record it reads | Second sentence | Parts it must have, in this order | It must not claim |
+|---|---|---|---|---|
+| **concept** (before the PCO) | the note that names the idea | "We think there may be a better way: [the idea in one sentence]. Nothing has been designed yet." | the opening · **The trouble:** one cause, and the loss to the customer, in pounds where a source gives it, red where not · **The idea** · **What we do not know yet:** at least the group size and the loss, if either is unsourced · **Next step:** the PCO session | a price, a fee, a margin, a cost floor, revenue, "we've invented" |
+| **pco** | the PCO brief | as concept | the concept parts, plus · **How many:** the group size with its source · **What it costs them:** the loss per member, with its source, and how many times the loss exceeds the price needed to pay back the investment · **Left out:** the next-broader case, and the delivery difference that left it out | as concept |
+| **r1** | the R1 record | "We've invented an alternative: [the new routine and the cost it removes]." | the pco parts, plus · **The cost floor:** as a range, with the cost that binds · **Does it pass:** the gate that decides it, and if it fails, by how much, in words | a customer gain larger than the PCO's loss, anything about why the advantage lasts |
+| **f1** (R1 to R3) | the record through R3 | as r1 | the r1 parts, plus · **One transaction:** who pays whom, how much, where the money goes · **How big:** market count × price = the most it could earn · **What decides it:** the one figure and the value at which it stops working | anything about why the advantage lasts |
+| **gate3** (gate 3, after architecting) | the full design record | as r1, in the situation | a decision memo: see **Gate 3** below | nothing beyond the record |
+| **full** (gate 4, into build: R1 to R10, after C10) | the full design record and its verification | as r1, inside the answer, after the question | a pyramid: see **The full stage** below | nothing beyond the record |
+
+**Gate 3, after architecting — a decision memo (VA-201 amendment 4, 18 November 2026).** Tom, 18 November 2026: "we need something for after architecting, where all ventures are stuck now. question is: is it worth gathering more data". The design record is complete, but its result rests on figures nobody has measured. The reader is Tom as investor, and he has one question: what should we do with this venture now? The memo answers it with one of four recommendations: **build**, **gather evidence** on one named unknown ("find out" is the plain form), **redesign**, or **stop**. Stop is a proper answer. The memo recommends; Tom decides (theory: Minto, *The Pyramid Principle*, 1987; value of information, Howard, 1966; decision gates, ISO/IEC/IEEE 15288, decision management). The proof stays in the design record. The shape, in this order:
+
+1. **Headline.** One `# ` line, 25 words or fewer: the recommendation and the reason for it.
+2. **Situation.** The opening "Today, …" with today's routine and its cost, with a source. Then the design: "We've invented an alternative: …" with its result in numbers.
+3. **Complication.** What the result rests on that we do not know yet.
+4. **Question.** "What should we do with [venture] now, given its aim of [the aim's figure] (source: PCO brief, [date])?"
+5. **Answer.** Opens with the recommendation, the same one as the headline ("Gather evidence on …", "Build …", "Redesign …", "Stop …"), and repeats the aim's figure.
+6. **Two to four key lines.** Each is a `## ` heading that gives a reason for the recommendation in one sentence of 6 to 25 words. A reason, never a step of the work: "Take-up decides the case, because the form needs about 65 in 100 hires", not "Assess take-up". Under them, these parts, each under the key line it supports:
+   - **decides:** the one unknown that decides the case, and the value at which the answer changes
+   - **others:** why the other unknowns do not change what we do next, in numbers
+   - **test:** the cheapest test that would settle the deciding unknown, with its cost in hours, days, weeks or pounds; mark an estimate as an estimate
+   - **changes:** what each result would make us do, as "If …, we … . If …, we …"
+7. **`## What we do not know yet`,** then the next step, which says "Tom decides".
+
+Each paragraph carries a hidden marker, `<!-- part: name -->`. The names: routine-today, design, complication, question, answer; decides, others, test, changes; unknown, next. The memo is 500 words or fewer; the markers are not counted. The plain-writing rules below apply. Worked example: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-103/probes/base-gate3-reference.md`.
+
+**The full stage, gate 4 into build — a pyramid (VA-201 amendment 3, 18 November 2026).** Tom, 18 November 2026: "want discontinuous change to venture concept write up - using pyramid principle vs essentially just working out way through the requirements, something which Minto warns against", and "the question is: can this venture achieve its investment case". This replaces amendment 1's order, which took the reader through R1 to R10 in turn. That order followed the work, not the reader. Minto puts the answer first, then the few points that support it, each group one kind of idea, in a logical order (theory: Minto, *The Pyramid Principle*, 1987). The parts are the same as before; their place changes. The shape, in this order:
+
+1. **Headline.** One `# ` line: the answer to the question, 25 words or fewer, with the aim's figure and a verdict word ("reaches", "falls short", "clears" or "only if").
+2. **Situation.** What the reader already accepts. The opening "Today, …" with today's routine, step by step, with numbers · how many, with its source · what it costs them, with its source · what is left out.
+3. **Trouble.** Why the cost stays: what in today's routine stops anyone inside it from removing the cost.
+4. **Question.** "Can [venture] achieve its investment case: [the aim's figure, by when, at what return] (source: PCO brief, [date])?"
+5. **Answer.** Opens "Yes", "No" or "Only if". Then "We've invented an alternative: …". Then the form's figure beside the aim's figure, with "reaches", "falls short" or "clears", and the one figure that decides it, with the value at which the form stops working.
+6. **Three key lines.** Each is a `## ` heading that states a point in one sentence of 6 to 25 words, never a label. Each answers the question the answer raises in the reader. In this order:
+   - **Customers switch** (why will they change?): the new routine · one analogy, a business or setting the reader already knows · the cost it removes: name the key monetisable cost from R2 and the step in today's routine that causes it, say that step no longer happens (in the words "no longer"), and give the cost before and what is left · why they want to try it (R4) · why nothing stops them using it (R5) · how they pay: who pays whom, how much and when, and why that leaves no buy block (R6).
+   - **It earns enough at enough volume** (does the money work?): the cost floor as a range, with the cost that sets it · whether it passes its gate, and by how much if not · how big: count × price = the most it could earn · what decides it.
+   - **The position holds for the investment period** (will it last?): who controls access to the customer and why they join (R7) · how the key supplier input stays replaceable (R10) · the key resource and how it is protected (R9) · what a customer gives up by leaving, in numbers (R8).
+   Write the point the record supports, not the topic. If the record shows the form earns enough only at high take-up, the key line says that.
+7. **`## What we do not know yet`,** then the next step.
+
+Each paragraph carries a hidden marker on the line above it, `<!-- part: name -->`. The names: routine-today, how-many, costs-them, left-out, trouble, question, answer; new-routine, analogy, cost-removed, want, use, pay; cost-floor, pass, how-big, decides; partners, suppliers, resource, switching; unknown, next. The markers let the check find each part, so the prose needs no labels. Worked example: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-103/probes/base-full-pyramid.md`.
+
+**Write it plainly (Matt Lerner's style guide; Tom, 18 November 2026: "use the Matt Lerner process to make writing less AI").** The check fails gate 3 and the full stage on any of these:
+- a label at the start of a paragraph ("How many:", "**Want:**"): start with the point
+- an em or en dash: use a full stop or a comma
+- an AI tell from `.scripts/check-voice.py`, such as "rather than", "not just X but Y", "in short:", a hedge such as "arguably", or a noun where a verb would do ("make a decision")
+
+A person also reads for the rules a check cannot test: a named actor as the subject, with the verb close behind it; the key information at the end of the sentence; each pronoun pointing to one named thing; no sentence that announces what the next one will say. Checklist: `06-Resources/Dex_System/AI_Tells_Checklist.md`.
+
+**The aim comes from the PCO (Tom, 18 November 2026: "aim comes at PCO").** The PCO brief sets the problem and the investment parameters, and from them the required cash flow a year (or, where Tom has set it, the venture's objective cash flow). Every full write-up therefore has an aim: copy it, do not set a new one. The write-up is judged on whether a cold reader can tell from it if this form reaches this aim, and what that depends on. Canon: need and goal come before concept and form (Crawley, *System Architecture*, 2015; ISO/IEC/IEEE 29148, stakeholder needs before solution).
+
+Quantify wherever the record gives a number: these parts must hold one — routine-today, how-many, costs-them, question, answer, cost-removed, pay, how-big, decides, switching. Where a claim is not self-evident, cite the theory behind it as "(theory: Name, year)"; the parts under each key line must cite at least one. A theory explains why the mechanism should work; it is not evidence that it does.
+
+**Rules for every stage:**
+- The first line is `STAGE: [concept | pco | r1 | f1 | gate3 | full] · record: [file] · [date]`.
+- The opening counts the paying customer with a source. Before the PCO, an unsourced count is red and appears again under **What we do not know yet**.
+- RD-101's rules 1 to 12 apply where their parts exist: one subject, the customer who pays; a sourced count, never a planning figure; one cause in **The trouble**; no method labels in the text.
+- If the record failed its gate, the write-up says so before **What decides it**, in plain words.
+- Length: concept up to 200 words, pco up to 300, r1, f1 and gate3 up to 500. The full stage may add the Economist brief (the workflow below) and, once there is an ask, a pitch deck (`/venture-pitch-deck-custom`).
+- Save as `{venture-slug}-writeup-{stage}-YYYY-MM-DD.md` in the venture's folder. Run the stage check, exit 0 required:
+
+```bash
+python3 .claude/skills/ive-writeup-custom/scripts/check_writeup_stage.py <file>
+```
+
+**Which tool at which stage.** concept and pco: this section only; the Economist brief needs a mechanism to explain, and none exists before R1. r1 onwards: this section, and the Economist brief scoped by Section 1. A pitch deck needs an ask, so not before f1.
+
+**Canon anchor.** Each technical review expects each document at a set level of maturity, and a document is judged against the level its review expects (IEEE 15288.2, technical reviews; ISO/IEC/IEEE 15288 §6.3.6, information management). The stage table is that rule for the write-up. The opening sentence has no SE analogue: it is venture-specific.
+
+---
+
 ## Workflow — numbered sections
 
 Work through these in order. Sections 1–2 are reading and diagnosis; 3–6 are the draft; 7 renders it.
@@ -114,7 +196,8 @@ Read the venture's design record before writing a word.
   - **After R1 only:** explain the puzzle and the cost-floor insight (the CLO and its workaround). No moat claims, no demand story.
   - **After F1 (R1–R3):** the full economics story — cost floor, value ceiling, working capital. The brief can now say what it costs, what it earns, and why the margin exists.
   - **After F2 (R4–R7):** add the demand-and-access story — why customers come, how they are reached.
-  - **After F3 / full CDR:** add why it defends itself (the moat, the switching cost, the supplier story).
+  - **Gate 3, after architecting, before any build decision:** write the decision memo — the recommendation (build, gather evidence, redesign or stop); the design and what it rests on; the question what to do now; the answer; two to four reasons. See **Gate 3** above.
+  - **After F3 / full CDR (after C10), going into build:** write it as a pyramid — the headline answer; today's routine and the trouble with it; the question whether the venture can achieve its investment case, set at the PCO; the answer; then three key lines (customers switch, it earns enough, the position holds). See **The full stage** above.
 
 State the scope explicitly to yourself before drafting: *"This brief covers the architecture through R[N]. It can honestly claim X; it must not yet claim Y."*
 
@@ -226,6 +309,8 @@ A single-file HTML brief: **headline + italic standfirst + 4–6 sections (asser
 - **Register:** zero hype words, zero exclamation marks, UK spelling, active voice, short sentences?
 - **Close:** does it end quietly on the open question — not a crescendo or a call to action?
 - **Scope honesty:** does the brief claim only what the built requirements support? (No moat story if F3 isn't designed.)
+- **Decision memo (gate 3):** read only the headline and the key lines. Could Tom decide from them alone? Is each key line a reason, not a step of the work? Would the recommended evidence change the decision either way? (VA-201 amendment 4.)
+- **Pyramid (full stage):** read only the headline and the three key lines. Do they answer the investment-case question on their own? Does each paragraph under a key line support that key line and no other? (VA-201 amendment 3.)
 
 ---
 

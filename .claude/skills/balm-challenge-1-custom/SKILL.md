@@ -120,12 +120,14 @@ This is the structural reason new markets do not form. Not product quality. Not 
 
 ## This skill IS a design loop (read first)
 
-Running R1 is not a five-section form filled once. It is one turn of the IVE design loop — **Diagnose → Theorize → Productize → Simulate** — and the loop only closes when Simulate clears. The point of the loop is *learning by reasoning*: to reason this design to failure on paper and pivot **here, in simulation — not after launch, in market.**
+Running R1 is not a five-section form filled once. It is one turn of the IVE design loop — **Diagnose → Theorize → Form-Space Expansion → Select Form → Productize → Simulate** — and the loop only closes when Simulate clears. The point of the loop is *learning by reasoning*: to reason this design to failure on paper and pivot **here, in simulation — not after launch, in market.**
 
-The four steps map onto this skill's existing structure:
+The six steps map onto this skill's existing structure:
 - **Diagnose** — Conventional BFF + Critical Limiting Operation (the at-scale cost bottleneck this challenge isolates).
 - **VA-23 at Diagnose (Head of R&D, 21 Sep 2026, object-after 23 Sep 12:30) — the bottleneck is the at-scale one.** A launch constraint — no cash, the founder's hours, no cold outreach, a pilot's volume, a phase — is not a bottleneck and does not enter Diagnose, Theorize, Productize or Simulate at any of C1–C10. Test every candidate block: can the workaround be described without a phase, a pilot, a joint venture or a bootstrap? If not, it is a launch-instance item; write it in the carried-items row "carried to pilot-instance design after R10" and nowhere else. Tom's correction, 17 Sep 2026; RD-033.
 - **Theorize** — the Workaround Theory of Change (named mechanism; prescriptive, not descriptive).
+- **Form-Space Expansion (VA-185, RD-071, the principal's request of 7 Nov 2026)** — before a form is chosen, write the allocation map of the proposed form: who owns the right or asset, who bears the risk, who receives the recovery or upside, who pays the running cost, who holds control. Then generate the other forms the theory allows. Each changes at least one allocation. A change only to price, threshold, timing or percentage is a mutation and does not count. Read earlier records of this venture or market first: a form already tried there comes in as a row with its reference. Definition: `shared/form-space.md`.
+- **Select Form** — choose the form to carry into Productize and say why. Every other form stays in the `FORM SPACE` block as open or screened out with its reason. That table is the form-coverage matrix. Run `python3 .claude/skills/balm-challenge-1-custom/scripts/check_form_space.py <this record>`: exit 0 is required before the turn is complete.
 - **Productize** — the Workaround Strategy + BFF (C1) + the CTM/AOM update (the architectural decision and its operational imprint).
 - **Simulate** — run the Model Stack (CTM→AOM→ARM→Financial Simulation→required cost per unit→FMOS); a real gate that can fail and loop you back.
 
@@ -143,7 +145,7 @@ Simulate is the IVE Model Stack carried through to a number. It is **not** a gue
 
 **Simulate — the gate with teeth (mandatory; do not skip on illustrative data).** A gate that cannot fail is theatre. Even with placeholder figures, the Simulate step must be able to fail — or the loop never fires and R1 has not been designed, only described. The Section 8 FIT gate enforces this; the rules below govern it.
 
-1. **Use the correct FMOS formula — cost denominator.** `FMOS = (WTP_low − Cost_high) / Cost_high` (Simanis, *Built to Hold*, p.7). Do **not** use `(Price − Cost) / Price` (gross-margin / price-denominator) — it is a different, incompatible metric and understates the figure. WTP_low = the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the R2 Key Monetizable Cost. Where no research or comparison exists, the ceiling is that value, marked "upper limit: no customer return taken off". Customer return prints as information (VA-181) and decides nothing. The Key Monetizable Cost sets value. It is not the price. At R1, before R2 names value, a preliminary PCO estimate stands in: the ceiling is indicative and the record marks it so. Cost_high = the AOM high-point unit cost. **Bands — single source of truth is `Forge/WS1/criteria-registry.md`; do not redefine locally.** Two gate levels, do not conflate: *This challenge's Simulate gate (per-requirement early warning):* **PASS ≥ 25% · BORDERLINE 15–24% · FAIL < 15%** — the band this skill's FIT section uses. *The whole-architecture / Phase II gate (not this skill — runs once, after all ten):* **PASS ≥ 60% · BORDERLINE 25–59% · FAIL < 25%** (60% survives the 62% average engineering cost overrun, Flyvbjerg & Gardner 2023). Use the per-requirement band here; the 60% bar is the Phase II capital gate, read by the whole-architecture pass. If these ever disagree with the registry, the registry wins. PASS and BORDERLINE stay labels on the gate reading, and the gate reading decides whether design continues. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering.
+1. **Use the correct FMOS formula — cost denominator.** `FMOS = (WTP_low − Cost_high) / Cost_high` (Simanis, *Built to Hold*, p.7). Do **not** use `(Price − Cost) / Price` (gross-margin / price-denominator) — it is a different, incompatible metric and understates the figure. WTP_low = the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the part of the R2 Key Monetizable Cost the venture removes for each customer group, read from what that group carries today (VA-191). Where no research or comparison exists, the ceiling is that value, marked "upper limit: no customer return taken off". Customer return prints as information (VA-181) and decides nothing. The Key Monetizable Cost sets value. It is not the price. At R1, before R2 names value, a preliminary PCO estimate stands in: the ceiling is indicative and the record marks it so. Cost_high = the AOM high-point unit cost. **Bands — single source of truth is `Forge/WS1/criteria-registry.md`; do not redefine locally.** Two gate levels, do not conflate: *This challenge's Simulate gate (per-requirement early warning):* **PASS ≥ 25% · BORDERLINE 15–24% · FAIL < 15%** — the band this skill's FIT section uses. *The whole-architecture / Phase II gate (not this skill — runs once, after all ten):* **PASS ≥ 60% · BORDERLINE 25–59% · FAIL < 25%** (60% survives the 62% average engineering cost overrun, Flyvbjerg & Gardner 2023). Use the per-requirement band here; the 60% bar is the Phase II capital gate, read by the whole-architecture pass. If these ever disagree with the registry, the registry wins. PASS and BORDERLINE stay labels on the gate reading, and the gate reading decides whether design continues. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering.
 2. **Name the load-bearing assumptions.** Which 2–3 inputs does the FMOS most depend on?
 3. **Run the stress test.** "What is FMOS if the three biggest cost/value assumptions all resolve badly at once?" (Flyvbjerg: complex projects average a 62% cost overrun — a passing design survives it.)
 4. **State the pivot trigger explicitly.** Write the threshold at which the gate flips to FAIL and the specific result that would force a pivot: *"Would FAIL if [assumption] crosses [value] — that is the pivot trigger."* The bar for a sound design is exactly this sentence existing.
@@ -154,23 +156,37 @@ Simulate is the IVE Model Stack carried through to a number. It is **not** a gue
 - **A pivot changes the theorem or the strategy, not the tactics.** If the core mechanism is unchanged, it is optimisation, not a pivot.
   - *Pivot when:* FMOS is negative/below-gate and cannot be fixed within the current design; a key assumption is disconfirmed and the theorem no longer holds.
   - *Do not pivot when:* results are ambiguous, or the strategy wasn't actually tested (flawed execution of the reasoning).
-- **Loop counter and the third loop (VA-151, RD-036) (Head of R&D, 21 Sep 2026, object-after 23 Sep 12:30).** Print `loop_backs: n` in the gate verdict block. At the third loop-back the run states whether the next turn is a **pivot** (the theorem or the strategy changes) or a **mutation** (same theorem, a different form), and names the FIT line that decides it. A third loop that names neither has not climbed: name one, then continue up the search ladder below (VA-177).
+- **Loop counter and the third loop (VA-151, RD-036) (Head of R&D, 21 Sep 2026, object-after 23 Sep 12:30).** Print `loop_backs: n` in the gate verdict block. At the third loop-back the run states whether the next turn is a **pivot** (the theorem or the strategy changes) or a **different form** (same theorem, at least one allocation changes; `shared/form-space.md`, VA-185), and names the FIT line that decides it. A third loop that names neither has not climbed: name one, then continue up the search ladder below (VA-177). In R1, compare the allocation maps of everything tested. If they all keep one map, Form-Space Expansion is mandatory before any further mutation: regenerate the list and write the loop-back in `expanded_at_loop` (VA-185).
+- **Owner of what is charged, and cost lines at the form (VA-188, RD-075, Head of R&D, 9 Nov 2026).** In Simulate, each revenue line prints `REVENUE LINE [name] · charges for: [asset] · owner: [actor]`, the owner taken from this form's `FORM SPACE` map. Where the owner is the customer, add `cap: £[x] alternative supplier`, the price another supplier would charge for the same service. The fit model prints `FIT form: [id] · ctm form: [id] · aom form: [id]`, all three the same. A new form re-derives every cost line that rests on an allocation (recovery, re-test, reuse share, fixed against per unit) and does not carry it from its parent.
+- **Every route the customer can use today, before the ceiling (VA-189 extended to R1, RD-078, Head of R&D, 9 Nov 2026).** Before the preliminary ceiling is set, ask three questions. (1) Which routes can the target customer use today to reach the same outcome? Draw the list from the conventional form's four activities (Sub-requirement 1). Each way of getting paid named there is its own route where it changes what the customer bears, and so are the customer's own people and a supplier in another trade. Print each as `ROUTE TODAY [name] · £[worst] / £[central] / £[best] · source: [reference] · outcome: same | not same`. A route with no source is listed as unsourced, caps the ceiling as an upper limit, and its source is a named open item; it is never dropped. A way of getting paid named in the conventional form and missing from the list is a gap: name it. Print one line for each way of getting paid the conventional form names: `GETTING PAID [term] · route: [name]` (a `ROUTE TODAY` name) or `GETTING PAID [term] · gap: [reason]`. (2) Which can the group reach? Print `CEILING [group] · £[x] · own route: reachable £[y]`, with the cheapest same-outcome route the group can reach at each corner; the ceiling is never above it. A route whose outcome is not the same is listed and sets no cap. (3) Can some group reach none of them? It prints `own route: not reachable` and keeps the ceiling from WTP_low, so the new market C1 opens stands. R2 re-reads the list per group and adds what R1 missed. "Can reach" is read on the numbers at each corner, not from what the group does today (VA-191, RD-079).
+- **A verdict rejects what it tested (VA-185).** A failed Simulate rejects the form tested. It does not reject the wider family until every material form the theory allows is tested or screened out with a reason. `rejects` and `rejects_family` in the `FORM SPACE` block state the scope, and the verdict's prose claims no more than they do.
 - **Search ladder: a run that fails does not stop at the first strategy, and a gate is never lowered (VA-177, RD-055) (Head of R&D, 23 Sep 2026, object-after 25 Sep 17:00; the principal's ruling of 23 Sep 2026: "method should keep going until a way forward is found").** When three loop-backs on one candidate do not converge, climb one rung. Each rung widens the design move, never the test.
   1. *Tactics.* The current strategy, re-run with the FIT diagnosis as the brief (the loop-back above).
   2. *Pivot.* A new theorem or strategy for this requirement. Run `/ive-architecture-generator-custom` on the bottleneck for cross-domain candidates.
-  3. *Mutation.* The same theorem in a different business form.
+  3. *A different form.* The same theorem with at least one allocation changed (`shared/form-space.md`, VA-185). A change only to price, threshold, timing or percentage is a mutation, which is a rung 1 tactic and not a candidate here.
   4. *A different customer.* Return to C2 and take the next customer it ranked and did not select. For a named-business entry, take a different line of the named business and return to C1 SR1.
   5. *A wider opportunity.* Return to the PCO, widen the use case one level, and run the new shortlist from C1.
-  - **Order.** Rungs 2 and 3 run in the order the FIT line decides (VA-151). A theorem the result disproves goes to the pivot first. A sound theorem in the wrong form goes to the mutation first. Both rungs finish before rung 4.
-  - **Written list.** Before a rung starts, write its candidate list. Rung 1 has one candidate. Rung 2 takes every candidate the generator returns. Rung 3 takes every mutation named in the CONSIDERED / NOT CHOSEN block and any new one. Rungs 4 and 5 take every customer, line or use case that passes the PCO screen. Each candidate gets up to three loop-backs. A rung is finished when every candidate on its list has had them. A candidate already tried is not tried again. When every list is finished, the search does not end: see the end below (VA-184).
+  - **Order.** Rungs 2 and 3 run in the order the FIT line decides (VA-151). A theorem the result disproves goes to the pivot first. A sound theorem in the wrong form goes to a different form first. Both rungs finish before rung 4.
+  - **Written list.** Before a rung starts, write its candidate list. Rung 1 has one candidate. Rung 2 takes every candidate the generator returns. Rung 3 takes every different form named in the CONSIDERED / NOT CHOSEN block and any new one. Rungs 4 and 5 take every customer, line or use case that passes the PCO screen. Each candidate gets up to three loop-backs. A rung is finished when every candidate on its list has had them. A candidate already tried is not tried again. When every list is finished, the search does not end: see the end below (VA-184).
   - **The gate stays where it is.** The band, the stress test and the evidence rule are the registry's at every rung. Climbing changes the design, never the test. A BORDERLINE is accepted only under the close criterion below, as before.
   - **Where the ladder is climbed.** A FAIL whose lever a later requirement owns routes forward first (VA-153 branches 1 and 2). The ladder is climbed at the requirement that owns the lever. An all-worst reading under 25 per cent does not climb the ladder; a FAIL on the gate reading does (VA-179, amended 6 Nov 2026). A no pass from the Head of Verification sends the run back, by the rule in `/ive-conductor-custom` (VA-184).
   - **Rulings.** A rung that a dated principal ruling closes (for example, a ruled customer of record closes rung 4) is written "closed by ruling [date]" and skipped. With no person present, climb; never stall (VA-153 branch 4).
-  - **The end (VA-184, RD-070; the principal's ruling of 7 Nov 2026: "the agent keeps working until it finds something that is verified across all challemges - not helpful to have failures").** The run ends on one of two things: the Head of Verification's word "verified" on a design with all ten requirements complete, or a dated stop from the person you are working with. A failed form, an empty list, "provisional" and the end of a session do not end it. No gate, band or pass mark moves, and every failure stays in the record.
+  - **The end (VA-184, RD-070; the principal's ruling of 7 Nov 2026: "the agent keeps working until it finds something that is verified across all challemges - not helpful to have failures").** The run ends on one of two things: the Head of Verification's word "verified" on a design with all ten requirements complete, or a dated stop from the person you are working with. A failed form, an empty list, "provisional" and the end of a session do not end it. No gate, band or pass mark moves, and every failure stays in the record. **Desk end (VA-199, RD-095; Tom, 11 November 2026: "Yes, adopt it").** On desk figures the best word is "provisional · desk figures". A finished record, all ten requirements complete and every ★ item passing, reads that word, and the desk run ends there: it prints the deciding inputs to measure and searches no further forms on a margin. "Provisional · measured" routes as a margin.
     - *Tried.* A candidate is tried once its gate failed after three loop-backs, it was struck at an opportunity screen on its own terms, or it read a no pass on a finished record after three loop-backs. A read of an unfinished record stands as dated record, and that candidate is not yet tried.
-    - *An empty list.* Which design has not been tried, and what would it need? Run `/ive-architecture-generator-custom` on the binding constraint from the ledger's shortfalls, one level wider. A new candidate differs from every ledger entry in who pays, what is sold or which cost line it removes. A change in a number alone is not a candidate. A corrected range or new evidence may re-read a tried form, as a new dated reading with the reason; the first reading stays.
+    - *An empty list.* Which design has not been tried, and what would it need? Run `/ive-architecture-generator-custom` on the binding constraint from the ledger's shortfalls, one level wider. A new candidate differs from every ledger entry in its theorem (what is sold, or which cost line it removes), in its allocation map (who owns, bears risk, receives the upside, pays the running cost or holds control; `shared/form-space.md`, VA-185), or in its customer or use case. A change in a number alone is a mutation and not a candidate. A corrected range or new evidence may re-read a tried form, as a new dated reading with the reason; the first reading stays.
     - *Nothing new appears.* Write that, tell the person in one line and wait for new input. Do not invent candidates. This is not an end and not a failure.
     - *Early screen.* A desk sum or a printed all-worst reading may order the list and may place a candidate below another. It adds no mark and gives no verdict, and the candidate below stays untried.
+    - *Shortfall line (VA-200, RD-072; Tom, 17 November 2026: "yes to both pls").* Every candidate that reads a margin prints one line, in the `SEARCH STATE` block and in its ledger row:
+      `shortfall: gate [name] · bar [x] · deciding reading [y] at all-worst · gap (bar − y) ÷ bar = [z] · basis [item 30 version in force] · other gates below the bar: [name, gap] … · total gap [sum of gaps]`
+      *The basis, fixed (VA-200 repair, RD-102 comparison 1, Head of R&D, 18 November 2026).* Six runners read the line six ways, so the basis is set here and not chosen by the run:
+      - **Gates:** item 30's two margin tests only. (a) fit margin, price ceiling ÷ cost floor − 1, bar 25 per cent. (b) business margin, price ÷ whole cost − 1, bar 10 per cent. Each test takes its own bar; never read (b) against 25. The challenge gate band, a cash-flow gate, a scale line or any other check is not a gate in this line.
+      - **Reading:** each test at all-worst, every input at its worst end, volume included, as item 30 reads it. Not the central reading the challenge gate uses. Where the record holds several all-worst readings of one test, use the lowest. Every all-worst reading counts, whatever band set it uses (the file's bands or the class bands), and a record cannot set one aside by calling it a finding or non-deciding (VA-200 amendment 2, RD-102 comparison 2, 18 November 2026). Where the model at this challenge does not vary with volume, end the line with ` · volume not read`.
+      - **Version:** the item 30 version the run's input names. If it names none, the latest version dated on or before the run date. Print the number, for example `basis item 30 v0.5`.
+      - **Gap:** (bar − y) ÷ bar as a plain number to two places, for example 3.86, not a percentage. A test at or above its bar prints a gap of `0.00` and adds nothing.
+      - **Total gap:** the sum of the positive gaps of (a) and (b) only. Nothing else is added.
+      - **A test not readable at this challenge** (for example (b) before the whole cost exists) prints `(b) not read at R1` and adds nothing. If neither test reads, the line is `shortfall: no deciding reading`.
+      - **One line per record,** for the candidate the record carries forward. A form set aside or rejected keeps its line in its own ledger row and prints none in the record.
+      A candidate with no reading on the item 30 basis prints `shortfall: no deciding reading` and is not ranked. The line orders the list only, as the early screen does: widen next the family with the smallest total gap, not the candidate with the smallest number. A smaller gap reached by a change in a number alone is a mutation, not a candidate. The line adds no mark, gives no verdict and refuses no candidate. The ledger row also carries the candidate's five-field allocation map (`shared/form-space.md`). Under VA-199, a record that reads "provisional · desk figures" ends the desk run, and this line does not reopen it.
     - *A failed form.* It goes in the ledger with its reading, and the run moves on. It is not a report to the person. If asked how it is going, tell the truth, including that nothing has passed.
     - *`SEARCH STATE` block.* Print it at each change of stream and at a stop. It is not an end, and each candidate's verdict stays as read. It holds five things:
       - the best design found: the candidate closest to the gate at the same stress conditions, with its FIT band and margin
@@ -240,6 +256,7 @@ R1 is built from five sub-requirements, worked through in order. Each sub-requir
 - What is the gold-standard way this would be solved if money were no object?
 - Who are the established players operating in this BFF?
 - What does the default customer journey look like from initial contact to post-delivery?
+- Which routes can the customer use today to reach the same outcome, on every payment term the market offers, by its own people, or from a supplier in another trade? Each becomes a `ROUTE TODAY` line with a source before the ceiling is set (VA-189, extended to R1 by RD-078).
 
 **State as a brief description:** how the solution is conventionally made, sold, delivered, and paid for — four activities, one sentence each.
 
@@ -478,6 +495,19 @@ WORKAROUND THEORY OF CHANGE
   Current state: [Specific and observable]
   Desired state: [Completed state after CLO is eliminated]
 
+FORM SPACE — R1   VA-185   (definition: shared/form-space.md; run python3 .claude/skills/balm-challenge-1-custom/scripts/check_form_space.py on this record, exit 0 required)
+  theory: [named theory the forms share]; allows: [the kinds of form the theory allows, and anything it rules out]
+  earlier_records: [files and ledger rows read for earlier forms of this venture or market, or none]
+  actors: [comma-separated list; each map cell uses only these, joined by + where several share]
+  loop_backs: [n]
+  expanded_at_loop: [loop-back at which the list of forms was last regenerated; 0 on the first turn]
+  next_move: [form | pivot | mutation | customer | use case | none]
+  rejects: [ids of tested forms this verdict rejects, comma-separated, or none]
+  rejects_family: [no | yes]
+| form | kind | of | status | right_owner | risk_bearer | upside_recipient | cost_payer | control_holder | reference_or_reason |
+|---|---|---|---|---|---|---|---|---|---|
+| [F1] | [form, mutation or pivot] | [parent row, or -] | [tested, screened out or open] | [who] | [who] | [who] | [who] | [who] | [record and verdict if tested; why if screened out; - if open] |
+
 WORKAROUND STRATEGY
   [One to three sentences — the architectural direction, not the product feature]
 
@@ -556,6 +586,8 @@ After arriving at any answer, ask: is there a simpler version of this mechanism 
 ---
 
 ## Generative discipline — mutate the BFF, don't justify it (VA-1 / VA-3 / VA-4)
+
+*Here "mutate" keeps its older sense: a real change to the business form against the conventional one. In the search ladder and VA-185, "mutation" alone means a change only to price, threshold, timing or percentage.*
 
 Reference: `04-Projects/Family_High_Performance/context/va-design-discipline.md`
 
@@ -826,15 +858,18 @@ COST FLOOR — four-layer breakdown        £/unit
   IC   (WC for customer financing        £[X]
         = PVC × (rate/12) × avg months)
   ─────────────────────────────────────────────
-  COST FLOOR (PVC + RC + IC only)        £[X]   ← SC excluded until R3
+  COST FLOOR (PVC + RC + IC only)        £[X]   ← SC excluded until R3; SC enters at R3 close (RD-080)
 
 PRICE CLEARING 25% MARGIN               £[Y]   ← cost floor × 1.25. Not FIT Startup's required price
-PRICE CEILING (preliminary = WTP_low)   £[Z]   ← PCO estimate; indicative until R2 names value
+ROUTE TODAY [name] · £[worst] / £[central] / £[best] · source: [ref] · outcome: same | not same   ← one line per route (VA-189, RD-078)
+GETTING PAID [term] · route: [name] | gap: [reason]                                         ← one line per way of getting paid in the conventional form
+CEILING [group] · £[x] · own route: reachable £[y] | not reachable                           ← never above the cheapest reachable same-outcome route
+PRICE CEILING (preliminary = WTP_low)   £[Z]   ← PCO estimate, capped by the CEILING line; indicative until R2 names value
 
 HEADROOM                                £[W]   ← ceiling minus the price clearing 25% margin
 FMOS                                    [X]%   ← (WTP_low − Cost_high) ÷ Cost_high
 
-⚠ SC layer not included — FMOS is indicative only until R3 is solved.
+⚠ SC layer not included — FMOS is indicative only until R3 is solved. SC enters the floor at R3 close. From then on every floor holds PVC, RC, SC and IC, and each line left out names the rule that lets it out (RD-080).
 
 VERDICT: [PASS / BORDERLINE / FAIL]
 ```
@@ -853,10 +888,13 @@ GATE VERDICT — on the cumulative architecture C1 to C[N]
   verification:      [artefact filename, or NONE — a requirement without one closes PROVISIONAL at most]  VA-90
   inherited:         [worst verdict of any prior challenge this builds on, and which]
   repairs:           [any upstream failed check this closes — name it, show the arithmetic — or "none"]
-  loop_backs:        [n this requirement; at 3 — pivot / mutation, stated, with the FIT line that decides]   VA-151
+  loop_backs:        [n this requirement; at 3 — pivot / different form, stated, with the FIT line that decides]   VA-151
   ladder:            [rung 1–5 · candidate k of n on that rung · rungs closed by ruling, or "none"; at a change of stream or a stop, the SEARCH STATE block]   VA-177, VA-184
+  form_space:        [rejects: ids · family: no/yes · expanded at loop n · next move · check exit 0]   VA-185
   loop-gate branch:  [for every FAIL — this / adjacent / non-adjacent owner · re-derived cap · autonomous choice, with record]   VA-153
-  all-worst:         [fit and business margin at all-worst, volume included; lowest volume stated, or named as not yet read; missing lines named]   VA-179
+  all-worst:         [fit and business margin at all-worst, volume included: corner [x]% · searched [y]% with the search named, or searched: not run · [reason]; lowest volume stated, or named as not yet read; missing lines named]   VA-179, VA-183
+  sums checked:      [`python3 -I .claude/skills/shared/generators/check_record_sums.py --gate <this record>`: exit 0, or each refused line named. Every printed result is a SUM line, every cost a COST LINE, and a cost the text says is in a row carries IN COST LINE. A result the checker cannot recalculate fails the financial limb (RD-082, RD-083, RD-086)]   VA-193
+  method:            [`python3 -I .claude/skills/shared/generators/method_stamp.py write <run folder> C[N]`: print its line — commit · on GitHub yes/no · uncommitted method files N. Then `check <run folder>` exit 0. A run with no stamp at open is refused (RD-087): when the run opens, before any challenge work, run `method_stamp.py write <run folder> open` once]   VA-195
   closes:            [optional; not required for an all-worst reading under 25 per cent (amended 6 Nov 2026). If given — each close: later challenge · amount · arithmetic · input moved; margin recomputed with all applied at once]   VA-179
   range reading:     [chance of nil · chance of 25 per cent · difference volume makes · band ends: limit or one in ten, run default, exceptions named; or n/a with the reason]   VA-180
   customer return:   [low value ÷ offered price − 1 at worst · upfront or from proceeds · independence: NOT shown · shared input: price · restates an assumed share?; n/a at C1]   VA-181
@@ -868,9 +906,9 @@ GATE VERDICT — on the cumulative architecture C1 to C[N]
   VERDICT:           [PASS / PROVISIONAL / FAIL]  — may not exceed `inherited` unless a repair is shown
 ```
 
-1. **Use the correct FMOS formula — cost denominator.** `FMOS = (WTP_low − Cost_high) / Cost_high` (Simanis, *Built to Hold*, p.7). Do **not** use `(Price − Cost) / Price` (gross-margin / price-denominator) — it is a different, incompatible metric and understates the figure. WTP_low = the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the R2 Key Monetizable Cost. Where no research or comparison exists, the ceiling is that value, marked "upper limit: no customer return taken off". Customer return prints as information (VA-181) and decides nothing. The Key Monetizable Cost sets value. It is not the price. At R1 a preliminary PCO estimate stands in, and the record marks it indicative. Cost_high = the cost floor (AOM high-point unit cost).
+1. **Use the correct FMOS formula — cost denominator.** `FMOS = (WTP_low − Cost_high) / Cost_high` (Simanis, *Built to Hold*, p.7). Do **not** use `(Price − Cost) / Price` (gross-margin / price-denominator) — it is a different, incompatible metric and understates the figure. WTP_low = the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the part of the R2 Key Monetizable Cost the venture removes for each customer group, read from what that group carries today (VA-191). Where no research or comparison exists, the ceiling is that value, marked "upper limit: no customer return taken off". Customer return prints as information (VA-181) and decides nothing. The Key Monetizable Cost sets value. It is not the price. At R1 a preliminary PCO estimate stands in, and the record marks it indicative. Cost_high = the cost floor (AOM high-point unit cost).
 
-**For R1:** Price ceiling is not yet defined — use a preliminary estimate from PCO (what the target customer can pay) as WTP_low. Note the result is indicative until R2 defines the KMC, and again until R3 adds the SC layer.
+**For R1:** Price ceiling is not yet defined — use a preliminary estimate from PCO (what the target customer can pay) as WTP_low, capped for each group at the cheapest same-outcome route it can reach today from the `ROUTE TODAY` list (VA-189, extended to R1 by RD-078). Note the result is indicative until R2 defines the KMC, and again until R3 adds the SC layer.
 
 **Verdicts (cost-denominator FMOS):**
 - **PASS (≥25%):** The financial limb's first half clears. Proceed to the three-limb close below — never straight to Section 9.
@@ -942,8 +980,8 @@ Four checks. Each returns PASS or FAIL, and a FAIL is disposed of at Step 4 like
 **Executable checks on this limb (sealed toolchain, 16 September 2026).** From the vault root, run and paste the result lines:
 
 ```
-python3 .claude/skills/shared/generators/check_model_coverage.py <ctm.yaml> <aom.yaml>
-python3 .claude/skills/shared/generators/check_requirement_trace.py <aom.yaml>
+python3 .claude/skills/shared/generators/check_model_coverage.py <ctm.yaml> --aom <aom.yaml>
+python3 .claude/skills/shared/generators/check_requirement_trace.py <ctm.yaml> --aom <aom.yaml>
 ```
 
 A `REFUSED` result is a FAIL on this limb, disposed at Step 4. A check that cannot run because a model file is missing is a FAIL on the model, not a pass.
@@ -1013,10 +1051,13 @@ GATE VERDICT — on the cumulative architecture C1 to C[N]
   verification:      [artefact filename, or NONE — a requirement without one closes PROVISIONAL at most]  VA-90
   inherited:         [worst verdict of any prior challenge this builds on, and which]
   repairs:           [any upstream failed check this closes — name it, show the arithmetic — or "none"]
-  loop_backs:        [n this requirement; at 3 — pivot / mutation, stated, with the FIT line that decides]   VA-151
+  loop_backs:        [n this requirement; at 3 — pivot / different form, stated, with the FIT line that decides]   VA-151
   ladder:            [rung 1–5 · candidate k of n on that rung · rungs closed by ruling, or "none"; at a change of stream or a stop, the SEARCH STATE block]   VA-177, VA-184
+  form_space:        [rejects: ids · family: no/yes · expanded at loop n · next move · check exit 0]   VA-185
   loop-gate branch:  [for every FAIL — this / adjacent / non-adjacent owner · re-derived cap · autonomous choice, with record]   VA-153
-  all-worst:         [fit and business margin at all-worst, volume included; lowest volume stated, or named as not yet read; missing lines named]   VA-179
+  all-worst:         [fit and business margin at all-worst, volume included: corner [x]% · searched [y]% with the search named, or searched: not run · [reason]; lowest volume stated, or named as not yet read; missing lines named]   VA-179, VA-183
+  sums checked:      [`python3 -I .claude/skills/shared/generators/check_record_sums.py --gate <this record>`: exit 0, or each refused line named. Every printed result is a SUM line, every cost a COST LINE, and a cost the text says is in a row carries IN COST LINE. A result the checker cannot recalculate fails the financial limb (RD-082, RD-083, RD-086)]   VA-193
+  method:            [`python3 -I .claude/skills/shared/generators/method_stamp.py write <run folder> C[N]`: print its line — commit · on GitHub yes/no · uncommitted method files N. Then `check <run folder>` exit 0. A run with no stamp at open is refused (RD-087): when the run opens, before any challenge work, run `method_stamp.py write <run folder> open` once]   VA-195
   closes:            [optional; not required for an all-worst reading under 25 per cent (amended 6 Nov 2026). If given — each close: later challenge · amount · arithmetic · input moved; margin recomputed with all applied at once]   VA-179
   range reading:     [chance of nil · chance of 25 per cent · difference volume makes · band ends: limit or one in ten, run default, exceptions named; or n/a with the reason]   VA-180
   customer return:   [low value ÷ offered price − 1 at worst · upfront or from proceeds · independence: NOT shown · shared input: price · restates an assumed share?; n/a at C1]   VA-181
@@ -1050,8 +1091,10 @@ Four clauses.
 **Executable check on composition (sealed toolchain, 16 September 2026).** Before stating the cumulative verdict, run:
 
 ```
-python3 .claude/skills/shared/generators/check_verdict_order.py <verdict file or run record>
+python3 .claude/skills/shared/generators/check_verdict_order.py <run>/outputs/verdict-record.yaml
 ```
+
+The check does not read the challenge record. It reads a separate verdict record, one per run. At C1, make it with `check_verdict_order.py --template > <run>/outputs/verdict-record.yaml` and fill in R1. Add each later requirement as it closes; never rewrite an earlier entry (RD-102, 18 November 2026).
 
 A `REFUSED` result means a verdict exceeds the worst verdict it rests on; the cumulative verdict is then the script's, not the prose's. The regression walk of 16 September found eight such lifts in one run — the script exists because reading did not catch them.
 
@@ -1059,8 +1102,10 @@ A `REFUSED` result means a verdict exceeds the worst verdict it rests on; the cu
 
 ```
 python3 .scripts/check-registry-close.py --template 1
-python3 .scripts/check-registry-close.py <run>/outputs/c1.md
+python3 .scripts/check-registry-close.py <run>/outputs/c1.md --challenge 1
 ```
+
+Always give `--challenge 1`. Without it the check reads the challenge from the file name, and a record not named `c1.md` is refused (RD-102, 18 November 2026).
 
 A `FAIL` result means the challenge is not closed. Fill the missing rows before the verdict, not at verification. The 2 October run closed every challenge with registry rows unread and repaired twelve of them at verification; a paragraph did not prevent it.
 

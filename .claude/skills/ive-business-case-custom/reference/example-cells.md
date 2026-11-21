@@ -8,7 +8,7 @@ Cite a figure in the business case as its name in this table, for example `margi
 
 | Name | Cell | Base value | Meaning |
 |---|---|---|---|
-| `scenario` | '1 Master'!$B$4 | 1 | Scenario switch: 1 base, 2 all-low, 3 all-high |
+| `scenario` | '1 Master'!$B$4 | 1 | Scenario switch: 1 base, 2 all-low, 3 all-high, 4 every input at its adverse end (the worst corner) |
 | `tam` | '2 Customers'!$B$5 | 1,292,000 | Total addressable market, households or customers |
 | `units` | '2 Customers'!$B$6 | 34 | Number of operating units at scale |
 | `customers_per_unit` | '2 Customers'!$B$9 | 2,280 | Customer base per operating unit at steady state |
@@ -41,17 +41,17 @@ Cite a figure in the business case as its name in this table, for example `margi
 | `cost_per_transaction` | '9 Unit costs'!$B$18 | 43.47 | Whole cost per transaction — the cost floor |
 | `margin_of_safety` | '10 Pricing'!$B$6 | 33.4% | Margin of safety at the interim price, base scenario |
 | `interim_price` | '10 Pricing'!$B$5 | 58.00 | Interim price per transaction |
-| `verdict` | '10 Pricing'!$B$8 | PASS | Verdict on the margin of safety: PASS, BORDERLINE or FAIL |
-| `required_price` | '10 Pricing'!$B$9 | 54.34 | Required price per transaction at the target margin of safety |
-| `price_uplift_to_target` | '10 Pricing'!$B$10 | 93.7% | Price uplift needed to reach the target margin of safety (required ÷ interim) |
+| `verdict` | '10 Pricing'!$B$8 | 25% or more | Band of the margin of safety: 25% or more, 15% to 24% or under 15%. A reading, not a verdict. The Head of Verification decides. |
+| `required_price` | '10 Pricing'!$B$9 | 54.34 | Price per transaction clearing the target margin of safety |
+| `price_uplift_to_target` | '10 Pricing'!$B$10 | 93.7% | Price clearing the target margin as a share of the interim price (that price ÷ interim); above 100% an uplift is needed, below 100% none is |
 | `margin_from_failure` | '10 Pricing'!$B$11 | 18.4% | Margin of safety less the 15% floor, in percentage points |
 | `price_fall_to_floor` | '10 Pricing'!$B$12 | 8.01 | Price fall per transaction that takes the margin of safety to the 15% floor |
-| `required_price_product_1` | '10 Pricing'!$C$15 | 74.94 | Required price at the target margin of safety — Full service |
-| `required_price_product_2` | '10 Pricing'!$C$16 | 23.42 | Required price at the target margin of safety — Safety check |
+| `required_price_product_1` | '10 Pricing'!$C$15 | 74.94 | Price clearing the target margin of safety — Full service |
+| `required_price_product_2` | '10 Pricing'!$C$16 | 23.42 | Price clearing the target margin of safety — Safety check |
 | `binding_input` | '10 Pricing'!$B$33 | Full service — price | The input whose adverse end lowers the margin of safety most |
 | `margin_of_safety_worst_corner` | '10 Pricing'!$B$34 | -43.2% | Margin of safety with every banded input at its adverse end |
 | `unit_surplus` | '11 Unit P&L'!$B$17 | 6,627 | Surplus per operating unit per month at the interim price |
-| `unit_surplus_at_required` | '11 Unit P&L'!$C$17 | 4,955 | Surplus per operating unit per month at the required price |
+| `unit_surplus_at_required` | '11 Unit P&L'!$C$17 | 4,955 | Surplus per operating unit per month at the price clearing the target margin |
 | `venture_surplus_per_month` | '12 Venture P&L'!$D$20 | 225,304 | Venture surplus per month at scale, interim price |
 | `venture_surplus_per_year` | '12 Venture P&L'!$D$21 | 2,703,643 | Venture surplus per year at scale, interim price |
 | `venture_revenue_per_month` | '12 Venture P&L'!$D$5 | 899,232 | Venture revenue per month at scale |
@@ -98,7 +98,7 @@ Cite a figure in the business case as its name in this table, for example `margi
 | `forecast_loan_outstanding_year_4` | '18 Forecast balance sheet'!$E$8 | 5,616 | Loan outstanding, end of year 4 |
 | `forecast_net_assets_year_5` | '18 Forecast balance sheet'!$F$11 | 1,081,878 | Forecast net assets, end of year 5 |
 | `forecast_loan_outstanding_year_5` | '18 Forecast balance sheet'!$F$8 | 0 | Loan outstanding, end of year 5 |
-| `all_checks` | '19 Check'!$D$17 | ALL CHECKS PASS | ALL CHECKS PASS when every check row passes |
+| `all_checks` | '19 Check'!$D$17 | all checks agree | all checks agree when every check row agrees |
 
 ## Line items (tabs 3 to 6 — the amounts entered for each asset, running cost, start-up and development line)
 
@@ -195,4 +195,4 @@ Cite a figure in the business case as its name in this table, for example `margi
 | Safety check — cost of goods per transaction | high | 32.1% | -1.3% |
 | Reachable population (whole venture) | low | 33.1% | -0.4% |
 
-Binding input: **Full service — price**. Margin of safety at the worst corner (every input adverse): **-43.2%**. Verdict at base: **PASS** (33.4% against a 25% gate).
+Binding input: **Full service — price**. Margin of safety at the worst corner (every input adverse): **-43.2%**. Reading at base: 33.4%, band 25% or more. Set tab 1 B4 to 4 to reproduce the worst corner live. A reading, not a verdict. The Head of Verification decides.

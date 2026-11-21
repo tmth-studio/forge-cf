@@ -5,7 +5,7 @@ description: IVE Design Loop — OPTIONAL status-board and router across the ten
 
 # IVE Design Loop — optional status board / router
 
-**Read this first.** The design loop now lives inside each challenge skill. As of June 2026, every `balm-challenge-N-custom` skill carries its own "This skill IS a design loop" section — the full Diagnose→Theorize→Productize→Simulate sequence, the FIT gate with teeth (correct cost-denominator FMOS, stress test, explicit pivot trigger), the loop-back on FAIL, and the pivot discipline. **Invoking a challenge skill directly runs the complete loop.** You do not need this wrapper to get the loop.
+**Read this first.** The design loop now lives inside each challenge skill. As of June 2026, every `balm-challenge-N-custom` skill carries its own "This skill IS a design loop" section — the full Diagnose→Theorize→Productize→Simulate sequence, the FIT gate with teeth (correct cost-denominator FMOS, stress test, explicit pivot trigger), the loop-back on FAIL, and the pivot discipline. **Invoking a challenge skill directly runs the complete loop.** You do not need this wrapper to get the loop. R1's loop is longer: it adds Form-Space Expansion and Select Form between Theorize and Productize (VA-185).
 
 **What this wrapper is still good for:** the cross-challenge view — the status board (which of the ten are PASS / FAIL / BORDERLINE), the routing rules between requirements, and the whole-architecture convergence reminder (the 60% Phase II outer gate, run once after all ten). It orchestrates; it no longer enforces (the skills enforce themselves).
 

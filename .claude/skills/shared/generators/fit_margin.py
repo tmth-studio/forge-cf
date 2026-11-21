@@ -353,12 +353,17 @@ def compute_price_ceiling(model, bounding, comparisons, notes):
     frac = number(frac_block, "value", "price_ceiling.customer_surplus_fraction")
     if not str(frac_block.get("source", "")).strip():
         raise Refusal("price_ceiling.customer_surplus_fraction has no `source`")
-    comparisons.append("customer surplus fraction is between 0 and 1")
-    if not 0.0 < frac < 1.0:
+    comparisons.append("customer surplus fraction is above 0 and at most 1")
+    # RD-102 (18 Nov 2026): 1.0 is the upper limit the R1 skill asks for (VA-191,
+    # "upper limit: no customer return taken off"). Four runs met the old refusal.
+    if frac == 1.0:
+        notes.append("upper limit: no customer return taken off (fraction 1.0)")
+    if not 0.0 < frac <= 1.0:
         raise Refusal(
             "price_ceiling.customer_surplus_fraction.value is %r. It is the share "
             "of the customer's key cost the venture may capture, so it lies "
-            "strictly between 0 and 1." % frac
+            "above 0 and at most 1 (1.0 is the upper limit, no customer return "
+            "taken off)." % frac
         )
     ceiling_low, ceiling_high = kmc_low * frac, kmc_high * frac
 
