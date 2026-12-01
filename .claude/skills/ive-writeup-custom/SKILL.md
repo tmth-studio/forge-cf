@@ -3,6 +3,32 @@ name: ive-writeup-custom
 description: Produce the venture's public-facing explainer — a write-up of what the venture is and does, in the style of The Economist. Complex architecture made simple and lucid, with ranged quantitative evidence woven into the prose. Runs at any stage: a raw concept, the PCO, after any single challenge, or over the full CDR — claiming only what that stage's record holds (VA-201).
 ---
 
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
+
 # IVE Write-up — The Economist Brief
 
 **Model routing (mandatory default):** per `.claude/skills/shared/ive-model-routing.md` — scope and judge in-session; dispatch the drafting/production step to an Agent-tool subagent with `model: "opus"` and a self-contained prompt (architecture sources by absolute path, output path, this skill's craft rules). Verify the draft in-session. Skip only if Tom says "run inline".
@@ -34,7 +60,7 @@ PCO — Prime Commercial Opportunity (scope-setter; runs before all requirements
 │
 ├── F1 — Neutralise the Value Barrier
 │   ├── R1: Circumvent At-scale Cost Bottleneck       [P&L — sets the cost floor]
-│   ├── R2: Eliminate Customers' Value Bottleneck      [value ceiling — what customers pay]
+│   ├── R2: Eliminate Customers' Value Bottleneck      [customer value — what the customer gains; not the price]
 │   └── R3: Circumvent Scaling Cost Bottleneck         [balance sheet — working capital at scale]
 │
 ├── F2 — Normalise the Customer Routine
@@ -194,7 +220,7 @@ Read the venture's design record before writing a word.
 - Read the **CTM / AOM** if present — for how the venture actually delivers and who does what.
 - Identify **what architecture exists** — which requirements are solved (✓). This sets the scope of the write-up:
   - **After R1 only:** explain the puzzle and the cost-floor insight (the CLO and its workaround). No moat claims, no demand story.
-  - **After F1 (R1–R3):** the full economics story — cost floor, value ceiling, working capital. The brief can now say what it costs, what it earns, and why the margin exists.
+  - **After F1 (R1–R3):** the full economics story — cost floor, customer value, selling price, working capital. The brief can now say what it costs, what it earns, and why the margin exists.
   - **After F2 (R4–R7):** add the demand-and-access story — why customers come, how they are reached.
   - **Gate 3, after architecting, before any build decision:** write the decision memo — the recommendation (build, gather evidence, redesign or stop); the design and what it rests on; the question what to do now; the answer; two to four reasons. See **Gate 3** above.
   - **After F3 / full CDR (after C10), going into build:** write it as a pyramid — the headline answer; today's routine and the trouble with it; the question whether the venture can achieve its investment case, set at the PCO; the answer; then three key lines (customers switch, it earns enough, the position holds). See **The full stage** above.

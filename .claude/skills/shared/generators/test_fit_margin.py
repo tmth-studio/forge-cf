@@ -89,6 +89,14 @@ def main():
         m["price_ceiling"]["kmc"]["amount"] = 4.50   # margin 35% -> PASS per-requirement
     results.append(case("35% at per_requirement is PASS", per_req, 0, "PASS"))
 
+    # RD-119 (25 November 2026): a per-requirement reading prints only, so a FAIL exits 0.
+    def per_req_fail(m):
+        m["gate"] = "per_requirement"
+        m["price_ceiling"]["kmc"]["amount"] = 3.50   # margin 5% -> FAIL, printed only
+    results.append(case("5% at per_requirement prints FAIL, exit 0 (prints only)", per_req_fail, 0,
+                        "VERDICT            : FAIL"))
+    results.append(case("per_requirement FAIL says it prints only", per_req_fail, 0, "prints only"))
+
     # --- C-3: units must compose ---
     def wrong_unit(m):
         m["cost_floor"]["layers"]["rc"]["unit"] = "GBP per order"

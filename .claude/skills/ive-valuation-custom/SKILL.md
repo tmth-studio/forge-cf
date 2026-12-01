@@ -3,13 +3,39 @@ name: ive-valuation-custom
 description: IVE Venture Valuation — values an architected venture for two real users at once. (1) An investor deciding whether to back it and at what price; (2) an owner deciding what to invest going forward — what to spend next to de-risk or build, and what return that unlocks. Runs over the CDR at the end of architecting, or on any venture with at least F1 (R1–R3) economics. Bridges architecture → ranged unit economics → discounted enterprise-value range. Outputs an HTML valuation, never a single point.
 ---
 
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
+
 # IVE Venture Valuation
 
 **Model routing (mandatory default):** per `.claude/skills/shared/ive-model-routing.md` — methodology decisions, range judgments and lens verdicts stay in-session; dispatch the HTML document production to an Agent-tool subagent with `model: "opus"` and a self-contained prompt (confirmed inputs, output path, format spec). Verify the produced numbers in-session before presenting. Skip only if Tom says "run inline".
 
 **Purpose:** Turn an architected venture into a defensible **valuation range** that serves two real decisions — an investor's (back it, at what price?) and an owner's (what is worth investing *next*, and what return does it unlock?). The skill is a clean bridge: **architecture → ranged unit economics → discounted enterprise value**, reported through two lenses, with a forward capital-allocation engine that ranks the next investments by value-of-information.
 
-**When to run:** At the end of the architecting process, over the CDR (Complete Design Record) — once the BALM is consistency-audited and the financial simulation reflects the confirmed architecture. It can run earlier on any venture with at least **F1 economics confirmed (R1 cost floor, R2 value ceiling, R3 working capital)** — but the valuation is then explicitly partial (SC/IC layers and F2/F3 retention are not yet priced), and the output says so.
+**When to run:** At the end of the architecting process, over the CDR (Complete Design Record) — once the BALM is consistency-audited and the financial simulation reflects the confirmed architecture. It can run earlier on any venture with at least **F1 economics confirmed (R1 cost floor, R2 customer value and price, R3 working capital)** — but the valuation is then explicitly partial (SC/IC layers and F2/F3 retention are not yet priced), and the output says so.
 
 **Output:** A single-file HTML valuation document — SCQA header with the enterprise-value range as the BLUF; a ranged inputs table; the architecture→economics→valuation bridge; two valuation lenses; the owner-forward value-of-information ranking; a sensitivity/tornado; and an explicit statement of what the number can and cannot support.
 
@@ -36,7 +62,7 @@ PCO — Prime Commercial Opportunity (scope-setter; runs before all requirements
 │
 ├── F1 — Neutralise the Value Barrier
 │   ├── R1: Circumvent At-scale Cost Bottleneck       [P&L — sets the cost floor]
-│   ├── R2: Eliminate Customers' Value Bottleneck      [value ceiling — what customers pay]
+│   ├── R2: Eliminate Customers' Value Bottleneck      [customer value — what the customer gains; not the price]
 │   └── R3: Circumvent Scaling Cost Bottleneck         [balance sheet — working capital at scale]
 │
 ├── F2 — Normalise the Customer Routine
@@ -123,7 +149,7 @@ Apply throughout. Each fixed a real stumble on a live venture.
 
 Run these six steps in order. Each is a Section in the workflow below.
 
-1. **Assemble ranged unit economics from the architecture.** Cost floor (four layers PVC · RC · SC · IC), value ceiling (WTP = R2 Key Monetizable Cost), at-scale volume, CAC. Every input is a `[low – high]` range + credibility note (VA-32) + evidence tier (T1–T4).
+1. **Assemble ranged unit economics from the architecture.** Cost floor (four layers PVC · RC · SC · IC), customer economic value (R2 Key Monetizable Cost removed), willingness to pay and the selected selling price (three figures, pricing standard section 1a, RD-120), at-scale volume, CAC. Every input is a `[low – high]` range + credibility note (VA-32) + evidence tier (T1–T4).
 2. **Build to at-scale cash flow.** Revenue (price range × volume range) → contribution → EBITDA / operating cash, computed at both the low case and the high case.
 3. **Discount at the PCO's required return.** Use the IRR the PCO set (for Forge: **30%**). Produce an enterprise-value **range** via the two-period framework (investment period + terminal value), never a single point.
 4. **Report two valuation lenses** (both, always).
@@ -153,7 +179,8 @@ Pull these into a ranged inputs table. For **every** line: low, high, midpoint (
 | **Cost floor — RC** (running: labour + operating) | AOM activity build × rates | Sum of activity costs/unit + consumables + depreciation |
 | **Cost floor — SC** (CapEx + dev + customer acquisition) | Fin-Sim investment costs; CAC | "Acquisition costs are usually significant" — do not footnote |
 | **Cost floor — IC** (working-capital financing) | Fin-Sim WC model | `PVC × (rate/12) × weighted_avg_months`; dominant for capital-commitment models |
-| **Value ceiling — WTP** | R2 Key Monetizable Cost | Estimated by R2 soundness (VA-31), **not** surveyed |
+| **Customer economic value** | R2 Key Monetizable Cost removed | Estimated by R2 soundness (VA-31), **not** surveyed. Read for customer return; never entered as revenue |
+| **Selected selling price** | R2 price selection; willingness to pay | At or below willingness to pay (pricing standard section 1a). Never the Screen required revenue per customer |
 | **At-scale volume** | AOM × PCO penetration | Per-segment by F3 (see registry TAM note); monolithic only through F1 |
 | **CAC** | F2 attraction design / benchmark | Often T3/T4 — flag |
 | **Cost of capital / required IRR** | PCO investment parameters | Forge: 30% |
@@ -167,22 +194,23 @@ If a layer is not yet designed (e.g. SC before R3, or F2/F3 retention before tho
 Compute the full at-scale annual cash flow at **both** ends of the band:
 
 ```
-Revenue/unit      = WTP (price)                 [low / high]
+Revenue/unit      = selected selling price      [low / high]
 − Cost floor      = PVC + RC + SC + IC          [high / low]   ← worst pairing for low case
 = Net contribution/unit                          [low / high]
 × at-scale volume                                [low / high]
 = Annual net operating cash                      [low / high]
 ```
 
-**FMOS at both ends** — canonical cost-denominator formula, single source of truth `Forge/WS1/criteria-registry.md`:
+**Margin of safety and customer return at both ends** — single source of truth: run verification standard item 30 and `Forge/WS1/pricing-standard.md` section 1a (RD-120):
 
 ```
-FMOS = (Price Ceiling − Cost Floor) / Cost Floor
+Margin of safety = (low willingness to pay − high full unit cost) / high full unit cost
+Customer return  = (low value − high willingness to pay) / high willingness to pay
 ```
 
-Do not use `(Price − Cost) / Price` — that is the gross-margin / price-denominator metric and understates the figure. Report the Phase-II band: **PASS ≥ 60% · BORDERLINE 25–59% · FAIL < 25%** (the whole-architecture gate, since this runs over the CDR). If running pre-CDR on F1 only, note the per-requirement band (≥25% PASS) applies instead and the result is indicative.
+Full unit cost is the modelled required price: net present value nil at the target return, cost inputs high. It is not cost × 1.25. Do not use `(Price − Cost) / Price`. Report each against FIT's targets (margin of safety 50% or more; customer return 50% or more, 300% where large sums are at risk upfront). The verdict is the Head of Verification's, not this skill's.
 
-**Low case = pessimistic pairing.** The low EV case pairs low WTP × low volume × high cost. Do not average; pair the bad ends together — that is the case the owner must survive.
+**Low case = pessimistic pairing.** The low EV case pairs low selected selling price × low volume × high cost. Do not average; pair the bad ends together — that is the case the owner must survive.
 
 ---
 
@@ -297,7 +325,7 @@ warning block: left-border 4px #d4820a on #fff8e6 (use for the can/cannot-suppor
 - This is a custom skill, protected from Dex updates
 - Edit `.claude/skills/ive-valuation-custom/SKILL.md` to modify
 - Invoke as: `/ive-valuation-custom`
-- **FMOS formula — single source of truth:** `Forge/WS1/criteria-registry.md` — `FMOS = (Price Ceiling − Cost Floor) / Cost Floor`. Do not redefine locally.
+- **Margin of safety and customer return — single source of truth:** run verification standard item 30 and `Forge/WS1/pricing-standard.md` section 1a. Do not redefine locally.
 - **Standards:** VA-32 (ranges not points) and VA-31 (emergent ≠ unknowable) — Forge WS1 backlog
 - Related: `/ive-writeup-custom` (the narrative CDR write-up) · `/ive-fin-sim-custom` (the model this skill reads) · `/architecture-assumption-audit-custom` (the assumption ranking the VoI engine builds on) · `/architect-custom` (the design front door)
 - Two-period / terminal-value framework: Deevabits AECF Debrief (Simanis / TIL, Jan 2021)

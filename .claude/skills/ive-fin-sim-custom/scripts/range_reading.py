@@ -3,7 +3,8 @@
 
 Head of R&D, 5 November 2026, RD-062. It sets no pass mark and replaces no test. Item 30 of the run verification
 standard stays as it is. The purpose is to test what the band ends mean and whether they are honest, and to report the
-chance of nil margin and the chance of 25%.
+chance of nil margin and the chance of 50%, FIT's margin-of-safety target
+(RD-121, 26 November 2026; the old 25% figure is still saved for earlier run scripts and is not printed).
 
 This reading is not a test. It moves no item. It does not stand in for a VA-171 pessimistic value. The item 28 scorer
 does not see it (Head of Verification, 6 November 2026).
@@ -30,7 +31,7 @@ The optional side file holds what the model file cannot say:
 
 What it prints:
     central; all-worst (every input at its worst end, volume included); the definition reading (the same, volume at
-    central); the share of the way from central to all-worst the design can bear and still read 25% and nil;
+    central); the share of the way from central to all-worst the design can bear and still read 50% and nil;
     all-worst with every harmful swing halved; the distribution under two meanings of a band end and three
     dependence cases; the place of the all-worst case in that distribution; whole cost at all-worst against central
     and against the 1-in-10 high; each band against its VA-169 class band; the harmful-end check (VA-183): whether the
@@ -42,7 +43,7 @@ Two meanings of a band end are read because the record does not say which the bu
 Three dependence cases: independent; shared (0.3 between groups, 1 inside a group, the VA-171 default); together (one
 draw for every input). Mapping of tiers to VA-169 classes is an assumption, stated in CLASS_OF_TIER.
 """
-import argparse, importlib.util, json, math, pathlib, re, statistics
+import argparse, contextlib, importlib.util, io, json, math, pathlib, re, statistics
 import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -50,6 +51,7 @@ Z90 = 1.2815515655446004
 SHAPES = ("limit", "one_in_ten")
 MODES = ("independent", "shared", "together")
 RHO_SHARED = 0.3
+FIT_MARGIN = 0.50   # FIT's margin-of-safety target (v14 855); information only here
 OVERRUN = 1.62   # Built to Hold p. 7, average cost overrun for complex engineering projects, Flyvbjerg and Gardner 2023
 CLASS_BAND = {"E5": (1.0, 0.5), "E4": (0.5, 0.3), "E3": (0.3, 0.2), "E2": (0.2, 0.15), "E1": (0.15, 0.1)}  # VA-169: up, down
 CLASS_OF_TIER = {"T1": "E1", "T2": "E2", "T3": "E3", "T4": "E5", "A": "E5"}   # assumption: T4 or A is an assumed figure
@@ -186,7 +188,7 @@ def distribution(case, shape, mode, n, seed, worst_margin):
         cs.append(float(r["cost"]))
     ms, cs = np.array(ms), np.array(cs)
     return dict(median=float(np.median(ms)), bad_1_in_5=float(np.percentile(ms, 20)), chance_nil=float((ms >= 0).mean()),
-                chance_25=float((ms >= 0.25).mean()), share_at_or_below_all_worst=float((ms <= worst_margin + 1e-12).mean()),
+                chance_25=float((ms >= 0.25).mean()), chance_50=float((ms >= FIT_MARGIN).mean()), share_at_or_below_all_worst=float((ms <= worst_margin + 1e-12).mean()),
                 cost_1_in_10_high=float(np.percentile(cs, 90)), cost_median=float(np.median(cs)))
 
 
@@ -303,7 +305,7 @@ def read_case(case, n=4000, seed=20261105):
                not_applicable=getattr(case, "not_applicable", []), inputs_with_a_band=len(case.inputs), inputs_that_move_the_margin=len(rel),
                largest_three_single_swings=top3, central=float(c["margin"]), item30=wm, definition=float(dr["margin"]),
                volume_difference=float(dr["margin"]) - wm, half_swings=float(half["margin"]),
-               bearable_25=bearable(case, 0.25), bearable_nil=bearable(case, 0.0),
+               bearable_25=bearable(case, 0.25), bearable_50=bearable(case, FIT_MARGIN), bearable_nil=bearable(case, 0.0),
                cost_central=float(c["cost"]), cost_all_worst=float(w["cost"]),
                cost_ratio=float(w["cost"]) / float(c["cost"]), reference_overrun=OVERRUN)
     if "fit" in c:
@@ -527,6 +529,15 @@ def selftest():
     many = {f"i{n}": dict(low=1.0, central=2.0, high=3.0, adverse="high") for n in range(16)}
     many_fn = lambda v: dict(margin=-sum(v.values()), cost=1.0)
     assert "one input at a time" in lowest_reading(Case("many", many, many_fn))["method"], "many inputs: the print says the search is not every combination"
+    # RD-121. The print reads FIT's margin-of-safety target, 50 per cent. The old 25 per cent keys stay for saved run scripts.
+    with contextlib.redirect_stdout(io.StringIO()) as buf:
+        print_case(r)
+    shown = buf.getvalue()
+    assert "to FIT's 50% " in shown and "chance of FIT's 50% " in shown, "the print names FIT's target"
+    assert "25%" not in "".join(l for l in shown.splitlines() if "chance nil" in l or "can bear" in l), "no 25 per cent figure is printed as a reading"
+    d = r["readings"]["limit"]["independent"] if "independent" in r["readings"]["limit"] else r["readings"]["limit"]["together"]
+    assert d["chance_50"] <= d["chance_25"] <= d["chance_nil"], "a higher bar is never more likely"
+    assert r["bearable_50"] <= r["bearable_25"], "a higher bar bears less"
     print("selftest: all checks pass")
 
 
@@ -542,7 +553,7 @@ def print_case(r):
     if r.get("note"):
         print(f"note: {r['note']}")
     print(f"central {pc(r['central'])}  all-worst {pc(r['item30'])}  definition (volume at central) {pc(r['definition'])}  half swings {pc(r['half_swings'])}")
-    print(f"share of the way to all-worst it can bear: to 25% {pc(r['bearable_25'])}  to nil {pc(r['bearable_nil'])}")
+    print(f"share of the way to all-worst it can bear: to FIT's 50% {pc(r['bearable_50'])}  to nil {pc(r['bearable_nil'])}")
     print(f"whole cost all-worst / central {r['cost_ratio']:.2f} (reference average overrun {OVERRUN})  largest single swings {r['largest_three_single_swings']}")
     for key, h in r.get("harmful_end_check", {}).items():
         if isinstance(h, str):
@@ -556,7 +567,7 @@ def print_case(r):
     for s in SHAPES:
         for m in MODES:
             d = r["readings"][s][m]
-            print(f"  {s:<10} {m:<11} median {pc(d['median'])}  bad 1-in-5 {pc(d['bad_1_in_5'])}  chance nil {d['chance_nil']:.0%}  chance 25% {d['chance_25']:.0%}"
+            print(f"  {s:<10} {m:<11} median {pc(d['median'])}  bad 1-in-5 {pc(d['bad_1_in_5'])}  chance nil {d['chance_nil']:.0%}  chance of FIT's 50% {d['chance_50']:.0%}"
                   f"  draws at or below all-worst {d['share_at_or_below_all_worst']:.2%}  all-worst cost / 1-in-10 high {d['all_worst_cost_over_1_in_10_high']:.2f}")
     if r["class_compared"]:
         print(f"class bands: {r['class_narrower']} of {r['class_compared']} compared are narrower than the VA-169 default; all-worst there {pc(r['class_all_worst'])}")

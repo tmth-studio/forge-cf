@@ -1,11 +1,37 @@
 ---
 name: verify-balm-custom
-description: Verifies completeness of any venture's BALM across all 10 IVE challenges. Reads the venture's workspace transcription, applies IVE-framework criteria per sub-requirement, and produces a traffic-light report with a prioritised gap list.
+description: Verifies completeness of any venture's BALM across the nine FIT requirements and the payment-timing check. Reads the venture's workspace transcription, applies IVE-framework criteria per sub-requirement, and produces a traffic-light report with a prioritised gap list.
 ---
+
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
 
 # Verify BALM
 
-Audits the completeness of any venture's BALM across all ten IVE challenges. Reads the venture's live transcription as ground truth, assesses each named sub-requirement against IVE framework standards, and surfaces what has moved and what still needs design work.
+Audits the completeness of any venture's BALM across the nine FIT requirements and the payment-timing check. Reads the venture's live transcription as ground truth, assesses each named sub-requirement against IVE framework standards, and surfaces what has moved and what still needs design work.
 
 ---
 
@@ -30,7 +56,7 @@ PCO — Prime Commercial Opportunity (scope-setter; runs before all requirements
 │
 ├── F1 — Neutralise the Value Barrier
 │   ├── R1: Circumvent At-scale Cost Bottleneck       [P&L — sets the cost floor]
-│   ├── R2: Eliminate Customers' Value Bottleneck      [value ceiling — what customers pay]
+│   ├── R2: Eliminate Customers' Value Bottleneck      [customer value — what the customer gains; not the price]
 │   └── R3: Circumvent Scaling Cost Bottleneck         [balance sheet — working capital at scale]
 │
 ├── F2 — Normalise the Customer Routine
@@ -72,7 +98,7 @@ R1 is complete only with the `FORM SPACE` block, exit 0 from `balm-challenge-1-c
 
 ## Step 1 — Assess each challenge
 
-Work through all ten challenges in order. For each, assess every named sub-requirement against the completeness criteria below. Assign one of three statuses:
+Work through the nine requirements in FIT's order (table at the top), then the payment-timing check. For each, assess every named sub-requirement against the completeness criteria below. Assign one of three statuses:
 
 | Status | Symbol | Criteria |
 |--------|--------|----------|

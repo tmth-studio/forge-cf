@@ -299,7 +299,8 @@ def check_scale(m, R):
     S1  a model dated on or after SCALE_RULE_FROM carries a `scale` block
     S2  scale.market_size is read from the market model: it equals the sum of the named groups' counts
     S3  scale.share_at_scale names its argument at C4 and at C7
-    S4  the share at scale, and the volume as a share of the market, are at or below 100%
+    S4  the share at scale is a number above 0. A share, or a volume, above 100% of the market prints a warning with
+        a risk register line and still builds (RD-121, 26 November 2026; before then it stopped the run)
     S5  the model's volume a year equals market size x share at scale (a volume typed in is refused)
     Returns a dict for printing, or None for an older model with no block (it is warned)."""
     volume = R["units"] * R["trans"] * 12
@@ -338,17 +339,19 @@ def check_scale(m, R):
             raise ScaleRefusal(f"S3: share_at_scale names no argument at {ch}. The share is argued at C4 and C7 "
                                f"and read from there")
     share = sh.get("value")
-    if not isinstance(share, (int, float)) or share <= 0 or share > 1:
-        raise ScaleRefusal(f"S4: share at scale {share!r} is not above 0 and at or below 100%")
+    if not isinstance(share, (int, float)) or share <= 0:
+        raise ScaleRefusal(f"S4: share at scale {share!r} is not a number above 0")
     of_market = volume / mv
-    if of_market > 1:
-        raise ScaleRefusal(f"S4: the volume is {of_market:.0%} of the market. A share above 100% stops the run")
     built = mv * share
     if abs(volume - built) > 0.01 * built:
         raise ScaleRefusal(f"S5: the model's volume, {volume:,.0f} a year, is not market size {mv:,.0f} x share "
                            f"{share:.1%} = {built:,.0f}. Build the volume from the market size; do not enter it")
-    return {"line": f"volume {volume:,.0f} a year = {of_market:.1%} of a market of {mv:,.0f} "
-                    f"({ms.get('unit', 'units a year')}); share at scale {share:.1%}, argued at C4 and C7"}
+    line = (f"volume {volume:,.0f} a year = {of_market:.1%} of a market of {mv:,.0f} "
+            f"({ms.get('unit', 'units a year')}); share at scale {share:.1%}, argued at C4 and C7")
+    if of_market > 1 or share > 1:
+        line = (f"WARNING (VA-192): above 100% of the market: {line}. The margin read at this volume cannot be "
+                f"reached in this market. Write it in the risk register; it does not stop the run (RD-121)")
+    return {"line": line}
 
 
 def compute(m, values):

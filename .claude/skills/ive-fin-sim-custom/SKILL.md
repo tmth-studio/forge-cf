@@ -1,7 +1,54 @@
 ---
 name: ive-fin-sim-custom
-description: Build bottom-up IVE financial simulations as interactive single-file HTML documents. Interviews the user to gather venture inputs, then generates a live model that calculates the price clearing the target margin, FMOS, working capital, and cost drivers — following the IVE/IFC methodology by Erik Simanis (Cornell MCL).
+description: Build bottom-up IVE financial simulations as interactive single-file HTML documents. Interviews the user to gather venture inputs, then generates a live model that calculates the amount per unit that covers costs plus the target margin (not a selected price), FMOS, working capital, and cost drivers — following the IVE/IFC methodology by Erik Simanis (Cornell MCL).
 ---
+
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+
+> **AFM pass claims: the builder's cautious self-reading first (VA-207, RD-114, 24 November 2026).** Compute the bad end first, then central. Before the model's result is called a pass, write the VA-205 inputs sheet with its `cautious_reading` block and run `python3 .claude/skills/architect-custom/scripts/check_reading_inputs.py <sheet>`. The block covers:
+> - customer return against the group's own low carry today: the cheapest route the group itself uses (`group_uses: true`). A cheaper route the group does not use prints as evidence only and sets no value (RD-115 follow-on; pricing standard lines 17, 33, 39)
+> - margin of safety on cost, at the design's stated at-scale volume (item 30 lines 106–107); a 1% take-up prints as a sensitivity line only (RD-115 follow-on)
+> - payment cost per charge, from the billing schedule
+> - "from" and "up to" figures read as band ends
+> - VAT stated, and whether the customer can reclaim it
+> - each exclusion tested on the sources kept
+> - published fees current within 14 days
+> - each input's flip value
+>
+> A refused sheet is not sent for scoring. Format and reasons: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-114/rd-114-cautious-self-reading-2026-11-24.md`.
+>
+> **Pre-claim gate (VA-208, RD-116, 24 November 2026).** The words "pass" and "robust" do not go into a run record until the gate is admissible. File the cash model and the sheet in the run folder, never a scratch folder. Write `inputs_sheet: <file>` in the record. Run `python3 .claude/skills/architect-custom/scripts/check_reading_inputs.py --claim <record>` and paste its output under the claim. The sheet answers four questions:
+> - Where are the record and the model? (`reading.filed`; RI-A9)
+> - When do build, ramp and fixed cost start, and does the model run those months? (`model`; the model names `BUILD_MONTHS`, `RAMP_MONTHS`, `FIXED_COST_FROM_MONTH`; a start after month 1 cites its source and prints the margin with fixed cost from month 1; RI-A10)
+> - What sets the margin numerator? (`reading.numerator`: research or a sourced comparison, at or below every same-scope sourced low in `wtp_evidence`; a chosen price or value ÷ 1.5 reads "provisional", not pass; item 30 line 105; RI-A11)
+> - What unit and scope is the value counted on? (the same unit as the volume, per declaration or per estate rather than per firm, and the same segments as the volume priced; RI-A12)
+> - When the margin flips on a labour time, what is today's measured time, and how much does the design's mechanism take off? (`labour_band.today`: measured figure, ref, `measured: true`; `labour_band.mechanism`: saving with toc or ref; the bad end may not be lower than today × (1 − saving); VA-209, RD-118; RI-A13; R-W114)
+>
+> One judgement stays with the builder and goes in the record: does every head counted have its supervisor or manager costed? Format: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-116/rd-116-pre-claim-gate-2026-11-24.md` section 4. Regression R-W113.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
 
 # IVE Financial Simulation
 
@@ -19,7 +66,7 @@ Do not include costs for roles or operations that serve mechanisms not yet estab
 
 ---
 
-Builds a bottom-up interactive financial simulation for any IVE venture. Follows the methodology set out in the IFC paper by Erik Simanis (Cornell MCL): start from at-scale activities, build costs upward, derive the price clearing the target FMOS.
+Builds a bottom-up interactive financial simulation for any IVE venture. Follows the methodology set out in the IFC paper by Erik Simanis (Cornell MCL): start from at-scale activities, build costs upward, derive the amount per unit that covers those costs plus the target FMOS. That amount is a reading. The selling price is selected separately, from R2's customer value and willingness to pay (pricing standard section 1a).
 
 The output is a single-file HTML simulation where every assumption is editable and every calculated line is expandable to show the formula driving it.
 
@@ -48,7 +95,7 @@ PCO — Prime Commercial Opportunity (scope-setter; runs before all requirements
 │
 ├── F1 — Neutralise the Value Barrier
 │   ├── R1: Circumvent At-scale Cost Bottleneck       [P&L — sets the cost floor]
-│   ├── R2: Eliminate Customers' Value Bottleneck      [value ceiling — what customers pay]
+│   ├── R2: Eliminate Customers' Value Bottleneck      [customer value curve — what the customer gains; not the price]
 │   └── R3: Circumvent Scaling Cost Bottleneck         [balance sheet — working capital at scale]
 │
 ├── F2 — Normalise the Customer Routine
@@ -258,7 +305,7 @@ Source validation is a separate audit step, run after the simulation is built. T
 
 12. **At-scale volume.** How many units per year at scale? (Can be a range — bear/central/bull)
 13. **Target FMOS.** What financial margin of safety are you designing for? Default: 25% on cost, with 60% printed beside it as the objective (Head of Verification, 6 Nov 2026).
-    - Explain: FMOS = net contribution / total costs per unit. At 25% FMOS, the price clearing that margin = total costs × 1.25.
+    - Explain: FMOS = net contribution / total costs per unit. At 25% FMOS, a low willingness to pay of total costs × 1.25 is needed. This is not the selling price.
 
 ---
 
@@ -376,7 +423,9 @@ Each panel is a breakdown table:
 | − Mechanism cost | | "[description from interview]" |
 | **Net contribution** | bold | |
 | **FMOS** | coloured tag | "Net contribution ÷ total costs. Target: ≥[target_fmos]%. Objective: 60%" |
-| **Price clearing [target_fmos]% margin** | | "Total costs × (1 + [target_fmos]) — the revenue per unit needed to hit the FMOS target" |
+| **Amount covering [target_fmos]% margin** | | "Total costs × (1 + [target_fmos]) — what willingness to pay would have to reach. Not the selected price, and no limit on value or cost" |
+| **Selected selling price** | | "Chosen from R2 customer value and willingness to pay under the pricing standard" |
+| **Required penetration** | | "Required revenue ÷ (selected price × target population) over the PCO period, from the modelled investment, target return and net margin with the capital charge left out (pricing standard section 1a)" |
 
 FMOS tag: red below 15%, yellow from 15% to below 25%, green at 25% and above (registry bands). Label it the central reading, not the verdict on checklist item 30. Mark it indicative only unless all four cost layers are populated.
 
@@ -418,7 +467,7 @@ Vary the key lever from its baseline value down to near zero in 6–8 steps. For
 - WC cost per unit
 - Mechanism cost per unit
 - FMOS (coloured tag)
-- Price clearing the target FMOS
+- Amount covering costs plus the target FMOS
 - Saving vs baseline
 
 Highlight the row matching the current mechanism input value.
@@ -429,7 +478,7 @@ Navy panel (`background: var(--panel-bg)`), white text, Lora body.
 
 Dynamic paragraph, recalculates on every input change:
 
-> "At [X]% [lever description], the [mechanism name] reduces FMOS from [A]% to [B]% — moving the price clearing the target margin from £[C] to £[D]. The mechanism costs £[E]/unit in [cost description] against a working capital saving of £[F]/unit — a net improvement of £[G] per unit ([H]% of gross margin)."
+> "At [X]% [lever description], the [mechanism name] reduces FMOS from [A]% to [B]% — moving the amount that covers costs plus the target margin from £[C] to £[D]. The mechanism costs £[E]/unit in [cost description] against a working capital saving of £[F]/unit — a net improvement of £[G] per unit ([H]% of gross margin)."
 
 ---
 
@@ -446,8 +495,8 @@ function wc_cost_per_unit(cohorts, cost_of_goods, annual_rate) {
   // e.g. month 0 cohort = 0.5 months, month 1 = 1.5 months, court (13mo) = 13 months
 }
 
-// Price clearing the target FMOS
-function required_price(total_costs, target_fmos) {
+// Amount covering costs plus the target FMOS. Not the selling price.
+function margin_clearing_amount(total_costs, target_fmos) {
   return total_costs * (1 + target_fmos);
 }
 
@@ -492,7 +541,7 @@ All displayed numbers:
 
 ### The core insight
 
-Top-down models fail at the base of the pyramid because they start from a market share assumption ("if we capture 5% of 10M customers…"). This embeds a penetration fantasy. Simanis's approach starts from the venture at steady-state operating scale and builds costs from the ground up. The price that clears the target margin is the output, not the input.
+Top-down models fail at the base of the pyramid because they start from a market share assumption ("if we capture 5% of 10M customers…"). This embeds a penetration fantasy. Simanis's approach starts from the venture at steady-state operating scale and builds costs from the ground up. What it costs to serve, and so what customers must be willing to pay, is the output, not the input.
 
 ### 5-step bottom-up model (Simanis Part II)
 
@@ -512,14 +561,14 @@ Top-down models fail at the base of the pyramid because they start from a market
 - Add required investment return (cost of capital on total invested)
 - Add tax provision
 
-**Step 4: Preliminary price / interim margin**
-- Preliminary unit price = variable cost per unit + running cost per unit + investment cost per unit
-- At this stage: does the price clear the market? If not, the model is telling you the venture doesn't work at this scale — not that the price is wrong.
+**Step 4: Interim cost per unit and margin**
+- Interim cost per unit (not a price) = variable cost per unit + running cost per unit + investment cost per unit
+- At this stage: does R2's willingness to pay cover it? If not, the model is telling you the design does not yet work at this scale.
 
 **Step 5: Whole Cost P&L — finalize via Goal Seek**
 - Build a full P&L at the scale defined in Step 1
-- Use Goal Seek (or equivalent) to find the price at which net contribution ÷ total costs hits the target FMOS (≥25%, with 60% as the objective)
-- Key formula: `Price clearing the target margin = Total whole costs per unit × (1 + target_FMOS)`
+- Use Goal Seek (or equivalent) to find the amount per unit at which net contribution ÷ total costs hits the target FMOS (≥25%, with 60% as the objective)
+- Key formula: `Amount covering costs plus the target margin = Total whole costs per unit × (1 + target_FMOS)`. It is not the selected selling price. Select the price from customer value and willingness to pay, then recalculate required penetration, market size and investment economics at that price (pricing standard section 1a; RD-120)
 - `FMOS = Net contribution ÷ Total whole costs per unit`
 
 ### Activity driver logic (most-misunderstood element)
@@ -554,8 +603,8 @@ Every human activity must have a **volume driver** — the scale parameter that 
 // months = midpoint of the month (month 0 = 0.5, month 1 = 1.5, court = actual months)
 wc_cost = cohorts.reduce((sum, c) => sum + c.pct * cost_of_goods * (annual_rate/12) * c.months, 0)
 
-// Price clearing the target FMOS
-required_price = total_costs * (1 + target_fmos)
+// Amount covering costs plus the target FMOS. Not the selling price.
+margin_clearing_amount = total_costs * (1 + target_fmos)
 
 // FMOS
 fmos = net_contribution / total_costs
@@ -571,7 +620,7 @@ activity_cost = (time_mins / 60) * hourly_rate * volume_driver_multiplier
 ### Key distinctions from top-down modelling
 
 1. **Start from scale, not from penetration.** Define "at-scale" first, then build the cost structure for that scale. Never ask "what % of the market will we take?" — that question invites fantasy.
-   **The volume at scale is market size × share at scale (VA-192, RD-081, 11 Nov 2026).** This does not undo point 1. The cost build stays bottom-up, one unit at its designed scale. What changes is where the volume comes from. Read the market size for each customer group from the market model, where C2 states it as a sourced count and in pounds. Read the share at scale from C4 (conversion among those reached) and C7 (reach through gateway partners); it is argued there, not asserted here. Write both in the model's `scale` block (spec v1.5). The builder prints the volume as a share of the market and stops the run above 100%, or where the volume does not equal market size × share. A volume entered with no market size behind it is refused for any model dated on or after 13 Nov 2026. Reason: a simulation ran on 20.6 million bookings a year with no market size; against the range held for the market it was between 10% and 760% of it.
+   **The volume at scale is market size × share at scale (VA-192, RD-081, 11 Nov 2026).** This does not undo point 1. The cost build stays bottom-up, one unit at its designed scale. What changes is where the volume comes from. Read the market size for each customer group from the market model, where C2 states it as a sourced count and in pounds. Read the share at scale from C4 (conversion among those reached) and C7 (reach through gateway partners); it is argued there, not asserted here. Write both in the model's `scale` block (spec v1.5). The builder prints the volume as a share of the market. Above 100% it prints `WARNING (VA-192)` and the figure goes in the risk register; the run continues (RD-121, 26 November 2026; FIT v14 10760, the risk register is not a gate). It refuses to build where the volume does not equal market size × share, because the figures then contradict each other. A volume entered with no market size behind it is refused for any model dated on or after 13 Nov 2026. Reason: a simulation ran on 20.6 million bookings a year with no market size; against the range held for the market it was between 10% and 760% of it.
 2. **Whole cost, not variable cost.** Running costs and investment costs per unit are as real as direct labor. A model that omits them systematically underprices.
 3. **Volume drivers prevent the penetration trap.** If you skip volume drivers, activities that happen pre-purchase (case analysis, customer onboarding) appear cheaper than they are — because you're not accounting for the funnel above the purchase event.
 4. **Working capital is a cost line, not a note.** The financing cost of holding inventory or claims from commitment to resolution must appear in the unit economics, not in a separate capital model.

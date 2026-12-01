@@ -3,6 +3,32 @@ name: verify-venture-custom
 description: The single verification agent for any IVE/BALM venture. One command, four passes — completeness, consistency, discipline (premature design + justification-mode tell), and synthesis (coherence + real-business analogue) — producing one combined design-integrity report. Replaces running verify-balm, the consistency audit, and the premature-design audit separately.
 ---
 
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
+
 # Verify Venture
 
 The one command for checking whether a venture's design record (VDR) holds up. Runs four passes over the venture's design work and produces a single design-integrity report with one top-line verdict and a prioritised action list.
@@ -125,6 +151,8 @@ Take the latest BFF and run the synthesis test: can you name a *real, existing b
 Output of this pass: cohered / parts-bin verdict, the real-business analogue (or the flag + the missing spine).
 
 ---
+
+**Star items (run verification standard content v1.0, 25 November 2026):** ★ 18, 24, 28 (independence only), 32 (staff test only). Items 16 and 31 carry no star: they print and correct the record. A reading at exactly its bar passes (50 is a pass). Gate readings per requirement print only; item 27's 60 decides Phase II capital only. Head of R&D, RD-119.
 
 ## Scoring — the design-verification integrity score (0–100)
 

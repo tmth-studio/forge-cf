@@ -1,17 +1,81 @@
 ---
 name: balm-challenge-9-custom
-description: IVE R9 — Manufacture a Resource Moat. Identifies the core competency and key resource critical to the value proposition, then designs a Lock-Out Strategy that makes that resource scarce or inimitable so competitors cannot replicate it.
+description: FIT R8 (old IVE R9) — Manufacture a Resource Moat. Identifies the core competency and key resource critical to the value proposition, then designs a Lock-Out Strategy that makes that resource scarce or inimitable so competitors cannot replicate it.
 ---
 
-# BALM R9 — Manufacture a Resource Moat
+<!-- RD-111 FIT block -->
+> **FIT Startup is the method (Tom, 24 November 2026: "Fit for everything pls"; RD-111).** Run this skill in FIT Startup's order and on FIT's criteria. Where this file and FIT differ, FIT wins: record the difference in the run and tell the Head of R&D.
+> - IVE R9 is FIT R8 (pricing race).
+> - The switch, and each IVE rule retired or changed: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-111/rd-111-fit-switch-2026-11-24.md`.
+> - Price: `04-Projects/TMTH_Venture_Studio/Forge/WS1/pricing-standard.md`. VA-189 (today's route caps price) and VA-191 (per-group ceiling at the key cost removed) are retired wherever this file names them.
+> - Also retired at item 30 (run verification standard, content v1.0; retired from v0.8, 24 November 2026): the per-group price ceiling and the flat 1.25 charge on the cost floor. Each prints only and decides nothing. Item 30 reads FIT's test: margin of safety 50% or more, customer return 50% or more (300% where large sums are at risk upfront), state "robust".
+> - A deciding input with no direct data: `04-Projects/TMTH_Venture_Studio/Forge/WS1/estimating-standard.md`.
+> - Which site page each step fills: `04-Projects/TMTH_Venture_Studio/Forge/WS1/fit-site-step-map.md`. How the site is worked: `04-Projects/TMTH_Venture_Studio/Operations/fit-site-working-rule-2026-11-24.md`.
+> - Write the step's entries in the venture's entries file (`<run folder>/site-entries/`). The keeper enters them on the site and reads them back. This skill does not drive the browser.
+> - The verdict stays with the Head of Verification, on the run verification standard as it stands on the day.
+
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
+<!-- FIT alignment 24 Nov 2026 -->
+> **FIT alignment — 24 November 2026.** Authority: Tom, 24 November 2026: "Fit for everything pls" and "Yes, fix them all". Source: FIT Startup R8, Eliminate the Pricing Race to the Bottom (`06-Resources/IVE/FIT_Startup_snapshot_2026-11-04/landing_page_v14.html`, lines 5965 to 6271). Fault list: `04-Projects/TMTH_Venture_Studio/Operations/plan-90/kr410-root-cause-2026-11-24.md`, sections "R3 to R9 faults against FIT" and "Design reviews, Simulate and faults A, D and E". Where this file and FIT differ, FIT wins. This note governs every place below that it names.
+>
+> - **FIT's R8 output is one thing:** "A Lock-Out Strategy" that prevents competitors replicating the product at equivalent quality "by controlling or accumulating the Key Resource that underlies product quality and defensibility" (v14 5982). The risk is that competitors replicate the product and "drive prices down through commoditization" (v14 5973).
+> - **FIT's R8 steps, in FIT's order:** (1) Detect — map the Required Core Competency (v14 6001, 6046), with primary research from "each cluster in your target market" (v14 6055); (2) Diagnose — identify the Key Resource (v14 6075); (3) Derive — Lock-Out Theory of Change, then Lock-Out Strategy (v14 6104, 6105); (4) Productize (v14 6141, 6145); (5) Evaluate Risk — "What could make this architecture fail?" (v14 6155, 6166). Design Review 3 comes after R9, not here, and FIT's reviews are not gates.
+> - **What prints as information, never as a stop:**
+>   - margin of safety = (low willingness to pay − high full unit cost) ÷ high full unit cost, against FIT's target of 50% or more
+>   - customer return = low value ÷ high price − 1, against FIT's targets: 50% to 100% or more for a small ticket, 300% to 1,000% or more for a big ticket
+>   - a reading below target prints `WARNING — carried to the next challenge`. A warning is not a stop.
+> - **The one loop-back (FIT's staff test).** The advantage must be "a structural output of the core business concept" that "compounds with scale" and "does not need to be maintained through operational effort or capital investment" (v14 6141, 6145). FIT asks whether a new entrant could replicate it "by simply hiring more staff or investing more capital" (v14 6145). If staff work for each unit or customer keeps the advantage, or more staff would copy it, R8 is not done: go back within R8 to Derive. This is the only loop-back, as at R1.
+> - **Changes in this file:**
+>   1. The output, definition and plain-English text follow FIT (v14 5973, 5977, 5982).
+>   2. The opening checklist follows FIT's order: theory of change before strategy (v14 6104).
+>   3. SR1 follows FIT's research mindset (v14 6050) and caution (v14 6079), and adds cluster research (v14 6055).
+>   4. SR2 asks FIT's question (v14 6115).
+>   5. The strategy routes are FIT's four: scale accumulation, exclusive relationships, proprietary process development, institutional trust building (v14 6105). "Substitute development" is removed: making an input non-scarce for the venture is R9's work (v14 6284). Our older names "exclusivity capture" and "structural bypass" are removed (RD-121): FIT already names exclusive relationships and proprietary process development (v14 6105).
+>   6. Productize adds FIT's compounding test and the staff test. The "unrelated new asset" limit and the at-scale test print as diagnostics.
+>   7. Sub-requirement 4, Evaluate Risk, is added with a risk register.
+>   8. Simulate and the 25% bands now print as information. The flat price line on the cost floor and the key cost as a price limit are removed (RD-120). No reading sends the design back.
+>   9. Customer return prints against FIT's targets, as a warning carried forward.
+>   10. These rules of ours have no FIT source and now print as diagnostics that do not stop or hold a design: the mutation gate and justification-mode stop (SR3), the mandatory handoff hold, the HARD GATE on the design record, the actor-table and BFF-delta FAILs, the search ladder and the three-loop-back limit, the theory robustness FAIL, the three-limb close and its PROVISIONAL caps, and the verification-artefact cap.
+>   11. No count of loop-backs drops a candidate (fault E). The staff test sends R8 back to Derive as often as it fails. Only a design review that chooses iterate changes or drops a candidate, with the reason written. Changed in the loop-back note and the ladder's end rules.
+>   12. The 60% whole-architecture figure was called "the Phase II capital gate". It now prints as information only. Its source is Simanis, not FIT. Item 30's FIT test decides the move to engineering (`Forge/WS1/run-verification-standard.md`, content v1.0).
+>   13. The old BORDERLINE label no longer says "revise once" or that the reading decides whether design continues. It prints; below FIT's target it prints a warning carried forward, and design continues.
+>   14. "Design defect → FAIL. Return to Diagnose" now prints a warning, names the lever and adds it to the SR4 risk register. Only the staff test returns to Derive.
+> - **Not changed:** the sealed checking scripts. They run as before. Their results print and do not stop R8. Item 30 stays with the Head of Verification at Simulate.
+> - **Ruled, RD-121 (26 November 2026):** "structural bypass" and "exclusivity capture" are dropped. Use FIT's four routes by their FIT names (v14 6105).
+
+# FIT R8 (old IVE R9) — Manufacture a Resource Moat
 
 **Purpose:** Manufacture a state of scarcity or inimitability for a resource or asset needed for delivering on the customer value proposition. R9 builds a resource moat that makes it hard for competitors to enter. This is an offensive positioning move — it does not merely defend against external leverage (that is R10); it actively makes a critical resource structurally unavailable to competitors.
 
-**When to run:** After R8 (Create a Switching Cost) is solved. R9 is the second requirement of Function 3. It must be resolved before R10 (Manufacture Replaceability of the Key Supplier Input).
+**When to run (FIT order, RD-112):** After FIT R7 (customer defection, `/balm-challenge-8-custom`). This is FIT R8, pricing race; FIT reads it as making a key resource scarce (*The Wrong Level* p. 14). It comes before FIT R9 (supplier control).
 
-**Output:** Required Core Competency, Key Resource, Lock-Out Strategy, and Lock-Out Theory of Change. Together these constitute the R9 component of the new Business Form Factor.
+**Output (FIT v14 5982):** "A Lock-Out Strategy — a specific approach that prevents competitors from replicating the venture's product at equivalent quality by controlling or accumulating the Key Resource that underlies product quality and defensibility." The working parts are the Required Core Competency, Key Resource, Lock-Out Theory of Change, Lock-Out Strategy and FIT's risk register. Together these constitute the R8 component of the new Business Form Factor.
 
-**Handoff to:** R10 — Manufacture Replaceability of the Key Supplier Input.
+**Handoff to (FIT order, RD-112):** FIT R9, supplier control (`/balm-challenge-10-custom`).
 
 ---
 
@@ -36,7 +100,7 @@ PCO — Prime Commercial Opportunity (scope-setter; runs before all requirements
 │
 ├── F1 — Neutralise the Value Barrier
 │   ├── R1: Circumvent At-scale Cost Bottleneck       [P&L — sets the cost floor]
-│   ├── R2: Eliminate Customers' Value Bottleneck      [value ceiling — what customers pay]
+│   ├── R2: Eliminate Customers' Value Bottleneck      [customer value — what the customer gains; not the price]
 │   └── R3: Circumvent Scaling Cost Bottleneck         [balance sheet — working capital at scale]
 │
 ├── F2 — Normalise the Customer Routine
@@ -65,20 +129,25 @@ PCO — Prime Commercial Opportunity (scope-setter; runs before all requirements
 
 C9 builds a resource moat that makes it hard for competitors to enter.
 
+**FIT's definition (v14 5973; FIT alignment, 24 November 2026).** FIT R8 is "Eliminate the Pricing Race to the Bottom": eliminate "the risk that competitors replicate the venture's product and drive prices down through commoditization." It identifies the Key Resource, "the core competency or asset that is both required to deliver the venture's product and not easily replicable by a competitor", and designs the venture "to control or accumulate that resource" structurally. In plain English (v14 5977): competitors replicate the product without the competency that makes it effective, and the Lock-Out Strategy makes sure the venture controls that competency. Where the definition above differs, FIT's wins.
+
 **R9 vs R10 distinction:** R9 is about the competitive moat — making a critical resource structurally unavailable to competitors. R10 is about supplier leverage — making the venture's key input replaceable so suppliers cannot extract value. These are distinct architectural moves. Confusing them produces a venture that is defensively designed in the wrong direction.
 
 ---
 
 ## This skill IS a design loop
 
-Running R9 is not a three-section form filled once. It is one turn of the IVE design loop — **Diagnose → Theorize → Productize → Simulate** — and the loop only closes when Simulate clears. The point of the loop is *learning by reasoning*: to reason this design to failure on paper and pivot **here, in simulation — not after launch, in market.** R9 is an F3 challenge; it still runs the Simulate gate. The cost floor updates with the resource-moat activities R9 adds, so the gate is live — do not skip it because "it's a moat challenge."
+*FIT alignment (Tom, 24 November 2026: "Fit for everything pls"). FIT's R8 has five steps: Detect, Diagnose, Derive, Productize, Evaluate Risk (v14 6001 to 6166). The loop closes when those five are done. Simulate below runs and prints as information; it does not hold or send back R8. The only loop-back is FIT's staff test in Productize, back to Derive.*
+
+Running R9 is not a three-section form filled once. It is one turn of the IVE design loop — **Diagnose → Theorize → Productize → Simulate** — with Evaluate Risk (SR4) at the end. The old rule "the loop only closes when Simulate clears" is retired at R8. The point of the loop is *learning by reasoning*: to reason this design to failure on paper and pivot **here, in simulation — not after launch, in market.** R9 is an F3 challenge; it still runs the Simulate gate. The cost floor updates with the resource-moat activities R9 adds, so the gate is live — do not skip it because "it's a moat challenge."
 
 The four steps map onto this skill's existing structure (note the F3 ordering — resource → theory → strategy):
 - **Diagnose** — SR1 Required Core Competency / Key Resource (isolating the scarce asset).
 - **VA-23 at Diagnose (Head of R&D, 21 Sep 2026, object-after 23 Sep 12:30) — the bottleneck is the at-scale one.** A launch constraint — no cash, the founder's hours, no cold outreach, a pilot's volume, a phase — is not a bottleneck and does not enter Diagnose, Theorize, Productize or Simulate at any of C1–C10. Test every candidate block: can the workaround be described without a phase, a pilot, a joint venture or a bootstrap? If not, it is a launch-instance item; write it in the carried-items row "carried to pilot-instance design after R10" and nowhere else. Tom's correction, 17 Sep 2026; RD-033.
 - **Theorize** — the Lock-Out Theory of Change (SR2); named mechanism, prescriptive not descriptive.
 - **Productize** — the Lock-Out Strategy (SR3) + the resource layer in the architecture + the CTM/AOM update (the design decision and its operational imprint).
-- **Simulate** — run the Model Stack (CTM→AOM→ARM→Financial Simulation→required cost per unit→FMOS); a real gate that can fail and loop you back.
+- **Simulate** — run the Model Stack (CTM→AOM→ARM→Financial Simulation→required cost per unit→FMOS); information only at R8 — it prints against FIT's targets and sends nothing back.
+- **Evaluate Risk** — SR4, FIT step 5 (v14 6155, 6166): the risk register.
 
 ### Simulate = run the Model Stack — not "estimate a floor"
 
@@ -92,39 +161,46 @@ Simulate is the IVE Model Stack carried through to a number. It is **not** a gue
 
 **Fidelity guardrail (hard):** every cost must trace to a resource the architecture requires → to a work/activity driver → to a customer-transaction driver tied to unit sales. A cost that can't be traced that way is low-fidelity and does not go in the model. Conversely, every money-flow *outflow* on the Ops Map (e.g. a guarantee payout, a refund, a fee) MUST appear — leaving one out is the most common fidelity failure. `[evidence: VA-FID1]`
 
-### Simulate — the gate with teeth (mandatory; do not skip on illustrative data)
+### Simulate — run it and print it (mandatory; do not skip on illustrative data)
 
-A gate that cannot fail is theatre. Even with placeholder figures, the Simulate step must be able to fail — or the loop never fires and R9 has not been designed, only described.
+*At R8, read every "gate", "FAIL", "PASS", "BORDERLINE" and "loop back" in this subsection and the next as a printed reading and a warning carried forward (FIT alignment note at the top). FIT: "Deliberately NOT a gate: progress is never blocked" (v14 10760).*
+
+**FIT's readings (24 November 2026).** Margin of safety = (low willingness to pay − high full unit cost) ÷ high full unit cost, printed against FIT's 50% target. Customer return = low value ÷ high price − 1, printed against FIT's targets: 50% to 100% or more for a small ticket, 300% to 1,000% or more for a big ticket (v14 855). A reading below target prints `WARNING — carried to the next challenge` and a row in the SR4 risk register. It is not a stop.
+
+A reading that cannot fall below target is theatre. Even with placeholder figures, the Simulate step must be able to fail — or the loop never fires and R9 has not been designed, only described.
 
 1. **Use the correct FMOS formula — cost denominator.**
    `FMOS = (WTP_low − Cost_high) / Cost_high` (Simanis, *Built to Hold*, p.7).
-   Do **not** use `(Price − Cost) / Price` (gross-margin / price denominator) — it is a different, incompatible metric and understates the figure. WTP_low = the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the part of the R2 Key Monetizable Cost the venture removes for each customer group, read from what that group carries today (VA-191). Where no research or comparison exists, the ceiling is that value, marked "upper limit: no customer return taken off". Customer return prints as information (VA-181) and decides nothing. The Key Monetizable Cost sets value. It is not the price. Cost_high = the AOM high-point unit cost.
-   **Bands — single source of truth is `Forge/WS1/criteria-registry.md`; do not redefine locally.** Two gate levels, do not conflate: *This challenge's Simulate gate (per-requirement early warning):* **PASS ≥ 25% · BORDERLINE 15–24% · FAIL < 15%** — the band this skill's FIT section uses. *The whole-architecture / Phase II gate (not this skill — runs once, after all ten):* **PASS ≥ 60% · BORDERLINE 25–59% · FAIL < 25%** (60% survives the 62% average engineering cost overrun, Flyvbjerg & Gardner 2023). Use the per-requirement band here; the 60% bar is the Phase II capital gate, read by the whole-architecture pass. If these ever disagree with the registry, the registry wins. PASS and BORDERLINE stay labels on the gate reading, and the gate reading decides whether design continues. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering.
+   Do **not** use `(Price − Cost) / Price` (gross-margin / price denominator) — it is a different, incompatible metric and understates the figure. WTP_low = the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the part of the R2 Key Monetizable Cost the venture removes for each customer group, read from what that group carries today (VA-191). Where no research or comparison exists, willingness to pay is entered as that value, marked "upper limit: no customer return taken off". Customer return prints as information (VA-181) and decides nothing. The Key Monetizable Cost sets value. It is not the price. Cost_high = the AOM high-point unit cost.
+   **Bands — single source of truth is `Forge/WS1/criteria-registry.md`; do not redefine locally.** Two gate levels, do not conflate: *This challenge's Simulate gate (per-requirement early warning):* **PASS ≥ 25% · BORDERLINE 15–24% · FAIL < 15%** — labels only at R8; printed, deciding nothing (FIT alignment, 24 November 2026). *The whole-architecture reading (not this skill — runs once, after all nine):* **60% · 25–59% · under 25%** (60% survives the 62% average engineering cost overrun, Flyvbjerg & Gardner 2023). Use the per-requirement band here. The 60% figure comes from Simanis, not FIT. It prints as information only and is not a gate. Item 30's FIT test decides the move to engineering: margin of safety 50% or more and customer return 50% or more (300% where large sums are at risk upfront), at the cautious ends, at the stated at-scale volume (`Forge/WS1/run-verification-standard.md`, content v1.0). If these ever disagree with the registry, the registry wins. PASS and BORDERLINE stay labels on the reading. At R8 the reading does not decide whether design continues (FIT alignment, 24 November 2026). All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering, at Simulate after R9.
 2. **Name the load-bearing assumptions.** Which 2–3 inputs does the FMOS most depend on? `[evidence: CS-7]`
 3. **Run the stress test.** "What is FMOS if the three biggest cost/value assumptions all resolve badly at once?" (Flyvbjerg: complex projects average a 62% cost overrun — a passing design survives it.)
-4. **State the pivot trigger explicitly.** Write the threshold at which the gate flips to FAIL: *"Would FAIL if [assumption] crosses [value] — that is the pivot trigger."* A sound design is exactly this sentence existing.
-5. **Illustrative pass ≠ convergence.** If figures are placeholders (red), the verdict is **"⚠ Provisional pass — pending [the data that would settle it]; would FAIL if [trigger]."** Never a clean PASS on unvalidated inputs. The loop converges only when Simulate clears on inputs that *could have failed it*.
+4. **State the flip value explicitly.** Write the value at which the reading falls below FIT's target: *"Would read below target if [assumption] crosses [value]."* Put it in the risk register as "how to test it".
+5. **Desk figures.** If figures are placeholders (red), print the reading as "desk figures — pending [the data that would settle it]" and write a risk-register row. It is not a stop.
 
 ### Loop-back and the pivot discipline
 
-- **FAIL or BORDERLINE → return to Diagnose** (not to a tweak). Re-run the loop with the FIT diagnosis as the new brief: which lever is off — cost floor too high, or value ceiling too low — and what changes.
+*FIT alignment (24 November 2026): the only loop-back at R8 is FIT's staff test, back to Derive (Productize question 4). The ladder, the loop counter and the branches below apply only to that case; otherwise they print as diagnostics. No count of loop-backs drops a candidate: the staff test sends R8 back to Derive as often as it fails. A candidate is changed or dropped only when a design review chooses iterate and writes the reason (FIT v14 10953, 10760).*
+
+- **Staff test fails → return to Derive** (not to a tweak). Re-run the loop with the reason as the brief: which staff work for each customer or unit keeps the advantage, and what structural change would make it compound with scale instead. Old text kept for record: FAIL or BORDERLINE → return to Diagnose; which lever is off — cost floor too high, or customer value too low — and what changes.
 - **A pivot changes the theorem or the strategy, not the tactics.** If the core mechanism is unchanged, it is optimisation, not a pivot.
   - *Pivot when:* FMOS is negative/below-gate and cannot be fixed within the current design; a key assumption is disconfirmed and the theorem no longer holds.
   - *Do not pivot when:* results are ambiguous, or the strategy wasn't actually tested (flawed execution of the reasoning).
 - **Loop counter and the third loop (VA-151, RD-036) (Head of R&D, 21 Sep 2026, object-after 23 Sep 12:30).** Print `loop_backs: n` in the gate verdict block. At the third loop-back the run states whether the next turn is a **pivot** (the theorem or the strategy changes) or a **different form** (same theorem, at least one allocation changes; `shared/form-space.md`, VA-185), and names the FIT line that decides it. A third loop that names neither has not climbed: name one, then continue up the search ladder below (VA-177).
-- **Search ladder: a run that fails does not stop at the first strategy, and a gate is never lowered (VA-177, RD-055) (Head of R&D, 23 Sep 2026, object-after 25 Sep 17:00; the principal's ruling of 23 Sep 2026: "method should keep going until a way forward is found").** When three loop-backs on one candidate do not converge, climb one rung. Each rung widens the design move, never the test.
+- **Search ladder: a run that fails does not stop at the first strategy, and a gate is never lowered (VA-177, RD-055) (Head of R&D, 23 Sep 2026, object-after 25 Sep 17:00; the principal's ruling of 23 Sep 2026: "method should keep going until a way forward is found").** Where loop-backs on one candidate do not converge, the designer may climb one rung and records why. No count triggers the climb (RD-121). Each rung widens the design move, never the test.
   1. *Tactics.* The current strategy, re-run with the FIT diagnosis as the brief (the loop-back above).
   2. *Pivot.* A new theorem or strategy for this requirement. Run `/ive-architecture-generator-custom` on the bottleneck for cross-domain candidates.
   3. *A different form.* The same theorem with at least one allocation changed (`shared/form-space.md`, VA-185). A change only to price, threshold, timing or percentage is a mutation, which is a rung 1 tactic and not a candidate here.
   4. *A different customer.* Return to C2 and take the next customer it ranked and did not select. For a named-business entry, take a different line of the named business and return to C1 SR1.
   5. *A wider opportunity.* Return to the PCO, widen the use case one level, and run the new shortlist from C1.
   - **Order.** Rungs 2 and 3 run in the order the FIT line decides (VA-151). A theorem the result disproves goes to the pivot first. A sound theorem in the wrong form goes to a different form first. Both rungs finish before rung 4.
-  - **Written list.** Before a rung starts, write its candidate list. Rung 1 has one candidate. Rung 2 takes every candidate the generator returns. Rung 3 takes every different form named in the CONSIDERED / NOT CHOSEN block and any new one. Rungs 4 and 5 take every customer, line or use case that passes the PCO screen. Each candidate gets up to three loop-backs. A rung is finished when every candidate on its list has had them. A candidate already tried is not tried again. When every list is finished, the search does not end: see the end below (VA-184).
-  - **The gate stays where it is.** The band, the stress test and the evidence rule are the registry's at every rung. Climbing changes the design, never the test. A BORDERLINE is accepted only under the close criterion below, as before.
-  - **Where the ladder is climbed.** A FAIL whose lever a later requirement owns routes forward first (VA-153 branches 1 and 2). The ladder is climbed at the requirement that owns the lever. An all-worst reading under 25 per cent does not climb the ladder; a FAIL on the gate reading does (VA-179, amended 6 Nov 2026). A no pass from the Head of Verification sends the run back, by the rule in `/ive-conductor-custom` (VA-184).
+  - **Written list.** Before a rung starts, write its candidate list. Rung 1 has one candidate. Rung 2 takes every candidate the generator returns. Rung 3 takes every different form named in the CONSIDERED / NOT CHOSEN block and any new one. Rungs 4 and 5 take every customer, line or use case that passes the PCO screen. No count limits the loop-backs (RD-121). A rung is finished when every candidate on its list is tried. A candidate already tried is not tried again. When every list is finished, the search does not end: see the end below (VA-184).
+  - **The test stays where it is.** The reading, the stress test and the evidence rule are the same at every rung. Climbing changes the design, never the test. No label needs accepting before the design continues (RD-121).
+  - **Where the ladder is climbed.** A FAIL whose lever a later requirement owns routes forward first (VA-153 branches 1 and 2). The ladder is climbed at the requirement that owns the lever. An all-worst reading does not climb the ladder at any value (VA-179, amended 6 Nov 2026; RD-121). A no pass from the Head of Verification sends the run back, by the rule in `/ive-conductor-custom` (VA-184).
   - **Rulings.** A rung that a dated principal ruling closes (for example, a ruled customer of record closes rung 4) is written "closed by ruling [date]" and skipped. With no person present, climb; never stall (VA-153 branch 4).
   - **The end (VA-184, RD-070; the principal's ruling of 7 Nov 2026: "the agent keeps working until it finds something that is verified across all challemges - not helpful to have failures").** The run ends on one of two things: the Head of Verification's word "verified" on a design with all ten requirements complete, or a dated stop from the person you are working with. A failed form, an empty list, "provisional" and the end of a session do not end it. No gate, band or pass mark moves, and every failure stays in the record. **Desk end (VA-199, RD-095; Tom, 11 November 2026: "Yes, adopt it").** On desk figures the best word is "provisional · desk figures". A finished record, all ten requirements complete and every ★ item passing, reads that word, and the desk run ends there: it prints the deciding inputs to measure and searches no further forms on a margin. "Provisional · measured" routes as a margin.
-    - *Tried.* A candidate is tried once its gate failed after three loop-backs, it was struck at an opportunity screen on its own terms, or it read a no pass on a finished record after three loop-backs. A read of an unfinished record stands as dated record, and that candidate is not yet tried.
+    - *No count of loop-backs (fault E; Tom, 24 November 2026: "Yes, fix them all").* FIT has no limit on iterating (v14 10953, 10760). The count of three in this section is printed as information. A candidate is not dropped because it reached three loop-backs. The staff test sends the design back to Derive as often as it fails. A candidate is changed or dropped only when a design review chooses iterate and writes the reason. Fault list: `04-Projects/TMTH_Venture_Studio/Operations/plan-90/kr410-root-cause-2026-11-24.md`.
+    - *Tried.* A candidate is tried once the designer has iterated on it and recorded why it was set aside, it was struck at an opportunity screen on its own terms, or it read a no pass on a finished record (RD-121). A read of an unfinished record stands as dated record, and that candidate is not yet tried.
     - *An empty list.* Which design has not been tried, and what would it need? Run `/ive-architecture-generator-custom` on the binding constraint from the ledger's shortfalls, one level wider. A new candidate differs from every ledger entry in its theorem (what is sold, or which cost line it removes), in its allocation map (who owns, bears risk, receives the upside, pays the running cost or holds control; `shared/form-space.md`, VA-185), or in its customer or use case. A change in a number alone is a mutation and not a candidate. A corrected range or new evidence may re-read a tried form, as a new dated reading with the reason; the first reading stays.
     - *Nothing new appears.* Write that, tell the person in one line and wait for new input. Do not invent candidates. This is not an end and not a failure.
     - *Early screen.* A desk sum or a printed all-worst reading may order the list and may place a candidate below another. It adds no mark and gives no verdict, and the candidate below stays untried.
@@ -140,14 +216,14 @@ A gate that cannot fail is theatre. Even with placeholder figures, the Simulate 
   1. *Later owner, adjacent:* a FAIL whose lever the next requirement owns routes forward with the FAIL inherited and the owner named in the verdict block.
   2. *Later owner, non-adjacent:* routes in sequence, the FAIL inherited through every requirement between, with a VA-85 lock on the owner; no requirement between may claim the repair.
   3. *Repair on a re-derived upstream figure:* the repair is claimed, the re-derived figure is named as the critical assumption, the verdict caps at PROVISIONAL, and the upstream requirement's row is annotated, not overwritten.
-  4. *Warning band with no person present (autonomous mode):* accept with conditions and record the decision, or revise once and record the loop-back. Never stall; never choose silently. The choice and its reason go in the verdict block. This branch covers a warning band at the gate reading only. An all-worst reading under 25 per cent needs no branch: it prints and does not decide (VA-179, amended 6 Nov 2026).
-- **All-worst reading, printed at each challenge (VA-179) (ruled 6 Nov 2026 by the TMTH Chief of Staff under Tom's "U decide"; amended the same day by the same authority after Tom's "Yes, FIT replaces it"; Head of R&D, RD-061).** From the first challenge with a cost and a value figure, print both margins at the all-worst case, volume included, using item 25's table (`Forge/WS1/run-verification-standard.md`: every input at its worst end in one table). Volume is the lowest the design must pass through on its ramp, not the scale it aims at; state it. Where more volume reads lower in this form, the high end is the harmful end: find the end by search for each reading, do not carry it from another form or basis, and read the range script's harmful-ends line (VA-183). Where the model at this challenge does not vary with volume, print the reading at the file's volume, say so and name volume as not yet read; the first challenge whose model varies with volume reads it. If no price is set, the ceiling stands in; say so. Whole cost is the lines built so far plus known head-office and capital lines; name the missing lines. A reading under 25 per cent does not stop the run, is not a FAIL and needs no `closes:` arithmetic. The gate reading and its bands decide whether design continues. Item 30's test decides the move to engineering. Margin points do not add, and a band moves only with a source or measurement for the new end (VA-169).
-  - **Scope.** All modes, mode 3 included: RD-024's "reported, not gating" holds for this reading. The VA-171 rule still sets the pessimistic values, and the gate bands still label the gate reading, so the 15 to 24 band can be accepted with conditions (VA-153 branch 4).
-  - **Search.** The search continues while rungs remain: record each form's all-worst margins. 60 per cent at all-worst is a search aim only and decides no pass. Write the input table before forms are scored and hold it across forms; a form moves an input only through a named mechanism and may not narrow a band to win. When no candidate is left on any list, write a new list (VA-184), and record in the search state that the ceiling is too small and which constraint binds.
+  4. *Warning band with no person present (autonomous mode):* accept with conditions and record the decision, or revise once and record the loop-back. Never stall; never choose silently. The choice and its reason go in the verdict block. This branch covers a warning band at the gate reading only. An all-worst reading needs no branch at any value: it prints and does not decide (VA-179, amended 6 Nov 2026; RD-121).
+- **All-worst reading, printed at each challenge (VA-179) (ruled 6 Nov 2026 by the TMTH Chief of Staff under Tom's "U decide"; amended the same day by the same authority after Tom's "Yes, FIT replaces it"; Head of R&D, RD-061).** From the first challenge with a cost and a value figure, print both margins at the all-worst case, volume included, using item 25's table (`Forge/WS1/run-verification-standard.md`: every input at its worst end in one table). Volume is the lowest the design must pass through on its ramp, not the scale it aims at; state it. Where more volume reads lower in this form, the high end is the harmful end: find the end by search for each reading, do not carry it from another form or basis, and read the range script's harmful-ends line (VA-183). Where the model at this challenge does not vary with volume, print the reading at the file's volume, say so and name volume as not yet read; the first challenge whose model varies with volume reads it. If no price is set, willingness to pay stands in; say so. The Screen required revenue per customer never stands in (RD-120). Whole cost is the lines built so far plus known head-office and capital lines; name the missing lines. No all-worst reading stops the run, reads as a FAIL or needs `closes:` arithmetic, at any value (RD-121). The gate reading and its bands print only and do not decide whether design continues (run verification standard content v1.0, 25 November 2026; RD-119). Item 30's test decides the move to engineering. Margin points do not add, and a band moves only with a source or measurement for the new end (VA-169).
+  - **Scope.** All modes, mode 3 included: RD-024's "reported, not gating" holds for this reading. The VA-171 rule still sets the pessimistic values, and the old gate bands are labels only, which decide nothing (RD-121).
+  - **Search.** The search continues while rungs remain: record each form's all-worst margins. 60 per cent at all-worst is a search aim only and decides no pass. Write the input table before forms are scored and hold it across forms; a form moves an input only through a named mechanism and may not narrow a band to win. When no candidate is left on any list, write a new list (VA-184), and record in the search state that the surplus between customer value and full unit cost is too small, and which constraint binds.
   - **Limits.** This reading uses the run's own figure. Whether a re-estimated figure reads instead sits with the Head of Verification under items 16 and 28. No past verdict changes. A run under way reads this at its next challenge; what it has already recorded stands.
-- **Range reading, information only (VA-180, RD-062) (Head of R&D; countersigned by the Head of Verification 6 Nov 2026; object-after 8 Nov 2026 11:13; Tom may strike it).** Print `.claude/skills/ive-fin-sim-custom/scripts/range_reading.py` on the model the run holds: chance of nil margin, chance of 25 per cent, and the difference volume makes. Nil reads "investors earn the cost of capital" only where all four cost layers are populated; otherwise it reads "nil on the lines built so far; indicative only". State one meaning for band ends for the run, a limit or one chance in ten, and name any exceptions. If the script cannot read what the run holds, the field reads n/a with the reason. This reading is not a test. It moves no item, does not stand in for a VA-171 pessimistic value, and the item 28 scorer does not see it.
-- **Customer return, reading only (VA-181, RD-065) (Head of R&D; countersigned by the Head of Verification 6 Nov 2026; object-after 8 Nov 2026 11:13; Tom may strike it).** From C2, print low value ÷ offered price − 1 at worst, with whether cash is paid upfront or from proceeds. Offered price is the high end of the price band, or the set price where price is fixed. So price sits at its low end in the margin and its high end in the return. Print `independence: NOT shown · shared input: price` (VA-160). If price is set at a ceiling of value × an assumed share, say the return only restates that share (VA-97). The run record prints two bars beside the reading: 50 per cent low ticket, 300 to 1,000 per cent high ticket (Built on Sand, ch. 2); value ÷ price 3 or more (OCV standard, Gate 2). The bars appear in run records only: never in a business case, in anything leaving the studio, on the Check tab or in a challenge verdict. This field stays information. Item 30 does not read it (standard v0.5; Tom, 6 Nov 2026: "Yes, IVE pass").
-- **Close criterion.** Mark R9 complete only when Simulate clears (real PASS) or a BORDERLINE is consciously accepted with its conditions recorded as critical assumptions. An unvalidated provisional pass closes the *design* but leaves the loop open pending data — record it that way.
+- **Range reading, information only (VA-180, RD-062) (Head of R&D; countersigned by the Head of Verification 6 Nov 2026; object-after 8 Nov 2026 11:13; Tom may strike it).** Print `.claude/skills/ive-fin-sim-custom/scripts/range_reading.py` on the model the run holds: chance of nil margin, chance of 50 per cent (FIT's margin-of-safety target; RD-121), and the difference volume makes. Nil reads "investors earn the cost of capital" only where all four cost layers are populated; otherwise it reads "nil on the lines built so far; indicative only". State one meaning for band ends for the run, a limit or one chance in ten, and name any exceptions. If the script cannot read what the run holds, the field reads n/a with the reason. This reading is not a test. It moves no item, does not stand in for a VA-171 pessimistic value, and the item 28 scorer does not see it.
+- **Customer return, reading only (VA-181, RD-065) (Head of R&D; countersigned by the Head of Verification 6 Nov 2026; object-after 8 Nov 2026 11:13; Tom may strike it).** *FIT alignment (24 November 2026): print it against FIT's targets — 50% to 100% or more for a small ticket, 300% to 1,000% or more for a big ticket (v14 855). Below target prints `WARNING — carried to the next challenge` and a risk-register row. The text below is kept where it does not conflict.* From C2, print low value ÷ offered price − 1 at worst, with whether cash is paid upfront or from proceeds. Offered price is the high end of the price band, or the set price where price is fixed. So price sits at its low end in the margin and its high end in the return. Print `independence: NOT shown · shared input: price` (VA-160). If price is set at value × an assumed share, say the return only restates that share (VA-97). The run record prints two bars beside the reading: 50 per cent low ticket, 300 to 1,000 per cent high ticket (Built on Sand, ch. 2); value ÷ price 3 or more (OCV standard, Gate 2). The bars appear in run records only: never in a business case, in anything leaving the studio, on the Check tab or in a challenge verdict. This field stays information. Item 30 does not read it (standard v0.5; Tom, 6 Nov 2026: "Yes, IVE pass").
+- **Close criterion.** *FIT alignment (Tom, 24 November 2026: "Fit for everything pls"):* mark R8 complete when FIT's five R8 steps are done. The Required Core Competency is mapped from cluster research. The Key Resource is named. The Lock-Out Theory of Change comes from a named theory and the Lock-Out Strategy applies it. The product concept makes the resource compound with scale, and no staff work per customer or unit keeps the advantage. The risk register is written. Margin and customer-return readings, and our diagnostics, print beside the close and do not hold it. Old text kept for record: mark R9 complete only when Simulate clears (real PASS) or a BORDERLINE is consciously accepted.
 
 ---
 
@@ -162,8 +238,9 @@ R9 — MANUFACTURE A RESOURCE MOAT
 Sub-requirements to work through:
 
 ☐ 1. Required Core Competency / Key Resource
-☐ 2. Lock-Out Strategy
-☐ 3. Lock-Out Theory of Change
+☐ 2. Lock-Out Theory of Change
+☐ 3. Lock-Out Strategy
+☐ 4. Evaluate Risk — FIT step 5
 
 Let's start with sub-requirement 1.
 ```
@@ -183,6 +260,8 @@ This has two parts:
 **(a) Required Core Competency:** what capability is the venture most critical to have — what must it be excellent at in order to deliver on its value proposition?
 
 **(b) Key Resource:** what specific asset enables that competency, for which there are few or no alternatives? This is the resource that, if a competitor wanted to replicate the venture, would be hardest to acquire or develop.
+
+**FIT (24 November 2026).** Map the full Required Core Competency before narrowing to the Key Resource (v14 6046, 6055). FIT's research mindset (v14 6050): the Key Resource "is rarely the most obvious one — it is often a data set, a relationship network, a process, or an institutional trust that takes years to build and cannot be purchased." Use primary research "with representatives from each cluster in your target market — not just the most accessible respondents" (v14 6055). Follow `06-Resources/Dex_System/Research_SOP.md`; a cluster with no research is marked red as assumed and goes in the risk register. FIT's caution (v14 6079): IP protection is often insufficient; more durable resources are relational (trust, endorsements, network density), operational (routines that take years to master) or data-based (proprietary insights from scale). Name which applies.
 
 **Diagnostic questions:**
 - If a competitor wanted to replicate exactly what this venture does, what single resource would be hardest to acquire or develop?
@@ -206,7 +285,9 @@ Wait for the answer. Confirm it. Mark sub-requirement 1 complete. Then move to s
 
 Point the user to `/theory-of-change-custom` and tell it: "R9 Lock-Out." It will produce the named Lock-Out Theory of Change using CMO structure in BALM-ready format.
 
-**Ask the user:** "What is the nature of the Key Resource — is it tacit, intangible, perishable, complex, or something else — and what theory explains why the resource is inimitable? Run `/theory-of-change-custom` and tell it 'R9 Lock-Out' to get this in BALM format."
+**FIT's question (v14 6115):** "What parameter governs whether the Key Resource can be overcome? What does the science or research literature say about how to solve for that parameter? Look for analogous cases." FIT's sub-output (v14 6104): the mechanism by which controlling the Key Resource "raises the replication cost for competitors to the point where the pricing race cannot materialize."
+
+**Ask the user:** "What parameter governs whether the Key Resource can be overcome, what does the research say about solving for it, and what analogous cases exist? What is the nature of the Key Resource — tacit, intangible, perishable, complex, or something else? Run `/theory-of-change-custom` and tell it 'R9 Lock-Out' to get this in BALM format."
 
 Wait for the answer. Confirm it. Mark sub-requirement 2 complete. Then move to sub-requirement 3.
 
@@ -218,18 +299,20 @@ Wait for the answer. Confirm it. Mark sub-requirement 2 complete. Then move to s
 
 **Definition:** *The best way to operationalize the Lock-Out Theory of Change for making the Key Resource scarce or inimitable — stated at BFF level as a single architectural decision, not as a set of implementation choices.*
 
-⚠ **MANDATORY — before writing the Lock-Out Strategy, complete these three steps in order:**
+*FIT alignment (Tom, 24 November 2026: "Fit for everything pls"): Steps 3a to 3c and the mutation gate below are our diagnostics (VA-3, VA-4). Run them and print the block. A missing mutation or `justificationModeFlag: true` prints as a warning carried forward. It does not stop the strategy being written.*
+
+⚠ **Before writing the Lock-Out Strategy, work these three steps in order:**
 
 **Step 3a — Baseline honestly.** State where the current BFF stands on resource moat / lock-out. Not "not yet addressed" and not "already solved" — what does it actually do, and what does it leave unresolved?
 
-**Step 3b — Generate ≥2 candidate BFF mutations.** Structural changes (not features) that could make the Key Resource more scarce or inimitable than the baseline. If you cannot produce two genuine mutations, say so explicitly — that is justification mode. Do not paper over it. Do not proceed to Step 3c until two real mutations exist on the table.
+**Step 3b — Generate ≥2 candidate BFF mutations.** Structural changes (not features) that could make the Key Resource more scarce or inimitable than the baseline. If you cannot produce two genuine mutations, say so explicitly — that is justification mode. Do not paper over it. Print it as a warning and go on to Step 3c with what exists.
 
-**Step 3c — Evaluate and decide.** For each candidate: does it produce structural scarcity (not just contractual or time-based)? Does it build on what R1 already created rather than introducing an unrelated new asset? What does it cost in coherence with R1–R8? Record the decision. Adopt a mutation (restate the evolved architecture) or hold the current one with explicit reasons each alternative was rejected. Never "it already works."
+**Step 3c — Evaluate and decide.** For each candidate: does it produce structural scarcity (not just contractual or time-based)? Does it build on what R1 already created rather than introducing an unrelated new asset (a printed diagnostic, not a limit — FIT alignment, 24 Nov 2026)? What does it cost in coherence with R1–R8? Record the decision. Adopt a mutation (restate the evolved architecture) or hold the current one with explicit reasons each alternative was rejected. Never "it already works."
 
-⛔ **REQUIRED OUTPUT CONTRACT — emit this block before writing the Lock-Out Strategy. No strategy text is valid without it.**
+**OUTPUT BLOCK — emit this block before writing the Lock-Out Strategy.** It is a printed diagnostic (FIT alignment, 24 November 2026).
 
 ```
-MUTATION GATE — R9
+MUTATION GATE — R8 (printed diagnostic)
 baseline: [one sentence: what the current BFF does on this dimension and what it leaves unresolved]
 mutation_A: [structural change] | reason_considered: [why it could do better] | verdict: adopted/rejected | reason_verdict: [why]
 mutation_B: [structural change] | reason_considered: [why it could do better] | verdict: adopted/rejected | reason_verdict: [why]
@@ -241,26 +324,28 @@ evolvedBFF: [one-sentence cumulative BFF incorporating the adopted mutation, or 
 synthesisCheck: [real business analogue] for [domain], because [shared mechanism] — or "synthesis not yet earned"
 ```
 
-If `justificationModeFlag: true` — stop. Do not write the strategy. Return to Step 3a and genuinely attempt mutations.
+If `justificationModeFlag: true` — print `WARNING — no genuine mutation produced — carried to the next challenge`, and say so in the CONSIDERED / NOT CHOSEN block. It is not a stop (FIT alignment, 24 November 2026; old text: "stop. Do not write the strategy").
 
-Only after the contract block is emitted, write the Lock-Out Strategy.
+After the block is emitted, write the Lock-Out Strategy.
 
 **The architectural decision test:** a Strategy answer names the single structural decision that makes the Theory of Change fire in this specific venture context — not a description of what will happen as a result. Operational consequences (what will happen if the strategy works) are evidence the strategy is correct; they are not the strategy itself. Ask: "Is this an architectural decision, or a description of outcomes?" If the answer lists what will happen rather than naming the structural move that causes it, the strategy has not been found.
 
-The Lock-Out Strategy must make the resource structurally scarce — not just harder to access. Three approaches, in ascending order of architectural quality:
+The Lock-Out Strategy must make the resource structurally scarce — not just harder to access.
 
-**1. Substitute development**
-Build an alternative that makes the scarce resource non-scarce for the venture's purposes. The original resource retains its value to others; the venture is no longer dependent — and competitors cannot use dependence on that resource as a lever to replicate the venture's position.
+**FIT's routes (v14 6105; FIT alignment, 24 November 2026).** FIT's Lock-Out Strategy is "the specific approach used in this venture's context to accumulate, control, or protect the Key Resource — whether through scale accumulation, exclusive relationships, proprietary process development, or institutional trust building that compounds over time." Choose from these four:
 
-**2. Exclusivity capture**
-Secure exclusive access to the resource before a competitor does — or before the resource is recognised as scarce. This is time-sensitive: the exclusivity window closes once others understand the resource's value. Exclusivity capture is most powerful when the venture moves before incumbents have mapped the resource landscape.
+- **Scale accumulation** — the resource grows with each unit sold (for example, data or a field network built from transactions).
+- **Exclusive relationships** — the venture holds relationships a competitor cannot get.
+- **Proprietary process development** — routines that take years to master.
+- **Institutional trust building** — trust, endorsements or standing that compound over time.
 
-**3. Structural bypass**
-Redesign the architecture so the resource is manufactured internally or made inimitable by structural means — rather than acquired or locked up. The highest-quality Lock-Out Strategy. It is harder to arrive at but produces the cleanest result: a resource that competitors cannot replicate because its scarcity is built into the venture's structure, not just its contracts or market position.
+*Removed (24 November 2026):* "Substitute development" — building an alternative so the venture no longer depends on a scarce input. That is FIT R9's work, supplier control (v14 6284), not R8. Old text kept for record: "Build an alternative that makes the scarce resource non-scarce for the venture's purposes."
+
+*Removed (26 November 2026, RD-121):* our two notes "exclusivity capture" and "structural bypass". Each repeated a FIT route under another name. Old text kept for record: Exclusivity capture (maps to exclusive relationships) Secure exclusive access to the resource before a competitor does — or before the resource is recognised as scarce. This is time-sensitive: the exclusivity window closes once others understand the resource's value. Exclusivity capture is most powerful when the venture moves before incumbents have mapped the resource landscape. Structural bypass (maps to proprietary process development) Redesign the architecture so the resource is manufactured internally or made inimitable by structural means — rather than acquired or locked up. The highest-quality Lock-Out Strategy. It is harder to arrive at but produces the cleanest result: a resource that competitors cannot replicate because its scarcity is built into the venture's structure, not just its contracts or market position.
 
 **BFF-level discipline — critical:** The Lock-Out Strategy must be stated as the single architectural design that manufactures scarcity as a structural consequence. It is not a list of implementation decisions (partner agreements, reporting formats, data governance policies, interface designs). Those belong in the operating model and business model layers. The test: does the strategy describe the *shape* of the product/architecture — how it is made, delivered, and operated — or does it describe *how this company specifically runs it*? Only the former is BFF. When applying a Theory of Change with multiple named properties (e.g. Dierickx & Cool's four asset stock properties), the Lock-Out Strategy should name the single architectural decision from which all those properties follow as consequences — not one implementation decision per property.
 
-**Ask the user:** "What is your Lock-Out Strategy — the single architectural design that manufactures scarcity in this venture's context? Which approach fits best: substitute development, exclusivity capture, or structural bypass?"
+**Ask the user:** "What is your Lock-Out Strategy — the single architectural design that manufactures scarcity in this venture's context? Which of FIT's routes fits best: scale accumulation, exclusive relationships, proprietary process development, or institutional trust building?"
 
 Wait for the answer. Confirm it. Mark sub-requirement 3 complete. Then produce the R9 output block.
 
@@ -272,17 +357,43 @@ The Lock-Out Strategy names how the Key Resource is made scarce or inimitable. P
 
 **Target product component:** Working Product (Making — resource layer)
 
-Work through these two questions before finalising the Lock-Out Strategy:
+FIT (v14 6141): "Refine the product concept — carrying forward R1–R7 designs — so the Key Resource is built into the product's architecture in a way that compounds with scale." It "does not need to be maintained through operational effort or capital investment." FIT's key question (v14 6145): "How does the product concept require and reinforce accumulation of the Key Resource through normal operation — so that competitive advantage is a structural output of the core business concept? Does scale in this design produce a compounding advantage that a new entrant cannot replicate by simply hiring more staff or investing more capital?"
+
+Work through these questions before finalising the Lock-Out Strategy:
 
 **1. Structural vs contractual scarcity.** Is the Key Resource scarce because of how the architecture is built — the resource becomes inimitable as a consequence of how the venture operates — or because of a contract, exclusivity deal, or first-mover position that could be replicated with enough money? Structural scarcity is R9. Contractual scarcity is a temporary position that needs an architectural answer. Ask: if a well-funded incumbent decided to replicate this resource in three years, what would stop them? If the honest answer is "not much," the architecture is not complete.
 
-**2. R1 continuity.** The Workaround Strategy from R1 often reveals the competency that is most critical to the architecture. If R1 required developing a novel capability, that capability is likely the resource R9 should protect. Confirm the Lock-Out Strategy builds on what R1 already created — it should not introduce an unrelated new asset.
+**2. R1 continuity.** The Workaround Strategy from R1 often reveals the competency that is most critical to the architecture. If R1 required developing a novel capability, that capability is likely the resource R9 should protect. Print whether the Lock-Out Strategy builds on what R1 already created. An unrelated new asset prints as a diagnostic; it is not a limit (FIT alignment, 24 November 2026: FIT asks for the Key Resource, wherever it comes from).
 
-**3. At-scale test.** Is this mechanism designed for the venture operating at capital-payback scale — the volume at which all required investment is paid back at the required IRR — or is it designed for the first cohort? A BFF that requires founding-team bandwidth, managed-by-exception operations, or pilot-only concessions is a launch-phase design, not an architecture. Name the at-scale volume explicitly. If the mechanism breaks before reaching it, return to Diagnose.
+**3. At-scale test.** Is this mechanism designed for the venture operating at capital-payback scale — the volume at which all required investment is paid back at the required IRR — or is it designed for the first cohort? A BFF that requires founding-team bandwidth, managed-by-exception operations, or pilot-only concessions is a launch-phase design, not an architecture. Name the at-scale volume explicitly. If the mechanism breaks before reaching it, print it as a diagnostic and write it in the risk register (FIT alignment, 24 November 2026: this test has no FIT source and does not send R8 back).
 
-F3 requirements publish no form-factor sub-requirement; the working form, C1–C9, travels in the mutation gate's `evolvedBFF` line (VA-175, Head of R&D, RD-054, 23 Sep 2026, object-after 25 Sep 17:00). The productizing step is complete when the scarcity mechanism is confirmed as structural.
+**4. Compounding and staff test (FIT v14 6141, 6145; FIT alignment, 24 November 2026).** Show how the advantage grows with scale through normal operation. Then list every act a person must do for each customer or unit to keep the advantage. If any such act is needed, or a new entrant could copy the advantage by hiring more staff or spending more capital, the lock-out is not structural: R8 is not done. Go back within R8 to Derive. This is the only loop-back at R8. Central work that does not grow with customers passes. Print `compounds with scale: [how]` and `staff per customer or unit to keep the advantage: none / [acts]`.
 
-⛔ **MANDATORY HANDOFF — LOCK-OUT STRATEGY CONFIRMED. DO NOT EDIT THE VDR. DO NOT PROCEED TO R10.** The next and only permitted action is Section 5 (CTM Update). Announce explicitly: "Lock-Out Strategy confirmed. Running Sections 5–8 now before any VDR editing." Then proceed directly to Section 5.
+F3 requirements publish no form-factor sub-requirement; the working form, C1–C9, travels in the mutation gate's `evolvedBFF` line (VA-175, Head of R&D, RD-054, 23 Sep 2026, object-after 25 Sep 17:00). The productizing step is complete when the scarcity mechanism is confirmed as structural and the staff test reads none. FIT lists every strategy to date, R1 to R8, to channel into the product design: carry each forward.
+
+**Working order (FIT alignment, 24 November 2026: a printed order, not a hold).** After the Lock-Out Strategy, run SR4 (Evaluate Risk), then Sections 5–8, before editing the VDR. Announce: "Lock-Out Strategy confirmed. Running SR4 and Sections 5–8 now." A step out of order is printed and corrected. It does not stop the run. Old text kept for record: "MANDATORY HANDOFF — DO NOT EDIT THE VDR. DO NOT PROCEED TO R10."
+
+---
+
+### Sub-requirement 4: Evaluate Risk (FIT step 5)
+
+> *What could make this architecture fail?* (FIT v14 6166)
+
+Added 24 November 2026 (Tom, 24 November 2026: "Fit for everything pls" and "Yes, fix them all"). FIT ends R8 with Evaluate Risk: "The redesigned business concept above becomes the starting point for Requirement 9. Complete Evaluate Risk below before moving on" (v14 6155). An architectural risk is an assumption the design rests on. If it is false, something structural stops working. Risks carry forward from R1 to R7 and are checked again here. A redesign at R8 may remove one.
+
+Write one row per risk, with FIT's fields (risk level and uncertainty level, as on FIT's site):
+
+```
+RISK REGISTER — R8   (FIT v14, step 5)
+| id | requirement | assumption (stated so it could be false) | what fails if it is false | how to test it | risk level | uncertainty | state | note |
+|---|---|---|---|---|---|---|---|---|
+| AR-n | R8 | [assumption] | [what stops working] | [the evidence or test that would show it] | High / Medium / Low | High / Medium / Low | Live / Accepted / Dissolved by design / Resolved by evidence / Escalated | [reason] |
+```
+
+- A row without both an assumption and what fails is "Incomplete".
+- Accepted, Dissolved by design and Resolved by evidence each need a reason in the note.
+- Put in the register, at least: that the Key Resource is what drives product quality; that a well-funded entrant cannot buy, hire or build it in time; that the advantage compounds with scale; any reliance on IP that is hard to enforce (v14 6079); each cluster with no primary research; margin of safety and customer return where they read below FIT's targets.
+- The register carries into R9 and to Design Review 3 after R9. It does not stop R8.
 
 ---
 
@@ -296,7 +407,7 @@ The output block is the **VDR challenge summary panel** — a structured key-val
 SUMMARY PANEL — C9 (render as structured key-value block in VDR)
 
 Lock-Out Strategy:    [one sentence — the single architectural decision]
-Resource made scarce: [key resource + approach: substitute / exclusivity / structural bypass]
+Resource made scarce: [key resource + FIT route: scale accumulation / exclusive relationships / proprietary process / institutional trust]
 Grounded in:          [named theory — one line, properties cited if multiple]
 Quality check:        [Structurally scarce ✓/✗ · Incumbent cannot replicate without new BFF ✓/✗ · Confidence: High/Medium/Low]
 ```
@@ -318,7 +429,8 @@ LOCK-OUT THEORY OF CHANGE
   Outcome: [...]
 
 LOCK-OUT STRATEGY
-  Approach: [Substitute development / Exclusivity capture / Structural bypass]
+  Route (FIT v14 6105): [Scale accumulation / Exclusive relationships / Proprietary process development / Institutional trust building]
+  Cluster research (FIT v14 6055): [per cluster, or "assumed" in red with a risk-register row]
   [answer — BFF-level architectural statement, not implementation decisions]
   Mechanism: [how this makes the resource scarce or inimitable]
 
@@ -333,7 +445,7 @@ SYNTHESIS CHECK (VA-1)
   Real-business analogue: [the venture now looks like [business], because [mechanism]]
   If none: [flag — parts not yet cohered; what is missing]
 
-ACTOR BUSINESS CASES (VA-127) — mandatory; one row per behaviour the architecture needs from anyone but the venture; a blank table is a FAIL
+ACTOR BUSINESS CASES (VA-127) — printed diagnostic; one row per behaviour the architecture needs from anyone but the venture; a blank table prints a warning carried forward (FIT alignment, 24 Nov 2026)
   For every actor whose behaviour this requirement's mechanism depends on (customer, counterparty, partner, payer, supplier, regulator):
     Actor: [role, not a name]   Behaviour needed: [the act, as a verb]   How often: [per transaction / once / per period]
     What it gains: [priced, by class — expended / foregone / risk-borne / friction; central with band; source tier]
@@ -349,7 +461,7 @@ ACTOR BUSINESS CASES (VA-127) — mandatory; one row per behaviour the architect
 
 VA-102 — actor tracks opened at arrival / dispositions stated / counterparty drivers with acquiring transition: [list or 'no new actor or counterparty this challenge']
 
-BFF DELTA AND UPSTREAM RE-VERIFICATION (VA-103) — mandatory; a blank table is a FAIL
+BFF DELTA AND UPSTREAM RE-VERIFICATION (VA-103) — printed diagnostic; a blank table or a FAILED row prints a warning carried forward and stops nothing (FIT alignment, 24 Nov 2026)
   What changed in the BFF at this requirement: [the structural change, or "no change — held"; at C1 this is the baseline BFF]
   Earlier requirements this same move ALSO serves (VA-106): [requirement numbers, and for each the mechanism by which this one move serves it — or "none: this move serves this requirement only"]
   For every earlier requirement (C1 to C[N-1]), on the BFF as it now stands (at C1: "none — first requirement"):
@@ -361,7 +473,12 @@ BFF DELTA AND UPSTREAM RE-VERIFICATION (VA-103) — mandatory; a blank table is 
 QUALITY CHECK
   Does the strategy make the resource structurally scarce (not just harder to access)? [Yes / No]
   Could an incumbent replicate this without a new BFF? [Yes — rethink / No — good]
+  Compounds with scale through normal operation? (FIT v14 6141) [how]
+  Staff test — staff per customer or unit to keep the advantage; copied by more staff or capital? (FIT v14 6145): [none / acts listed → back to Derive]
   Confidence: [High / Medium / Low]
+
+RISK REGISTER — R8 (SR4, FIT v14 6155, 6166)
+  [rows as in Sub-requirement 4]
 ```
 
 ---
@@ -396,7 +513,7 @@ QUALITY CHECK
 
 ## Optimisation intent
 
-The gate is a floor, not a ceiling. Given everything built so far, use this requirement's framework to create the most efficacy for the target customer outcome and remove the most cost — i.e. increase the financial margin of safety. The goal is the most architecturally efficient solution: the highest ratio of customer value and FMOS improvement to complexity added. A passing answer leaves value on the table.
+FIT's 50% margin-of-safety target and its customer-return targets are readings, not a floor that stops the run (FIT alignment, 24 November 2026). Given everything built so far, use this requirement's framework to create the most efficacy for the target customer outcome and remove the most cost — i.e. increase the financial margin of safety. The goal is the most architecturally efficient solution: the highest ratio of customer value and FMOS improvement to complexity added. A passing answer leaves value on the table.
 
 After arriving at any answer, ask: is there a simpler version of this mechanism that does the same work with less architectural complexity? Reduce to the minimum load-bearing form before closing the requirement.
 
@@ -428,7 +545,7 @@ This challenge's job is **not** to confirm the current BFF already handles resou
 3. **If the form was held and the own test failed, which later requirement owns the lever?** Name it by number, with the lever that its skill names (VA-153 branches 1 and 2). At C10 no later requirement exists. At a function gate (C3, C7), a requirement in the next function counts only if its skill names this outcome as its own lever.
 4. **Which one real business has every move that the form now holds?** In the synthesis check, list the moves of C1 to this challenge and print `analogue covers: k of N moves`. An analogue that needs two businesses ("joined to") or that does not have a move is the VA-1 flag: the parts have not cohered.
 
-**The result.** When question 3 names no later owner, the next challenge does not open until the close holds a `FORM SEARCH (VA-202)` block. The block lists every form in the venture's form ledger that is not yet tried. It gives each form's reading on this own test. It records the decision: adopt a form (a form change, so VA-103 re-verifies every earlier requirement), or mark each form tried on this test, with its reading. At a function gate, the same block also closes a question 4 flag (an unowned design defect, VA-82). At other challenges, a question 4 flag prints and carries. This rule stops no run, fails no margin and moves no gate or band (VA-184: the run goes on). It adds one step before the next challenge. It applies to runs from 19 November 2026 and does not reopen a closed record (VA-52).
+**The result.** *FIT alignment (24 November 2026): the form search below is a printed diagnostic. It does not hold the next challenge; a missing block prints a warning carried forward.* When question 3 names no later owner, the close should hold a `FORM SEARCH (VA-202)` block. The block lists every form in the venture's form ledger that is not yet tried. It gives each form's reading on this own test. It records the decision: adopt a form (a form change, so VA-103 re-verifies every earlier requirement), or mark each form tried on this test, with its reading. At a function gate, the same block also closes a question 4 flag (an unowned design defect, VA-82). At other challenges, a question 4 flag prints and carries. This rule stops no run, fails no margin and moves no gate or band (VA-184: the run goes on). It adds one step before the next challenge. It applies to runs from 19 November 2026 and does not reopen a closed record (VA-52).
 
 Print this block after the VA-103 table:
 
@@ -523,7 +640,7 @@ Every requirement that asks *who is the X* — the gateway partner, the block, t
 - **(b) An internal holder the architecture has already activated.** A function inside the customer's own organisation, or inside the venture, that is already performing the work without being named as the thing the requirement asks for. Where this is the answer, **the requirement's work is to make its output portable to the next customer, not to recruit it.**
 - **(c) A stated absence, on falsifiable tests, with the arithmetic published.** Name the tests, answer each from the record, and publish the numbers that settle them.
 
-**Run the affordability screen before enumerating candidates.** State the maximum the architecture can pay any holder of this role, derived from the venture's own binding gate, before a single candidate is named. **Invert it where the role holder pays the venture rather than being paid by it (added 4 September 2026).** For a customer, a payer or any role that is a source of money, the screen becomes **the minimum the architecture must charge**, derived the same way from the binding gate. Stating a maximum-payable for a role that pays you is meaningless, and a run that follows the wording literally will either skip the screen or produce a number with no referent. `[evidence: VA-92]`
+**Run the affordability screen before enumerating candidates.** State the maximum the architecture can pay any holder of this role, derived from the venture's own binding gate, before a single candidate is named. **Invert it where the role holder pays the venture rather than being paid by it (added 4 September 2026).** For a customer, a payer or any role that is a source of money, the screen becomes **the minimum the architecture must charge**, derived the same way from the binding gate. The Screen required revenue per customer is not that gate and sets no such minimum (RD-120). Stating a maximum-payable for a role that pays you is meaningless, and a run that follows the wording literally will either skip the screen or produce a number with no referent. `[evidence: VA-92]`
 
 **The failure this cures runs in both directions.** A run following the form literally when no X exists will either manufacture one — the exact failure the "do not manufacture a partner" instruction warns against — or record the requirement as not applicable and lose its whole value. On the venture that produced this rule, two requirements reached the right answer only by working against the skill's framing, and both answers came from the redirect rather than from the enumeration. `[evidence: VA-92]`
 
@@ -568,7 +685,7 @@ For any step expected to run long: **create the output file with its section hea
 
 > **🧍 PROPERTY-HOLDER TEST (VA-71, mandatory before the CTM update — added 1 Sep 2026).** Read the workaround (or this challenge's strategy) and the requirement back, and name every property they assert — watch for: *credible · trusted · willing · convinced · perceives · believes · finds it rational · treats it as*. Each names a state inside a person. For each property, name the actor who holds it. If that actor is not the customer, they get a `user_tracks` (or `partner_tracks`) entry in the CTM, and every transition on it is carried by a product component or explicitly flagged with the reason. **A property asserted and not carried to its holder is a relocated bottleneck, not an eliminated one.** `[evidence: VA-71]`
 
-> **🧮 FIT-STALENESS RULE (VA-74, Tom's ruling 1 Sep 2026: "the check is always the FMOS of the product").** The FIT gate's check is measured against the venture's whole cost structure and value ceiling — the FMOS — never against a narrower stack. The FIT block must record the **component set it was computed on** (the CTM roster at computation time). If this challenge's component set changes on any later run — a component added, removed or re-carried — the FIT verdict is **stale by definition**, the challenge's Complete status is suspended, and the FMOS is recomputed against the new set before Complete can be restored. Adding a component and leaving the FIT verdict untouched is the recorded failure this rule exists to stop.
+> **🧮 FIT-STALENESS RULE (VA-74, Tom's ruling 1 Sep 2026: "the check is always the FMOS of the product").** The FIT gate's check is measured against the venture's whole cost structure, customer value and willingness to pay — the FMOS — never against a narrower stack. The FIT block must record the **component set it was computed on** (the CTM roster at computation time). If this challenge's component set changes on any later run — a component added, removed or re-carried — the FIT verdict is **stale by definition**, the challenge's Complete status is suspended, and the FMOS is recomputed against the new set before Complete can be restored. Adding a component and leaving the FIT verdict untouched is the recorded failure this rule exists to stop.
 
 
 These sections run after the BALM diagnostic work above is confirmed. They make R9 self-contained: it updates the CTM and AOM, updates the financial model, and runs the FIT gate before marking R9 complete.
@@ -589,7 +706,7 @@ If a prior file uses version-number naming, rename it to challenge-labeled namin
 
 ### Section 5 — CTM Update *(gate: strategy confirmed)*
 
-⛔ **HARD GATE — do not update the VDR until Sections 5–8 are complete.** Confirm CTM, AOM, Fin-Sim, and FIT gate are done before editing any VDR content. This gate exists because skipping Sections 5–8 and going straight to VDR editing is a known failure pattern (logged WS1, 4 June 2026).
+**Working order — update the VDR after Sections 5–8.** Confirm CTM, AOM, Fin-Sim and the Section 8 readings are done before editing any VDR content. FIT alignment (24 November 2026): this is a printed working order, not a gate. A VDR edit made out of order is printed as a diagnostic and corrected; it does not stop R8. The order exists because skipping Sections 5–8 and going straight to VDR editing is a known failure pattern (logged WS1, 4 June 2026).
 
 Ask the user:
 - "What product component does the Lock-Out Strategy add or change?"
@@ -623,7 +740,7 @@ Before proceeding to Section 6, confirm the CTM file has been written.
 Ask the user:
 - Which stream? **Making**
 - Which level? (LMU / Territory / HQ)
-- What role maintains or builds the scarce/inimitable resource?
+- What role maintains or builds the scarce/inimitable resource? *Staff test (FIT v14 6141, 6145; 24 Nov 2026): if a role must act for each customer or unit to keep the advantage, or more staff would copy it, the lock-out is not structural. R8 goes back to Derive. A central role that does not grow with customers passes.*
 - How long does it take per unit (or per period, if this is a fixed infrastructure activity)?
 - What is the volume driver? (per unit / per period / fixed per LMU)
 
@@ -675,19 +792,22 @@ Before proceeding to Section 8, confirm the fin-sim reflects the updated AOM.
 
 ---
 
-### Section 8 — FIT Verifier Gate *(gate: fin-sim updated)*
+### Section 8 — FIT readings *(after fin-sim updated; information only at R8)*
 
-Run the financial margin of safety calculation. Display it in this format:
+*FIT alignment (Tom, 24 November 2026: "Fit for everything pls"). FIT has no margin gate at R8. Design Review 3 follows R9 and is "Deliberately NOT a gate: progress is never blocked" (v14 10760). Every reading in this section prints as information. A reading below target prints `WARNING — carried to the next challenge` and goes in the SR4 risk register. Nothing here sends R8 back. The Key Monetizable Cost sets value; it limits no price and stops no design.*
+
+Run the readings. Display them in this format:
 
 ```
-COST FLOOR (from AOM)           £[X] / unit
-PRICE CLEARING 25% MARGIN       £[Y] / unit    ← cost floor × 1.25. Not FIT Startup's required price
-PRICE CEILING (KMC from R2)     £[Z] / unit
+COST HIGH (full unit cost, AOM high point)   £[X] / unit
+WTP LOW (research or sourced comparison)     £[Y] / unit    ← never above value
+VALUE (KMC removed, from R2)                 £[Z] / unit    ← value, not a ceiling
+PRICE HIGH (offered price, high end)         £[P] / unit
 
-HEADROOM                        £[W] / unit    ← ceiling minus the price clearing 25% margin
-FMOS                            [X]%           ← (ceiling − floor) ÷ FLOOR
+MARGIN OF SAFETY   [X]%   ← (WTP low − cost high) ÷ cost high · FIT target 50%
+CUSTOMER RETURN    [X]%   ← value low ÷ price high − 1 · FIT target 50–100%+ small ticket, 300–1,000%+ big ticket (v14 855)
 
-VERDICT: [PASS / BORDERLINE / FAIL]
+READING: [margin vs 50% · customer return vs target · WARNING — carried to the next challenge, where below]
 ```
 
 **The gate verdict block — literal, filled here, not described later (VA-157, RD-038) (Head of R&D, 21 Sep 2026, object-after 23 Sep 12:30).** The three-limb close (Step 5 below) fills this block. Print it beside the FIT result now, in this form, and fill every field; a run file that lacks the literal block is refused (the fix R-W5 asked for). It is the same block as Step 5's and the two must be identical.
@@ -696,12 +816,12 @@ VERDICT: [PASS / BORDERLINE / FAIL]
 GATE VERDICT — on the cumulative architecture C1 to C[N]
   logical limb:      [PASS / PROVISIONAL / WAIVED / FAIL]    checks failed: [n]   VA-176: WAIVED prints its waiver line
   operational limb:  [PASS / PROVISIONAL / WAIVED / FAIL]    checks failed: [n]
-  financial limb:    [PASS / BORDERLINE / WAIVED / FAIL]     FMOS [X]% · binding gate [name]: [surplus / breach]
+  financial limb:    [PASS / BORDERLINE / WAIVED / FAIL]     FMOS [X]% against FIT's 50% · binding gate [name]: [surplus / breach]
   dispositions:      [every failed check, with its kind]
   capacity figure:   [the single figure, and confirmation prose and arithmetic use the same one]   VA-91
   independence:      [shown / NOT shown — are the two financial halves one measure?]              VA-97
   gates driven:      [n gates tested; first to fail: [name], margin [x]]                           VA-84
-  verification:      [artefact filename, or NONE — a requirement without one closes PROVISIONAL at most]  VA-90
+  verification:      [artefact filename, or NONE — printed; no cap at R8 (FIT alignment, 24 Nov 2026)]  VA-90
   inherited:         [worst verdict of any prior challenge this builds on, and which]
   repairs:           [any upstream failed check this closes — name it, show the arithmetic — or "none"]
   loop_backs:        [n this requirement; at 3 — pivot / different form, stated, with the FIT line that decides]   VA-151
@@ -710,35 +830,39 @@ GATE VERDICT — on the cumulative architecture C1 to C[N]
   all-worst:         [fit and business margin at all-worst, volume included: corner [x]% · searched [y]% with the search named, or searched: not run · [reason]; lowest volume stated, or named as not yet read; missing lines named]   VA-179, VA-183
   sums checked:      [`python3 -I .claude/skills/shared/generators/check_record_sums.py --gate <this record>`: exit 0, or each refused line named. Every printed result is a SUM line, every cost a COST LINE, and a cost the text says is in a row carries IN COST LINE. A result the checker cannot recalculate fails the financial limb (RD-082, RD-083, RD-086)]   VA-193
   method:            [`python3 -I .claude/skills/shared/generators/method_stamp.py write <run folder> C[N]`: print its line — commit · on GitHub yes/no · uncommitted method files N. Then `check <run folder>` exit 0. A run with no stamp at open is refused (RD-087)]   VA-195
-  closes:            [optional; not required for an all-worst reading under 25 per cent (amended 6 Nov 2026). If given — each close: later challenge · amount · arithmetic · input moved; margin recomputed with all applied at once]   VA-179
-  range reading:     [chance of nil · chance of 25 per cent · difference volume makes · band ends: limit or one in ten, run default, exceptions named; or n/a with the reason]   VA-180
+  closes:            [optional; information only; no reading needs a close (RD-121). If given — each close: later challenge · amount · arithmetic · input moved; margin recomputed with all applied at once]   VA-179
+  range reading:     [chance of nil · chance of 50 per cent (FIT's margin target; RD-121) · difference volume makes · band ends: limit or one in ten, run default, exceptions named; or n/a with the reason]   VA-180
   customer return:   [low value ÷ offered price − 1 at worst · upfront or from proceeds · independence: NOT shown · shared input: price · restates an assumed share?; n/a at C1]   VA-181
   launch constraints:[none inside SR1–SRn and this block — or the offending line, which fails the logical limb]   VA-23
   spread count:      [the one count used for any fixed-cost spread, why it is the at-scale count; margin at the PCO's other counts]   VA-162
   shared input:      [none — or the input that drives both the margin and the binding gate; then independence reads NOT shown]   VA-160
-  VERDICT:           [PASS / PROVISIONAL / FAIL]  — may not exceed `inherited` unless a repair is shown
+  READING:           [printed readings and the warnings carried forward — margin vs FIT 50% · customer return vs FIT target · risk-register ids; not a verdict, stops nothing (FIT alignment, 24 Nov 2026)]
 ```
 
-⚠ **FMOS uses the cost denominator: `FMOS = (ceiling − floor) ÷ floor` = `(WTP_low − Cost_high) / Cost_high`** (Simanis, *Built to Hold*, p.7). Do **not** divide by the ceiling/price — `(ceiling − floor) ÷ ceiling` is the gross-margin metric, a different and incompatible figure that understates FMOS. WTP_low = the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the part of the R2 Key Monetizable Cost the venture removes for each customer group, read from what that group carries today (VA-191). Where no research or comparison exists, the ceiling is that value, marked "upper limit: no customer return taken off". Customer return prints as information (VA-181) and decides nothing. The Key Monetizable Cost sets value. It is not the price. Cost_high = AOM high-point unit cost.
+**FMOS formula — cost denominator.** `FMOS = (Low willingness to pay − High full unit cost) / High full unit cost` (Simanis, *Built to Hold*, p.7). Willingness to pay is FIT's credible price, or the chosen price under pricing standard P1 to P5: read from research or a sourced comparison, never above value, and never set by the key cost. Value is the part of the R2 Key Monetizable Cost the venture removes for each customer group, read from what that group carries today (VA-191). It is not the price. Where no research or comparison exists, enter value as the willingness to pay, marked `upper limit: no customer return taken off`. The selected selling price comes from the R2 customer value surplus (pricing standard 1a). The Screen required revenue per customer enters none of these figures (RD-120). Do **not** use `(Price − Cost) / Price` (gross-margin / price-denominator) — it is a different, incompatible metric and understates the figure. Customer return prints as information (VA-181) and decides nothing.
 
-**For R9:** Use the R2 price ceiling, which sits at or below the R2 Key Monetizable Cost. The cost floor updates with the new AOM additions from R9 (Making stream resource moat activities).
+**For R9:** Use the R2 customer value, the willingness to pay and the selected selling price (pricing standard 1a). A cost this requirement adds updates the full unit cost. It does not cap the price, and the price does not cap it: recalculate the modelled required price, the margin of safety, the customer return and the required penetration. The cost added here is the Making stream resource moat activities.
 
-**Verdicts:**
+**Readings (FIT alignment, 24 November 2026).** Whatever the reading, print it and proceed to the three-limb close below, then SR4 and Section 9. The labels below are kept for record only. None of them sends R8 back to Section 2; the old FAIL return is removed.
+
+**Old labels (record only):**
 - **PASS (≥25%):** The financial limb's first half clears. Proceed to the three-limb close below — never straight to Section 9.
-- **BORDERLINE (15–24%):** Surface the conditions. With a person present, ask: accept and proceed, or revise? Without one (autonomous mode — VA-153 branch 4): accept with conditions and record the decision in the gate verdict block, or revise once and record the loop-back; never stall and never choose silently. Either way the conditions are recorded as critical assumptions. PASS and BORDERLINE stay labels on the gate reading, and the gate reading decides whether design continues. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering.
-- **FAIL (<15%):** Return to Section 2 (resource diagnosis). State which lever is off: cost floor too high, or price ceiling too low.
+- **BORDERLINE (15–24%):** The label prints only. Below FIT's target (margin of safety 50%; customer return 50% small ticket, 300% big ticket), print `WARNING — carried to the next challenge`, record the conditions as critical assumptions in the SR4 risk register and continue the design. Nothing is revised for the label and no loop-back is recorded. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering.
+- **Below 15%:** print `WARNING — carried to the next challenge`. State which lever is off: cost too high, or willingness to pay too low. Write it in the SR4 risk register. Do not return to Section 2 (old text: "FAIL — Return to Section 2").
 
 **Theory robustness check (embedded in FIT):**
 Ask: "What is the named theory grounding the Lock-Out Strategy? Name the mechanism and the precedent."
 - If named + replication precedent exists → T: PASS
 - If named but replication uncertain → T: FLAG (replication risk)
 - If no named precedent → T: FLAG (untested)
-- If no theory at all → T: FAIL (return to Section 4)
+- If no theory at all → T: WARNING — carried to the next challenge, and a risk-register row (printed diagnostic, 24 Nov 2026; old text: "T: FAIL (return to Section 4)"). FIT's Derive step asks for the theory (v14 6115); answer it there.
 
 
 ---
 
 ## ⛔ THE CLOSE IS THREE CHECKS, NOT ONE (VA-89, extended by VA-91)
+
+*FIT alignment (Tom, 24 November 2026: "Fit for everything pls" and "Yes, fix them all"). FIT's R8 has no three-limb close and no verdict. It ends with Evaluate Risk (v14 6155, 6166). The close below is kept as our printed diagnostic. Every "FAIL", "PROVISIONAL", "caps at", "refused", "blocks", "not closed" and "closed provisionally at most" from here to Step 7 prints as a warning carried to the next challenge and a row in the SR4 risk register. "VERDICT" reads as READING: the printed readings and the warnings carried forward. None stops R8, holds R9 or sends a design back. The one loop-back at R8 is the staff test (Productize question 4).*
 
 *(VA-89 added 4 September 2026, on the principal's finding that a challenge could return PASS with one of the method's own checks failed. Extended the same day, on his second observation: the close has always been three checks — logical, operational, financial — and only the third carried verdict authority. Applied under his explicit delegation, which is the only authority under which the WS1 autonomy boundary permits an edit to this section. Logged against that boundary.)*
 
@@ -797,7 +921,7 @@ python3 .claude/skills/shared/generators/check_model_coverage.py <ctm.yaml> --ao
 python3 .claude/skills/shared/generators/check_requirement_trace.py <ctm.yaml> --aom <aom.yaml>
 ```
 
-A `REFUSED` result is a FAIL on this limb, disposed at Step 4. A check that cannot run because a model file is missing is a FAIL on the model, not a pass.
+A `REFUSED` result prints the label FAIL on this limb, disposed at Step 4. A check that cannot run because a model file is missing prints as missing, never as a pass. Neither holds the requirement (RD-121).
 
 ### Step 3 — financial limb: the margin of safety AND the gate that binds
 
@@ -818,7 +942,7 @@ Where no binding gate has been identified yet, say so, and say what would identi
 
 **Show the two halves are independent before reporting both (VA-97, added 4 September 2026).** The margin of safety and the binding gate are only two checks if they measure different things. **Where one is an algebraic transform of the other, say so, report them as one check, and state what an independent second check would have to measure.** Test it: express both from the same inputs and see whether one reduces to the other. (Found in use: on one venture the margin of safety equalled the binding-gate ratio minus one, identically, at six data points across three records — they looked independent only because the two were computed at different points of the same assumption band. The 25 per cent margin band was, in effect, a test that the venture reached 62.5 per cent of its own objective, and it could not fail while the gate passed. **That limb had never had a passing independent check.**) A limb that prints two numbers which are one number under a transform is the single-number failure this whole rule was written to stop, wearing the fix's clothes.
 
-**The margin of safety may not be computable, and that does not stop the limb (added 4 September 2026).** Where there is no price ceiling to compute it against — no PCO, no measured willingness to pay — **state that the FMOS is not computable and why, and close the financial limb on the binding gate alone.** Do not return "provisional, pending data": an FMOS-only reading of a venture with no ceiling returns a non-answer, while its binding gate may be failing outright. (Regression run, 4 September 2026: the FMOS was not computable at any of C1, C2 or C3, and the zero-spend gate was breached at the first pound.)
+**The margin of safety may not be computable, and that does not stop the limb (added 4 September 2026).** Where there is no willingness to pay to compute it against — no research and no sourced comparison — **state that the FMOS is not computable and why, and close the financial limb on the binding gate alone.** Do not return "provisional, pending data": an FMOS-only reading of a venture with no willingness to pay returns a non-answer, while its binding gate may be failing outright. (Regression run, 4 September 2026: the FMOS was not computable at any of C1, C2 or C3, and the zero-spend gate was breached at the first pound.)
 
 **Executable check on this limb (sealed toolchain, 16 September 2026).** The margin of safety is computed by the script, never by hand:
 
@@ -830,11 +954,13 @@ Paste its verdict lines. A ceiling or floor below tier 1 must be a band, not a p
 
 ### Step 4 — dispose of every check that did not pass, on any limb
 
+> **RD-121, 26 November 2026: labels, not gates.** PASS, PROVISIONAL, WAIVED and FAIL in this part are labels that the sealed checking scripts read. A label, a cap or a disposition stops nothing, holds nothing and sends nothing back. Each prints, with a risk register row for a failed check. FIT's staff test, where this requirement has one, is the only send-back.
+
 Three dispositions, and only three.
 
 | Disposition | What it means | Effect |
 |---|---|---|
-| **Design defect** | The design could have been different and was not. The check failed on something inside the designer's control. | **FAIL.** Return to Diagnose. Name which lever is off. |
+| **Design defect** | The design could have been different and was not. The check failed on something inside the designer's control. | **Printed diagnostic** (FIT alignment 24 Nov 2026). Print `WARNING — carried to the next challenge`. Name which lever is off and put it in the SR4 risk register. Only the staff test returns R8 to Derive. |
 | **Standing constraint** | The check failed on a condition the principal set before the run and recorded in the PCO or a dated instruction — a regulatory perimeter, a market or a jurisdiction the principal excluded, a counterparty the principal barred. Not a design decision. **Launch constraints — no capital, one person, no spend, no cold outreach, a pilot's volume — are not standing constraints at C1–C10 (VA-23, RD-033): a check that fails on one was run on a launch instance, not on the architecture. Re-run it at scale; the launch form goes to the pilot-instance record after R10.** | Caps the verdict at **PROVISIONAL**. State the consequence, and the condition under which the constraint lifts. |
 | **Build item** | The capability does not exist yet, and the design does not claim it does. | Caps at **PROVISIONAL**. Needs an owner, a convergence event, and the threshold at which the design must be re-run. |
 
@@ -846,7 +972,7 @@ Three dispositions, and only three.
 
 > ⚠ **"Caps at PROVISIONAL" is a ceiling, not a floor (clarified 4 September 2026).** It means the verdict **may not be better than** PROVISIONAL. It does **not** mean the verdict reaches PROVISIONAL. **Step 5 still governs**: if any limb fails, the verdict is FAIL, whatever disposition the failed check carried. A disposition explains *why* a check failed; it never makes the check pass. (Found in use: a run hit a breached binding gate — so the financial limb failed — while the check's disposition was a build item, and Step 4 read as though PROVISIONAL were available. The run ruled Step 5 governs and was right.)
 
-**A check the principal waives (VA-176, RD-054 (b)) (approved under Tom's delegation of 23 Sep 2026 13:10, "Act for me"; stands unless he objects by 25 Sep 2026 13:10).** A part of the close may read `WAIVED` only where the principal has released the run from a named check, in his own words, on a date. Print: `WAIVED — by: principal · date · words: "[quoted]" · scope: [which check, which challenges] · depth run instead: [none, or what was checked and its result] · risk accepted: [what is not known as a result] · lapses at: [the event]`. Only the principal waives. A waiver covers only the checks its words name. It releases the run from running a check; it never releases a result already computed, and a computed FAIL stands under Step 5. While any waiver stands, the verdict may not be better than PROVISIONAL, and the record is not called design-complete or VERIFIED. "NOT RUN" and "SENSE CHECK ONLY" are not values: without a waiver, a check not run reads FAIL on its part of the close. Canon: waiver and deviation (NPR 7120.5F Appendix A; EIA-649).
+**A check the principal waives (VA-176, RD-054 (b)) (approved under Tom's delegation of 23 Sep 2026 13:10, "Act for me"; stands unless he objects by 25 Sep 2026 13:10).** A part of the close may read `WAIVED` only where the principal has released the run from a named check, in his own words, on a date. Print: `WAIVED — by: principal · date · words: "[quoted]" · scope: [which check, which challenges] · depth run instead: [none, or what was checked and its result] · risk accepted: [what is not known as a result] · lapses at: [the event]`. Only the principal waives. A waiver covers only the checks its words name. It releases the run from running a check; it never releases a result already computed, and a computed FAIL stands under Step 5. While any waiver stands, the verdict may not be better than PROVISIONAL, and the record is not called design-complete or VERIFIED. "NOT RUN" and "SENSE CHECK ONLY" are not values: without a waiver, a check not run reads FAIL on its part of the close. Canon: waiver and deviation (NPR 7120.5F Appendix A; EIA-649). **Labels only (RD-121, 26 November 2026):** WAIVED, FAIL and PROVISIONAL here are labels. They print; they stop nothing between requirements and send nothing back (FIT v14 10760, 10946). Whether a record is called VERIFIED is the Head of Verification's.
 
 **A check that cannot be classified fails.** If the run cannot place a failed check in one of the three, the disposition is design defect. A standing constraint must be traceable to the PCO or to a recorded instruction from the principal. A constraint invented at the gate to explain a failure is a design defect, and calling it a constraint is the failure mode this rule exists to stop.
 
@@ -856,12 +982,12 @@ Three dispositions, and only three.
 GATE VERDICT — on the cumulative architecture C1 to C[N]
   logical limb:      [PASS / PROVISIONAL / WAIVED / FAIL]    checks failed: [n]   VA-176: WAIVED prints its waiver line
   operational limb:  [PASS / PROVISIONAL / WAIVED / FAIL]    checks failed: [n]
-  financial limb:    [PASS / BORDERLINE / WAIVED / FAIL]     FMOS [X]% · binding gate [name]: [surplus / breach]
+  financial limb:    [PASS / BORDERLINE / WAIVED / FAIL]     FMOS [X]% against FIT's 50% · binding gate [name]: [surplus / breach]
   dispositions:      [every failed check, with its kind]
   capacity figure:   [the single figure, and confirmation prose and arithmetic use the same one]   VA-91
   independence:      [shown / NOT shown — are the two financial halves one measure?]              VA-97
   gates driven:      [n gates tested; first to fail: [name], margin [x]]                           VA-84
-  verification:      [artefact filename, or NONE — a requirement without one closes PROVISIONAL at most]  VA-90
+  verification:      [artefact filename, or NONE — printed; no cap at R8 (FIT alignment, 24 Nov 2026)]  VA-90
   inherited:         [worst verdict of any prior challenge this builds on, and which]
   repairs:           [any upstream failed check this closes — name it, show the arithmetic — or "none"]
   loop_backs:        [n this requirement; at 3 — pivot / different form, stated, with the FIT line that decides]   VA-151
@@ -870,20 +996,22 @@ GATE VERDICT — on the cumulative architecture C1 to C[N]
   all-worst:         [fit and business margin at all-worst, volume included: corner [x]% · searched [y]% with the search named, or searched: not run · [reason]; lowest volume stated, or named as not yet read; missing lines named]   VA-179, VA-183
   sums checked:      [`python3 -I .claude/skills/shared/generators/check_record_sums.py --gate <this record>`: exit 0, or each refused line named. Every printed result is a SUM line, every cost a COST LINE, and a cost the text says is in a row carries IN COST LINE. A result the checker cannot recalculate fails the financial limb (RD-082, RD-083, RD-086)]   VA-193
   method:            [`python3 -I .claude/skills/shared/generators/method_stamp.py write <run folder> C[N]`: print its line — commit · on GitHub yes/no · uncommitted method files N. Then `check <run folder>` exit 0. A run with no stamp at open is refused (RD-087)]   VA-195
-  closes:            [optional; not required for an all-worst reading under 25 per cent (amended 6 Nov 2026). If given — each close: later challenge · amount · arithmetic · input moved; margin recomputed with all applied at once]   VA-179
-  range reading:     [chance of nil · chance of 25 per cent · difference volume makes · band ends: limit or one in ten, run default, exceptions named; or n/a with the reason]   VA-180
+  closes:            [optional; information only; no reading needs a close (RD-121). If given — each close: later challenge · amount · arithmetic · input moved; margin recomputed with all applied at once]   VA-179
+  range reading:     [chance of nil · chance of 50 per cent (FIT's margin target; RD-121) · difference volume makes · band ends: limit or one in ten, run default, exceptions named; or n/a with the reason]   VA-180
   customer return:   [low value ÷ offered price − 1 at worst · upfront or from proceeds · independence: NOT shown · shared input: price · restates an assumed share?; n/a at C1]   VA-181
   launch constraints:[none inside SR1–SRn and this block — or the offending line, which fails the logical limb]   VA-23
   spread count:      [the one count used for any fixed-cost spread, why it is the at-scale count; margin at the PCO's other counts]   VA-162
   shared input:      [none — or the input that drives both the margin and the binding gate; then independence reads NOT shown]   VA-160
-  VERDICT:           [PASS / PROVISIONAL / FAIL]  — may not exceed `inherited` unless a repair is shown
+  READING:           [printed readings and the warnings carried forward — margin vs FIT 50% · customer return vs FIT target · risk-register ids; not a verdict, stops nothing (FIT alignment, 24 Nov 2026)]
 ```
 
 - **PASS** — all three limbs pass, with no failed check outstanding.
 - **PROVISIONAL** — no limb fails, and every failed check is a standing constraint or a build item, each fully specified. The challenge may route to the next requirement. **The architecture may not be called design-complete, and no later requirement may rely on a capability recorded as a build item.**
-- **FAIL** — any limb fails. An all-worst reading under 25 per cent prints beside the verdict and is not a limb (VA-179, amended 6 Nov 2026).
+- **FAIL** — any limb reads FAIL. A label that stops nothing (RD-121). An all-worst reading prints beside it and is not a limb (VA-179, amended 6 Nov 2026).
 
 ### Step 5a — the verdict composes forward: you cannot fail one requirement and pass the next (VA-95)
+
+> **RD-121, 26 November 2026: labels, not gates.** PASS, PROVISIONAL, WAIVED and FAIL in this part are labels that the sealed checking scripts read. A label, a cap or a disposition stops nothing, holds nothing and sends nothing back. Each prints, with a risk register row for a failed check. FIT's staff test, where this requirement has one, is the only send-back.
 
 *(Added 4 September 2026, on the principal's finding. VA-89 and VA-91 defined the verdict for a single challenge and said nothing about how verdicts compose. In a cumulative method that omission makes the verdict meaningless: the first independent verification run under those rules returned FAIL on one requirement and PROVISIONAL on the requirement built directly on top of it, and nothing in the method objected.)*
 
@@ -913,7 +1041,7 @@ python3 .scripts/check-registry-close.py --template 9
 python3 .scripts/check-registry-close.py <run>/outputs/c9.md
 ```
 
-A `FAIL` result means the challenge is not closed. Fill the missing rows before the verdict, not at verification. The 2 October run closed every challenge with registry rows unread and repaired twelve of them at verification; a paragraph did not prevent it.
+A `FAIL` result prints as a diagnostic (RD-121); it does not hold the close. Fill the missing rows before the verdict, not at verification. The 2 October run closed every challenge with registry rows unread and repaired twelve of them at verification; a paragraph did not prevent it.
 
 ### Step 6 — classify every item carried out of the challenge (VA-82)
 
@@ -923,13 +1051,13 @@ Three kinds, and only two are legitimate.
 |---|---|---|---|
 | **Forward-referenced** | A later challenge owns the question. | The owning requirement, by number, and nothing about how it is solved (VA-80). | Yes |
 | **Unmeasured input** | The design is complete and rests on a figure, a capability or a decision nobody holds yet. | An owner · a convergence event · a falsifiable pivot trigger stated with it. | Yes, and only with the trigger |
-| **Unowned design defect** | No later challenge owns it, and continuing will not answer it. | A named closing mechanism, before the function gate opens. | **No.** It blocks. |
+| **Unowned design defect** | No later challenge owns it, and continuing will not answer it. | A named closing mechanism, before the function gate opens. | **Printed diagnostic** (RD-121) — goes in the risk register; it does not block (v14 10760). |
 
 An open-items table without kinds lets a failing architecture read as complete. The audit of 2 to 4 September 2026 found ten requirements in a row returned borderline-to-fail and each was recorded as "consciously accepted with conditions"; the same undifferentiated table then appeared in the next venture's own record.
 
-### Step 7 — the challenge does not close until an independent verification artefact exists (VA-90)
+### Step 7 — an independent verification artefact (VA-90; printed, not a cap — RD-121)
 
-The gate above is computed by the run that produced the answer, so it cannot be the only check on it. Run `/ive-fit-verifier-custom` on this requirement and save the artefact to the venture folder. Where the failed check is the role-support check, the closing mechanism VA-87 names is structural separation: a second pass that re-derives from the inputs without reading the first pass's working and reports where it disagrees. State its limit as well — two runs of the same kind of machine over the same material share blind spots, so a published standard sits beside it, not after it. After F1 (R1 to R3), and again after R10, run `/ive-consistency-audit-custom` and `/verify-venture-custom`. **A requirement whose verification artefact does not exist is closed provisionally at most**, whatever this section returned.
+The gate above is computed by the run that produced the answer, so it cannot be the only check on it. Run `/ive-fit-verifier-custom` on this requirement and save the artefact to the venture folder. Where the failed check is the role-support check, the closing mechanism VA-87 names is structural separation: a second pass that re-derives from the inputs without reading the first pass's working and reports where it disagrees. State its limit as well — two runs of the same kind of machine over the same material share blind spots, so a published standard sits beside it, not after it. After F1 (R1 to R3), and again after R10, run `/ive-consistency-audit-custom` and `/verify-venture-custom`. A requirement whose verification artefact does not exist prints that as a warning carried forward (FIT alignment, 24 November 2026; old text: "is closed provisionally at most").
 
 **Forward-only (VA-52).** This rule applies to runs from 4 September 2026. It does not reopen a closed gate on any venture. Where a venture has closed challenges but has not yet opened its next requirement, the verification runs before that next requirement opens — that is not reopening a gate, it is running the check that should have preceded it.
 
@@ -938,9 +1066,10 @@ The gate above is computed by the run that produced the answer, so it cannot be 
 
 State clearly:
 - What was created or updated: CTM (which rows), AOM (which activities, which level), fin-sim (which cost lines)
-- Current FMOS and verdict
-- Mark **R9 complete** (or fail) on the status board
-- Route to **R10** (Manufacture Replaceability of the Key Supplier Input)
+- Current margin of safety against FIT's 50% target, customer return against FIT's target, and every warning carried forward
+- The SR4 risk register
+- Mark **FIT R8 complete** on the status board when FIT's five steps are done (Detect, Diagnose, Derive, Productize with the staff test, Evaluate Risk). No reading marks it failed (FIT alignment, 24 November 2026; old text: "Mark R9 complete (or fail)")
+- Route to **FIT R9** (challenge 10, supplier control)
 
 ### WS1 Feedback Capture *(mandatory — the mode depends on who is in the conversation)*
 

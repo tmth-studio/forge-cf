@@ -1,5 +1,18 @@
 #!/usr/bin/env python3
+# HELD FOR SEALING (RD-112, Head of R&D, 24 November 2026). Not installed. It replaces
+# .claude/skills/shared/generators/check_verdict_order.py and the .agents copy only after
+# the Head of Verification says yes and Tom seals it by hand. It supersedes the RD-067
+# proposal, which RD-068 withdrew.
 """Refuse a requirement verdict that is better than the worst verdict beneath it.
+
+NINE REQUIREMENTS (RD-112, 24 November 2026; Tom: "Sure"). A record that states
+`numbering: FIT` names its requirements by FIT number, R1 to R9, in FIT's order:
+R1 critical limiting operation, R2 value bottleneck, R3 gateway barrier, R4 want,
+R5 use, R6 buy, R7 customer defection, R8 pricing race, R9 supplier control. The
+cumulative order below is unchanged, because FIT's numbers already run in FIT's
+order. Its reviews fall after R3, R6 and R9. R10 is refused in such a record. The
+payment-timing check (old IVE R3) is not a requirement and carries no verdict here.
+A record without that line is an old IVE record and is read exactly as before.
 
 Written 16 September 2026 for the Head of R&D, from check C-4 of
 `Forge/WS1/scorer-tiers-applied-to-ive-2026-09-10.md`. It makes VA-95
@@ -95,6 +108,35 @@ NAMED_PAIRS = {
 }
 FUNCTION_GATES = {3: "F1", 7: "F2", 10: "F3"}
 
+# FIT numbering (RD-112). Used only when the record states `numbering: FIT`.
+FIT_NAMES = {
+    1: "Critical limiting operation",
+    2: "Value bottleneck",
+    3: "Gateway barrier",
+    4: "Want",
+    5: "Use",
+    6: "Buy",
+    7: "Customer defection",
+    8: "Pricing race",
+    9: "Supplier control",
+}
+# The old named pairs, renumbered. Pairs that touched old R3 are dropped, because
+# old R3 is no longer a requirement.
+FIT_NAMED_PAIRS = {
+    (1, 2): "R1 cost structure -> R2 value ceiling",
+    (1, 6): "R1 BFF -> R6 Buy",
+    (3, 4): "R3 Gateway -> R4 Want (old R4 -> R7, now upstream)",
+    (5, 7): "R5 Use data -> R7 Customer defection",
+    (3, 8): "R3 Gateway -> R8 Pricing race",
+    (7, 9): "R7 Customer defection -> R9 Supplier control",
+    (8, 9): "R8 Pricing race -> R9 Supplier control",
+}
+FIT_GATES = {3: "Design Review 1", 6: "Design Review 2", 9: "Design Review 3"}
+
+
+def is_fit(rec):
+    return str(rec.get("numbering", "")).strip().upper() == "FIT"
+
 
 class Refusal(Exception):
     pass
@@ -116,7 +158,8 @@ def announce_origin(model_path=None):
 def req_number(key):
     m = REQ_ID.match(str(key).strip())
     if not m:
-        raise Refusal("`%s` is not a requirement id. The ten requirements are R1 to R10."
+        raise Refusal("`%s` is not a requirement id. FIT's nine requirements are R1 to R9 "
+                      "(a record with `numbering: FIT`); an old IVE record uses R1 to R10."
                       % key)
     return int(m.group(1))
 
@@ -198,9 +241,14 @@ def check(path):
     if not isinstance(reqs, dict) or not reqs:
         raise Refusal("the record has no `requirements` block. Run --template for the shape.")
 
+    fit = is_fit(rec)
     verdicts, entries = {}, {}
     for key, entry in reqs.items():
         n = req_number(key)
+        if fit and n == 10:
+            raise Refusal("The record states `numbering: FIT`, and FIT has nine requirements, "
+                          "R1 to R9. R10 is an old IVE number: renumber it as FIT R9 "
+                          "(R_and_D/fit-sources/nine-requirements-map-2026-11-24.md).")
         if n in verdicts:
             raise Refusal("R%d appears twice in the record" % n)
         verdicts[n] = verdict_of(entry, "requirements.R%d" % n)
@@ -260,8 +308,9 @@ def check(path):
 
         status = "in order"
         if worst is not None and RANK[verdicts[n]] > RANK[floor]:
-            named = [NAMED_PAIRS[(m, n)] for m in floor_sources
-                     if (m, n) in NAMED_PAIRS and verdicts[m] == floor]
+            pairs = FIT_NAMED_PAIRS if fit else NAMED_PAIRS
+            named = [pairs[(m, n)] for m in floor_sources
+                     if (m, n) in pairs and verdicts[m] == floor]
             via = (" This crosses the named dependency %s." % "; ".join(named)) if named else ""
             violations.append(
                 "R%d carries %s and builds on R%d, which carries %s. No requirement carries "
@@ -280,16 +329,20 @@ def report(path, rec, rows, verified, notes, violations, repair_lines):
     print("  record             : %s" % path)
     print("  venture            : %s" % rec.get("venture", "(unnamed)"))
     print("  date               : %s" % rec.get("date", "(unstated)"))
+    fit = is_fit(rec)
     print("  order              : PASS > PROVISIONAL > FAIL; R[n] builds on every R[m] below it")
+    print("  numbering          : %s" % ("FIT, nine requirements (RD-112)" if fit
+                                       else "old IVE, ten requirements"))
     print("")
     print("  %-5s %-12s %-14s %s" % ("req", "verdict", "worst beneath", "status"))
     for n, v, floor, status in rows:
         print("  %-5s %-12s %-14s %s" % ("R%d" % n, v, floor, status))
     last = rows[-1][0] if rows else 0
-    for n, gate in FUNCTION_GATES.items():
+    for n, gate in (FIT_GATES if fit else FUNCTION_GATES).items():
         if n <= last and any(r[0] == n for r in rows):
             v = [r[1] for r in rows if r[0] == n][0]
-            print("  function gate %s reads the cumulative verdict at R%d: %s" % (gate, n, v))
+            print("  %s %s reads the cumulative verdict at R%d: %s"
+                  % ("review" if fit else "function gate", gate, n, v))
     print("")
     print("  checks reaching a verdict : %d" % len(verified))
     for v in verified:
@@ -320,7 +373,8 @@ TEMPLATE = """\
 # Verdict record — one per venture. Every requirement from R1 up to the
 # current challenge, in order. The checker refuses a gap.
 venture: <name>
-date: 2026-09-16
+date: 2026-11-24
+numbering: FIT                   # FIT R1 to R9 (RD-112); leave out only for an old IVE record
 
 requirements:
   R1:

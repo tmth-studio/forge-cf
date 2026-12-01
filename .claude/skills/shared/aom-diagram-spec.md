@@ -134,7 +134,7 @@ single spine is the failure mode.
 5. **Actor-first swimlane view (PRIMARY)** — LMU | Territory | HQ lanes; activities as cards within each lane; stream (Making/Selling/Marketing/Using) as a colour-coded label on the card, not a row header
 6. **AOM matrix (SECONDARY — reference view)** — stream × level grid, labelled as reference only. Note: stream labels indicate activity type, not actor
 7. **Activity detail table** — all activities with: Role · Activity · Level · Stream · Time per unit · Volume driver · Challenge tag (C1–C10) · Cost layer (PVC/RC/SC/IC)
-8. **Cost stack summary** — four-layer table: PVC · RC · SC · IC → Price clearing the target margin · Target price · FMOS
+8. **Cost stack summary** — four-layer table: PVC · RC · SC · IC → Full unit cost (modelled required price) · selected selling price · margin of safety (run verification standard item 30). The Screen required revenue per customer is not shown as a price (RD-120)
 9. **Working capital note** — WC to fill losses + WC for customer financing (separate)
 10. **Routing panel** (navy) — handoff to fin-sim with Group 4 feed
 

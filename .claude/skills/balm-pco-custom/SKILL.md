@@ -3,9 +3,50 @@ name: balm-pco-custom
 description: IVE Prime Commercial Opportunity session — the upstream prerequisite to all BALM requirements. Determines the broadest credible use case before any segment or product choice is made. Prevents the beachhead trap. Outputs — PCO statement, investment parameters, use case shortlist, financial directionality verdict.
 ---
 
+> **FIT alignment — 24 November 2026 (Tom: "Yes, fix them all"; "Fit for everything pls").** The PCO follows FIT Screen steps 2 to 4. FIT step 4 "not credible" is the only thing that removes a case. Our own ratios (loss-to-price, the one strike rule, levelling, Value Potential) print only and remove nothing. Source: `06-Resources/IVE/FIT_Startup_snapshot_2026-11-04/landing_page_v14.html`; item 30: `04-Projects/TMTH_Venture_Studio/Forge/WS1/run-verification-standard.md` (content v1.0).
+>   1. The "three gates, all must pass before Step 3 opens" at Step 1 are now three printed checks. FIT has no gate there; a check not met prints a warning and the run goes on to Step 3. Confirming the Step 1 parameters before the Step 4 screen stays as a working order.
+
+<!-- RD-111 FIT block -->
+> **FIT Startup is the method (Tom, 24 November 2026: "Fit for everything pls"; RD-111).** Run this skill in FIT Startup's order and on FIT's criteria. Where this file and FIT differ, FIT wins: record the difference in the run and tell the Head of R&D.
+> - This is FIT's Deconstruct and Screen (Steps 1 to 4). Screen Step 3 estimates the required price; Step 4 judges price credibility against what customers spend today on comparable problems, and selects the PCO with the most room for error. Never lower a number to make a price look credible.
+> - **What this skill's price figure is (RD-120, 26 November 2026; `Forge/WS1/pricing-standard.md` section 1a).** The figure Step 3 works out is the **Screen required revenue per customer**. Wherever this skill says "required price" about the Screen, it means that figure. It comes from the investment requirement and an assumed market penetration. It is not a selling price, a willingness-to-pay estimate, a value ceiling or a limit on delivery cost or design. R1 to R9 never read it as one. FIT's modelled required price, solved later at the target return on the designed costs, is a different figure.
+> - The switch, and each IVE rule retired or changed: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-111/rd-111-fit-switch-2026-11-24.md`.
+> - Price: `04-Projects/TMTH_Venture_Studio/Forge/WS1/pricing-standard.md`. VA-189 (today's route caps price) and VA-191 (per-group ceiling at the key cost removed) are retired wherever this file names them.
+> - Also retired at item 30 (run verification standard, content v1.0; retired from v0.8, 24 November 2026): the per-group price ceiling and the flat 1.25 charge on the cost floor. Each prints only and decides nothing. Item 30 reads FIT's test: margin of safety 50% or more, customer return 50% or more (300% where large sums are at risk upfront), state "robust".
+> - A deciding input with no direct data: `04-Projects/TMTH_Venture_Studio/Forge/WS1/estimating-standard.md`.
+> - Which site page each step fills: `04-Projects/TMTH_Venture_Studio/Forge/WS1/fit-site-step-map.md`. How the site is worked: `04-Projects/TMTH_Venture_Studio/Operations/fit-site-working-rule-2026-11-24.md`.
+> - Write the step's entries in the venture's entries file (`<run folder>/site-entries/`). The keeper enters them on the site and reads them back. This skill does not drive the browser.
+> - The verdict stays with the Head of Verification, on the run verification standard as it stands on the day.
+
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
+
 # BALM PCO — Prime Commercial Opportunity
 
-> **Rule change — 16 September 2026, Head of R&D (RD-025, from MI-020). Object-after: ratifies 18 September 2026 unless Tom objects.** Two changes. (1) One strike rule: a case leaves the PCO when its loss-to-price ratio is below one at base parameters, or when no workaround is conceivable for its conventional form — the ratio bands the criteria registry already carries are the test; the old "own terms = no loss or no workaround" definition is deleted. (2) Level, then screen: rows the market delivers the same way today are one use case; merge them before the screen and screen the merged case once, at the lowest low-end loss, on the union group. Capacities are never summed. See Step 4. Ruling: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-025-pco-strike-and-levelled-case-2026-09-16.md`.
+> **Rule change — 16 September 2026, Head of R&D (RD-025, from MI-020). Object-after: ratifies 18 September 2026 unless Tom objects.** Two changes. (1) One strike rule: a case leaves the PCO when its loss-to-price ratio is below one at base parameters — the ratio bands the criteria registry already carries are the test; the old "own terms = no loss or no workaround" definition is deleted. The workaround limb of the strike was deleted on 24 November 2026 (Tom, 24 November 2026: "Delete this part of our method pls".) (2) Level, then screen: rows the market delivers the same way today are one use case; merge them before the screen and screen the merged case once, at the lowest low-end loss, on the union group. Capacities are never summed. See Step 4. Ruling: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-025-pco-strike-and-levelled-case-2026-09-16.md`.
 
 **Purpose:** Isolate the broadest use case that can most credibly generate the at-scale cash flows needed to pay back all required investment capital at a competitive rate of return — before any segment-specific, product-specific, or requirement-level choices are made.
 
@@ -22,8 +63,9 @@ description: IVE Prime Commercial Opportunity session — the upstream prerequis
 This skill is a method, not a brief to be filled in by the runner. Execute it as written. Do not substitute your own judgement for inputs the user has not supplied. The following are hard rules — they override any instinct to "be helpful" by guessing.
 
 - **Every required input is elicited, sourced, or proposed-and-confirmed — never silently invented.** Investment period, required IRR, at-scale geography, relevant industry, penetration rate, candidate breadth, and any threshold must be either stated by the user, taken verbatim from a cited source in this skill, or **proposed by the runner as an explicitly flagged assumption that the user confirms before it is used** (see Step 1). The runner must never silently infer, default, or invent any of them. "Global", "2.5%", "£100M" — none of these may appear as settled values unless the user said so, a cited source carries them, or the user confirmed the runner's flagged proposal.
-- **Method defaults are stated and confirmed, never applied silently.** Where the method or its source genuinely carries a default value — for example 2.5% penetration, 8% terminal discount, 10% net margin — the runner states it explicitly as "method default per [source]" and gets the user's explicit confirmation before using it. A default is a proposal, not a fact.
-- **No invented screening thresholds.** The runner must not introduce a revenue, enterprise-value, or "Prime" bar of its own. The screen's required-price line is *derived* from the user-confirmed investment parameters via the Step 4 calculation — it is not a number the runner makes up. The only gates that apply are the method's own: the loss-to-price ratio (Step 4) and the market-creation-margin / workaround-plausibility gates. No other threshold may be introduced. A proposal still marked pending in the feedback log is not a gate; a worst-corner ratio or 1 ÷ S may order the list and never strikes (VA-186, RD-074, 9 November 2026).
+- **Method defaults are stated and confirmed, never applied silently.** The defaults are FIT's (FIT Startup Screen, step 3): target IRR 25%, investment period 7 years, net margin 10%, 90% of the return from terminal value. Penetration has no default: FIT sets it per case. The runner states each as "FIT default" and gets confirmation before using it. A default is a proposal, not a fact. The old 2.5% penetration and 8% terminal discount defaults are deleted (Tom, 24 November 2026: "Fix all 8 first please"; "Fit for everything pls").
+- **No invented screening thresholds.** The runner must not introduce a revenue, enterprise-value, or "Prime" bar of its own. The Screen required revenue per customer is *derived* from the user-confirmed investment parameters via the Step 4 calculation — it is not a number the runner makes up. The only test that applies is FIT's step 4 price credibility. The loss-to-price ratio and the market-creation margin are printed as diagnostics only (Tom, 24 November 2026: "Fix all 8 first please"; "Fit for everything pls"). The workaround-plausibility gate is deleted (Tom, 24 November 2026: "Delete this part of our method pls".) No other threshold may be introduced. A proposal still marked pending in the feedback log is not a gate; a worst-corner ratio or 1 ÷ S may order the list and never strikes (VA-186, RD-074, 9 November 2026). FIT's choice rule picks the PCO: the broadest case whose required price is most credibly exceeded by the value customers derive, with the most room for error. VA-204 (RD-109, 21 November 2026) only sets the order in which the cases still in the running are researched: key cost removed ÷ cost floor, screen figures cut by the studio's fall factor, sourced key costs first; the `SEARCH ORDER (VA-204)` block is in `/architect-custom`. It orders research. It never strikes and never picks the PCO (Tom, 24 November 2026: "Fix all 8 first please"; "Fit for everything pls").
+- **A screen reads the bad end first, and a screen that says a candidate clears is a pass claim (VA-207, RD-114, 24 November 2026).** On 24 November a screen passed a candidate on an assumed 50% share that the source puts at 34–36%. Before a screen says a candidate clears, read the bad end, then central. Write the VA-205 sheet with its `cautious_reading` block (customer return against the group's own low carry today, which is the cheapest route the group itself uses, with cheaper routes it does not use printed as evidence only; margin of safety on cost at the stated at-scale volume, with 1% take-up as a sensitivity line only (RD-115 follow-on); payment cost per charge, one-sided figures as band ends, VAT, exclusions tested on kept sources, published figures current, and each input's flip value). Then run `python3 .claude/skills/architect-custom/scripts/check_reading_inputs.py <sheet>`. If an input inside its flip has no source, the screen reads "provisional: source [input] first". It does not read "clears". This strikes nothing and changes no bar.
 - **The runner does not select the PCO.** It presents the completed Step 4 grid and the user selects in Step 5. The runner may recommend a use case with reasoning, but the selection is the user's. Do not declare "X is the PCO" on the user's behalf.
 - **Every estimated or placeholder number is visibly flagged as unvalidated.** House rule: flag invented stats visibly. Mark any figure that is an estimate, assumption, or placeholder — for example with `⚠ UNVALIDATED` or red — so the user can systematically replace it. Never present an assumed number as if it were established.
 - **If a required input is missing, propose it and stop for confirmation.** Do not proceed on an *unconfirmed* value. The runner drafts a best proposal with its basis, flags it `⚠ ASSUMED`, and waits. A missing investment parameter or penetration rate is a hard stop on *proceeding* — it is not a hard stop on *proposing*.
@@ -53,7 +95,7 @@ PCO — Prime Commercial Opportunity (scope-setter; runs before all requirements
 │
 ├── F1 — Neutralise the Value Barrier
 │   ├── R1: Circumvent At-scale Cost Bottleneck       [P&L — sets the cost floor]
-│   ├── R2: Eliminate Customers' Value Bottleneck      [value ceiling — what customers pay]
+│   ├── R2: Eliminate Customers' Value Bottleneck      [customer value — what the customer gains; not the price]
 │   └── R3: Circumvent Scaling Cost Bottleneck         [balance sheet — working capital at scale]
 │
 ├── F2 — Normalise the Customer Routine
@@ -110,13 +152,20 @@ The PCO is a **scope-setter for field research, not a segment commitment.** Its 
 
 So the default is **maximum breadth**: select the broadest credible combination of use cases that survives the directionality screen — not the single highest-scoring one. **Combine compatible cases rather than choosing between them.** When in doubt, include.
 
-**"Compatible" has one definition (RD-023 follow-on, 16 September 2026): two cases are compatible when the market delivers both the same way today.** The test is the levelling stopping rule from Path C, applied to every path: broaden the case until the next-broader case would be delivered a different way today, and stop there. Cases on the same side of that line combine into one PCO; a case on the other side is a second PCO. Record the next-broader case that was excluded and the delivery difference that excluded it. This is what keeps breadth here consistent with challenge one's single-case gate: one conventional form has one critical limiting operation, and a PCO that spans two forms hands challenge one two.
+**Keep the PCO wide (Tom, 26 November 2026: "No - need to keep PCO wider. You keep limiting and its leading to issues … Give feedback on this to the PCO skill").** He said it when the runner took a PCO of five cases (trade between strangers) and recommended running challenge one on one of them.
+- Do not narrow a PCO to one of its cases: not in the PCO statement, not in a recommendation, not at challenge one's entry and not at its first sub-requirement.
+- Where the cases share a condition and the way it is put right today, they are one broad case. Challenge one runs on all of it.
+- Where the cases differ in some detail, print the difference and carry it into the design as a risk. The difference is not a reason to drop a case.
+- A small group, a low price or weaker evidence for one case marks that case. It does not remove it. Under FIT only a price read as "not credible", with the reason, removes a case.
+- Picking who pays first is challenge two's work, through the key monetizable cost.
+
+**Which cases combine (RD-023 follow-on, 16 September 2026; levelling prints only since the FIT alignment of 24 November 2026).** Two cases clearly combine when the market delivers both the same way today. To check, broaden the case until the next-broader case would be delivered a different way today, and record that case and the difference. The record informs the user's choice. It cuts no case from the PCO.
 
 **Why breadth here is not speculative — the KMC backstop.** Breadth at PCO does not commit the venture to serving everyone. R2 (Eliminate Customers' Value Bottleneck) isolates the **Key Monetizable Cost (KMC)** — and in doing so selects only the customers who actually carry a monetizable cost large enough to pay for. The real customer-qualification happens at R2, downstream and on evidence. A broad PCO simply guarantees R2 has the full population to qualify *from*; it pre-commits to none of them.
 
 The directionality screen (Step 4) therefore does **one job only**: exclude the *obviously* unviable. Everything that clears that low bar stays in the PCO. Do not use the screen to rank-and-pick a winner; use it to drop the dead and keep the rest. (Canon anchor: mandatory criteria eliminate an option and do not rank it; a bounding estimate is fit for a screen and unfit for a ranking — NASA SE Handbook Rev 1 §6.8.1.2 p.199, §6.4.2.3 p.147.)
 
-**The one strike rule (RD-025, 16 September 2026).** A use case is excluded from the PCO **only on its own terms**, and its own terms are the Step 4 test: at base parameters its loss-to-price ratio is below one, or no workaround is conceivable for its conventional form. Nothing else strikes a case — never that another case looks bigger, cleaner, or better-fitted to the architect's channel. Channel fit and relative attractiveness are R2-and-later judgements, made on evidence; they are not PCO-stage exclusions. A case with no monetizable loss has a ratio of zero and is struck by the same rule; do not treat "no loss" as a separate or a narrower definition of failure.
+**The one strike rule (RD-025, 16 September 2026) — superseded as a gate by the FIT alignment in Step 4 (Tom, 24 November 2026). It is now a diagnostic. Under FIT a case leaves only when its price is "not credible", with the reason.** A use case is excluded from the PCO **only on its own terms**, and its own terms are the Step 4 test: at base parameters its loss-to-price ratio is below one. Nothing else strikes a case — never that another case looks bigger, cleaner, or better-fitted to the architect's channel. Channel fit and relative attractiveness are R2-and-later judgements, made on evidence; they are not PCO-stage exclusions. A case with no monetizable loss has a ratio of zero and is struck by the same rule; do not treat "no loss" as a separate or a narrower definition of failure.
 
 ---
 
@@ -128,7 +177,7 @@ Before evaluating any use case, set the financial parameters that define what "c
 
 **Propose-and-confirm is the standing mode (Tom's instruction, 27 Aug 2026).** The runner does **not** ask for these four cold. It drafts all four as explicit proposals — each with its basis and each flagged `⚠ ASSUMED` — and presents them as one confirm-or-override block. The user confirms, edits, or replaces. Only confirmed values may be used in the Step 4 screen.
 
-**Why the mode changed:** the failure this rule guards against is a runner *silently* inventing parameters, so the required-price line rests on numbers the user never saw. Proposal-with-confirmation removes that risk while removing the friction of a cold interrogation. It is the same pattern the method already applies to the 2.5% penetration default: a default is a proposal, not a fact.
+**Why the mode changed:** the failure this rule guards against is a runner *silently* inventing parameters, so the required-price line rests on numbers the user never saw. Proposal-with-confirmation removes that risk while removing the friction of a cold interrogation. It is the same pattern FIT applies to its own defaults: a default is a proposal, not a fact.
 
 Draft and present all four:
 
@@ -175,7 +224,7 @@ State plainly which of the four most changes the Step 4 verdict, so the user kno
 |------|---------------|----------|
 | **Path A — Technology venture** | A novel technology or capability to commercialise | 2a (core functionality) → 2b (optional) → 2c (architect's lens) → 3 (use cases) → 4 (evaluate) → PCO → R1 |
 | **Path B — Social problem venture** | A societal problem or SDG with no existing commercial solution | 2b (right-size problem) → 2c (architect's lens) → 3 (impact cases) → 4 (evaluate) → PCO → **conventional model mapping → CLO identification → then** 2a (core functionality) |
-| **Path C — Incumbent venture** (RD-023, canon 16 Sep 2026) | One line of one company, named by an insider who knows what it sells, to whom, at what price, and who cannot buy | 2d (level the line) → 2c (the insider's lens) → 4 (two presence lines) → PCO → **conventional model mapping → CLO identification → then** 2a (core functionality) → R1 |
+| **Path C — Incumbent venture** (RD-023, canon 16 Sep 2026; not a FIT route — runs as FIT's use case route, 24 Nov 2026) | One line of one company, named by an insider who knows what it sells, to whom, at what price, and who cannot buy | 2d (level the line) → 2c (the insider's lens) → 4 (two presence lines) → PCO → **conventional model mapping → CLO identification → then** 2a (core functionality) → R1 |
 
 **Why the paths differ:**
 
@@ -197,6 +246,8 @@ If you notice yourself describing a solution at PCO stage during a Path B sessio
 
 **Path C — Incumbent venture (RD-023, ruled 14 Sep 2026, canon 16 Sep 2026).**
 
+**FIT alignment (Tom, 24 November 2026: "Fix all 8 first please"; "Fit for everything pls").** FIT has two routes: use case and impact case. Path C is not a third route. Run it as FIT's use case route. The job the line does is the core functionality. The line's price, volume and buyers are evidence for FIT step 4 (what the group spends today), not a pass. FIT's step 2 brainstorm, step 3 required price and step 4 grid all run.
+
 **Why Path C differs.** The line is a product in a market. It bounds both sides. The method's response to a bounded arrival is to strip it back to the job it does (Simanis, Manuel et al. 2024, p.12). Path C is that stripping-back with the line as the input. The core functionality is derived after the CLO, as on Path B. The conventional business form factor is how the market delivers the job today, of which the insider's line is the instance.
 
 **Named-business entry ("I want to disrupt X", Tom, 22 September 2026).** When the user names the business to disrupt, this skill is not run as a conversation. The run writes the Path C frame itself from public sources — the line, Step 2d, the two presence lines, the mode (default 3) — each figure red until sourced, records it in the VDR's PCO block as "derived from the named business", and hands the business to challenge one as Sub-requirement 1. See `architect-custom` Step 0.
@@ -209,11 +260,11 @@ If you notice yourself describing a solution at PCO stage during a Path B sessio
 
 **Population, in two parts.** Current buyers: a fact, with the count and the source. The population the conventional form excludes: researched, flagged `⚠ UNVALIDATED`, with the reason for exclusion stated — price, eligibility, access, or another named reason. In mode 1, R1's question is defined for the excluded population, and a run whose population is current buyers alone has not named its target and returns to the frame.
 
-**Price ceiling, by population.** The incumbent's price is a fact about current buyers and is a lower bound on their ceiling. Where the excluded population is excluded by price, it is an upper bound on theirs. Where they are excluded for another reason, it is not a bound. Label every ceiling figure with the population it belongs to. Never carry the incumbent's price as the ceiling for the excluded population.
+**Evidence on willingness to pay, by population.** The incumbent's price is a fact about current buyers and is a lower bound on what they will pay. Where the excluded population is excluded by price, it is an upper bound on what they pay for that offer. It limits nothing about a new design. Where they are excluded for another reason, it is not a bound. Label every such figure with the population it belongs to. Never carry the incumbent's price across to the excluded population.
 
 **Scale target.** The incumbent's scale is the floor of the scale target, never the target. The target is the levelled population at a confirmed penetration rate.
 
-**Step 4 on Path C.** The required-price screen is answered by existence for current buyers: the line is paid for at scale. Record the price, the volume and the source. For the excluded population the loss-to-price ratio is open until R2 isolates the KMC; write that line, do not estimate it. The six-case shortlist does not apply. Where several lines are researched, each is a separate Path C entry; two lines that level to the same case are one case.
+**Step 4 on Path C.** Run FIT's step 3 and step 4 as on any use case. The line is paid for at scale: record its price, volume and source as comparable spend for FIT step 4. That evidence does not replace the required price (24 November 2026). FIT's six-lens brainstorm runs on the levelled job. Where several lines are researched, each is a separate Path C entry; two lines that level to the same case are one case.
 
 **Research firewall on Path C.** The incumbent's delivery is the diagnosis object and may be described in full. The firewall forbids, before the CLO: any statement of the venture as a variant of the incumbent's line — cheaper, digital, automated, or otherwise. "More efficient than the incumbent" is not a solution to R1. The incumbent is the baseline, never an analogue.
 
@@ -274,7 +325,7 @@ Source deck, slides 18–19. The venture bounds one side only. **Either** the ki
 
 **Quality gate:** The core functionality description must be usable without knowing anything about the customer. If it contains words like "for landlord disputes" or "for SMEs," it has already been constrained. Strip all customer context — the functionality stands alone.
 
-**Three gates, all must pass before Step 3 opens:** customer-free (above) · concrete (unit, quantity, physical mechanism) · map-reopening (not confined to Served Markets). A draft that passes one gate and fails another is not ready. That failure is invisible downstream, because the use cases it generates will look plausible.
+**Three checks, printed before Step 3 (FIT alignment, 24 November 2026 — checks, not gates):** customer-free (above) · concrete (unit, quantity, physical mechanism) · map-reopening (not confined to Served Markets). FIT Screen step 1 asks for the core functionality as a mechanism, free of the product and the customer (FIT v14 ~1856, ~13435). FIT sets no gate here, and the TIL source above is not FIT. So the runner prints each check as met or not met, fixes what it can in the draft, and goes on to Step 3. A check not met prints as `WARNING — carried to Step 3` and stays visible on the use cases it generates. Working order only: confirm the Step 1 parameters before the Step 4 screen runs.
 
 **Source for this section:** The Intrapreneur Lab, "From Social Problem to Market Opportunity", November 2021 — TIL Ventures. Slides 7 (the map), 18–19 (bound one side), 22 (the analogy), 23 (Kite Mill in full).
 
@@ -346,7 +397,12 @@ Generate use cases from both 2a and 2b:
 | Industry-related causes | Features of **the architect's industry/expertise (2c)** whose model produces or intersects the issue |
 | Industry-related consequences | Market failures in **the architect's industry/expertise (2c)** that result — the impact cases *this* architect can credibly address |
 
-Generate at least six use cases / impact opportunities. More is better at this stage. Selection comes next.
+**Generate cases by FIT's step 2, in two moves (Tom, 24 November 2026: "Fix all 8 first please"; "Fit for everything pls").** Source: FIT Startup Screen, step 2.
+
+1. **Brainstorm granular instances, one lens at a time.** Six lenses: B2C, B2B and B2G, and low, middle and high income. For a use case, ask for each key attribute who relies on it and where the consequences of not having it run high. For an impact case, ask which specific groups bear a knock-on effect of one of the key consequences, and what it means at the other levels (B2B, B2G). Nothing is too small. The tables above are prompts for this move.
+2. **Synthesise in the grid.** Join instances that are the same activity with the same core value, bringing customer type and income together. State each case as [group of actors] + [activity]. Check each: does it name a group and an activity? Is it free of "needing", "wanting" and comparisons? Could two entries become one? If one industry's count would size it, it names an industry, not a use case.
+
+There is no minimum count. Merging by delivery route ("levelling") is not FIT's synthesis and is a diagnostic only.
 
 #### Assess number and importance as you generate
 
@@ -365,14 +421,14 @@ Where both are high, four things rise. These four are what the Step 4 screen is 
 |---|---|
 | Unit sale potential | What one customer will buy |
 | Number of people impacted | The reach available to the venture |
-| Willingness to pay, and the price point available | The ceiling the required price is tested against |
+| Willingness to pay, and the price point available | Evidence for the price credibility check on the Screen figure |
 | Change in the current customer experience | How far the outcome sits from what they live with today |
 
 **Capture both answers against every use case as you generate it.** Mark each `⚠ UNVALIDATED` unless a source is named.
 
-**These size a use case. They never exclude one.** The source deck's fourth step reads "choose the one with the best profile". This method departs from that on purpose — see the breadth default above. Number and importance set how big a case is, and the order in which cases get researched. A case leaves the PCO only under the one strike rule in Step 4.
+**These size a use case. They never exclude one.** The source deck's fourth step reads "choose the one with the best profile". This method departs from that on purpose — see the breadth default above. Number and importance set how big a case is, and the order in which cases get researched. A case leaves the PCO only when FIT step 4 reads its price as not credible, with the reason written.
 
-**Draw each row at the level of a use case, not a segment.** IVE's definition: a use case is the broadest application of the core functionality that shares the same core value; a segment is a subset of people within it. Two rows the market delivers the same way today are segments of one use case. Step 4 merges them before it screens (see "Level, then screen"). Drawing them as separate rows and screening each alone is the beachhead trap arriving through the arithmetic: each segment is asked to carry the whole venture by itself.
+**Draw each row at the level of a use case, not a segment.** IVE's definition: a use case is the broadest application of the core functionality that shares the same core value; a segment is a subset of people within it. FIT's synthesis joins instances that are the same activity with the same core value. Drawing them as separate rows and screening each alone is the beachhead trap arriving through the arithmetic: each segment is asked to carry the whole venture by itself.
 
 ---
 
@@ -380,21 +436,30 @@ Where both are high, four things rise. These four are what the Step 4 screen is 
 
 Convert the investment parameters from Step 1 into a financial screen. Test each use case against it.
 
-**The required-price line is computed from the Step 1 parameters — it is not a number the runner invents, and there is no separate "Prime" or revenue/EV bar.** The only screening gates are the method's own: the loss-to-price ratio and the workaround-plausibility / market-creation-margin gates below. Do not introduce any threshold beyond these.
+> **FIT Startup alignment — governs this step (Tom, 24 November 2026: "can you make sure the PCO process matches the fit start-up process pls?"; "Fit for everything pls").** Source: FIT Startup Screen, steps 3 and 4 (`06-Resources/IVE/FIT_Startup_snapshot_2026-11-04/landing_page_v14.html`). Where this step and FIT differ, FIT wins.
+>
+> - **FIT step 3 — Screen required revenue per customer (FIT calls it the required price).** Shared inputs: target IRR (FIT default 25%), investment period (7 years), net margin (10%), % of IRR from terminal value (90%), and the relevant geography. Per case: investment (low and high), at-scale customer base and net penetration. FIT: "Required revenue = (Investment × (1+IRR)^period) × terminal value % × discount rate ÷ net profit margin. Required price = required revenue ÷ at-scale customer base." That quoted figure is the Screen figure; it screens cases and does nothing else. Penetration is set per case, not as one default. "Never lower a number to make a price look credible."
+> - **FIT step 4 — evaluate and select.** For each case record: urgency (mission critical, moderately important or nice to have), what the group spends today on issues of comparable urgency, price credibility (credible, possible stretch or not credible), notes, and which key attributes or consequences it uses. If urgency cannot be judged, the case names actors without an activity: restate it.
+> - **FIT's PCO:** "the broadest use or impact case whose required annual price is most credibly exceeded by the value customers derive — with the most room for error". It is "a weathervane", not precision.
+> - **Not FIT, so not a gate at Screen:** the loss-to-price ratio, the one strike rule, levelling and the Value Potential formula. The ratio may be printed beside a case as a diagnostic. It does not strike. A case leaves only when its price credibility is "not credible" with the reason written. The vault's workaround question is deleted (Tom, 24 November 2026: "Delete this part of our method pls".) The workaround is FIT's R1 job, where it must be "structural in the product itself".
+> - **The group is sized for the profit goal first.** A screen that prices a narrow candidate at today's price, or sets a unit cost or share of its own, is not this step (Tom, 23 November 2026). Six of eight KR 4.10 designs skipped this step; see `Operations/plan-90/kr410-root-cause-2026-11-24.md`.
 
-**The conversion:**
+**The required-price line is computed from the Step 1 parameters — it is not a number the runner invents, and there is no separate "Prime" or revenue/EV bar.** Do not introduce any threshold beyond FIT's step 4 grid.
 
-1. Required capital → cash flow needed to deliver required IRR at end of investment period
-   *VA-166 (Head of R&D, 21 September 2026, object-after 23 September 17:00 BST): this line is a required annual cash flow. Where an allocator supplies capital, derive it as written. Where the principal has ruled required capital at £0 of external cash, read the objective cash flow the principal set for the venture (`objective-function.md`) instead, with its source. Where both exist, the larger is the one read. State which form was read, once. A run may not set capital to £0 on its own reading, and a zero-cash launch does not move parameter 5 (VA-23).*
-   *VA-168 (Head of R&D, 21 September 2026, object-after 23 September 17:00 BST): where the principal has ruled required capital at £0 of external cash, the base form from C6 onward is the one where the customer funds the operating cost at the point of commitment. The capital-consuming form is kept beside it as a comparison form. Every record from R6 onward, and the VDR, carries one cash table per form: earliest month cash enters the venture, earliest month cash can lawfully reach the principal, required capital at peak, who supplies it. The run chooses neither form. That choice is the principal's.*
-2. Required cash flow → required at-scale annual revenue
-   *VA-167 (Head of R&D, 21 September 2026, object-after 23 September 17:00 BST): enter here, not at line 1, wherever the at-scale cost lines exist. Required revenue is the sum of the operating cost lines (each traced resource → activity → driver → volume) and one pre-tax required-profit line, which is the line 1 figure grossed up for the taxes between the venture's profit and its receipt. No margin default and no terminal discount. Revenue is the venture's own; money passing through it is not revenue. Where the cost lines do not exist yet, enter at line 1 under VA-166, say so once, and re-read here when the operating model exists.*
-3. Required revenue → required price per customer (at a penetration rate that is either **user-supplied** or a clearly-labelled, **user-confirmed method default** — e.g. "method default per IVE: 2.5%". Never apply a penetration rate silently)
-4. Required price → compare against the monetizable size of customer loss in each use case
+**The conversion — FIT step 3 only (Tom, 24 November 2026: "Fix all 8 first please"; "Fit for everything pls").** This is the only required-price formula at Screen.
+
+- Required revenue = (Investment × (1 + IRR)^period) × terminal value % × discount rate ÷ net profit margin.
+- Screen required revenue per customer = required revenue ÷ at-scale customer base (the case's group at its own net penetration).
+- Investment is what it takes to get the venture off the ground (FIT), low and high, per case. A ruling of £0 external cash does not make investment zero: investment is what it costs to get off the ground, whoever pays.
+- Then FIT step 4: is that price credible? Judge urgency and what the group spends today on issues of comparable urgency. The customer's loss is evidence for this judgement. It is not the test.
+
+**Retired at Screen (Tom, 24 November 2026: "Fix all 8 first please"; "Fit for everything pls").** The old four-line conversion is not FIT's step 3 and is deleted from this step: VA-166 (objective cash flow in place of capital) and VA-167 (required revenue from cost lines, with no margin default and no terminal value). VA-167's cost-line build belongs at R1 and Simulate, where cost lines exist. The old line 4, "compare against the monetizable size of customer loss", is replaced by FIT step 4 above. VA-168 below is about cash forms from C6 and is unchanged.
+
+*VA-168 (Head of R&D, 21 September 2026, object-after 23 September 17:00 BST): where the principal has ruled required capital at £0 of external cash, the base form from C6 onward is the one where the customer funds the operating cost at the point of commitment. The capital-consuming form is kept beside it as a comparison form. Every record from R6 onward, and the VDR, carries one cash table per form: earliest month cash enters the venture, earliest month cash can lawfully reach the principal, required capital at peak, who supplies it. The run chooses neither form. That choice is the principal's.*
 
 **Every ratio or figure used here is either user-supplied, taken verbatim from a cited source, or flagged as unvalidated.** Penetration rate, importance multiplier, group size, customer loss — if any is an estimate, mark it `⚠ UNVALIDATED` so the user can replace it. If a needed input is missing, propose it flagged `⚠ ASSUMED` and stop for confirmation rather than proceed on it unconfirmed.
 
-**This is a directionality test, not a precision exercise.** The question is: does this use case have the right shape? Is the customer loss large enough that the required price fits within it? The answer is directional — it screens out use cases that are obviously too small and identifies those worth detailed design work. It does **not** select the winner — that is the user's call in Step 5.
+**This is a directionality test, not a precision exercise.** The question is: does this use case have the right shape? Is the Screen required revenue per customer credible, given urgency and what the group spends today (FIT step 4)? The answer is directional — it screens out use cases that are obviously too small and identifies those worth detailed design work. It does **not** select the winner — that is the user's call in Step 5.
 
 **Value Potential formula (from IVE):**
 
@@ -412,21 +477,21 @@ Penetration Rate here follows the same rule as in the conversion above — user-
 
 - **Group** = the union of the merged rows' groups. A row whose group is a subset of another's adds nothing. Where the overlap between two rows cannot be established, do not add the smaller row; record the omission with a `⚠ UNVALIDATED` flag.
 - **Loss** = the lowest low-end displaced cost among the merged rows. An asserted band has no interior a verdict can rest on; the screen uses the edge that cannot flatter. For a levelled case that edge is the lowest of its rows' low ends.
-- **Required price** = required revenue ÷ (group × penetration rate), on the merged group.
+- **Screen required revenue per customer** = required revenue ÷ (group × penetration rate), on the merged group.
 - **Ratio and verdict** = the strike rule below, applied to the case.
-- **Workaround** = one question for the one conventional form.
 - **Per-row ratios at the levelled price** are reported for diagnosis only. A segment inside a levelled case is not struck on its own ratio.
 - **Spread** = highest ÷ lowest low-end displaced cost among the merged rows, reported beside the case. A wide spread is a signal that the levelling may be wrong: state the delivery evidence that keeps the rows in one form, or partition on a delivery difference.
 
 **What this forbids.** Do not sum revenue or "capacity" across rows: a sum assumes each row is charged its own price, which is a pricing decision this stage may not take, and a quantity that carries its own pass mark cannot be tested against a band. After membership is fixed, no row is added to raise the group, no row is dropped to raise the lowest loss, and no partition is made on the number. A partition is made on a difference in delivery and is recorded with the next-broader case excluded. Cutting a band where it passes and calling the cut a case is the failure this rule exists to stop. (Canon anchor: fix the selection rule before the measurement, to stop the matrix being gamed — NASA SE Handbook Rev 1 §6.8.1.2 p.200, §6.8.2.2 p.206.)
 
-**Evaluate each levelled case against three questions:**
+*The text from here to the output block is the earlier vault rule. Under the FIT alignment above it is a diagnostic only: run FIT's step 4 grid for the verdict, and print the ratio and the two questions beside it if useful. Nothing below strikes a case.*
 
-1. **Is the group large enough?** At the required price and penetration rate, can this case generate the revenue needed to deliver the required IRR?
-2. **Is the loss large enough?** Is the customer loss (money, fear, stress) big enough that the required price is rational for them to pay?
-3. **Is a credible workaround possible?** Does a solution exist — in principle — that could eliminate the key cost without reproducing the conventional BFF's cost structure?
+**Evaluate each levelled case against two questions (diagnostic, not FIT):**
 
-**The one strike rule.** Questions 1 and 2 are tested together by the loss-to-price ratio, because the ratio is their product (loss × penetration × group ÷ required revenue). A case is **struck** when, at base parameters, the ratio is below one, or when the answer to question 3 is no. The tier of the base inputs does not change this: a case struck on Tier 4 figures is struck, and its reopening measurement is named below. Item 30's rule that desk margins decide nothing governs the verdict on a designed venture, not this screen (Head of R&D, 11 November 2026, ruling on form ledger row 77). Between one and two the case stays **in the PCO, marked marginal**, with the input whose measurement would move it across a band edge named. Two and above is a viable direction. For every struck case, state which factor failed — group or loss — and the measurement that would reopen it. Sensitivities report which verdicts move; they do not change the verdict at base. The runner does not rescue a case by lowering a parameter. Parameters are set before the screen. A later change by the party who holds it is recorded with who set it, and every case reruns. A measurement of a case's own group or loss, or a VA-167 re-read, is recorded with its source and that case reruns (RD-063; text by the Head of Verification, 6 Nov 2026). A case is never struck relative to another case.
+1. **Is the group large enough?** At the Screen figure and penetration rate, can this case generate the revenue needed to deliver the required IRR?
+2. **Is the loss large enough?** Is the customer loss (money, fear, stress) big enough that paying the Screen figure could be rational for them?
+
+**The one strike rule.** Questions 1 and 2 are tested together by the loss-to-price ratio, because the ratio is their product (loss × penetration × group ÷ required revenue). A case is **struck** when, at base parameters, the ratio is below one. The tier of the base inputs does not change this: a case struck on Tier 4 figures is struck, and its reopening measurement is named below. Item 30's rule that desk margins decide nothing governs the verdict on a designed venture, not this screen (Head of R&D, 11 November 2026, ruling on form ledger row 77). Between one and two the case stays **in the PCO, marked marginal**, with the input whose measurement would move it across a band edge named. Two and above is a viable direction. For every struck case, state which factor failed — group or loss — and the measurement that would reopen it. Sensitivities report which verdicts move; they do not change the verdict at base. The runner does not rescue a case by lowering a parameter. Parameters are set before the screen. A later change by the party who holds it is recorded with who set it, and every case reruns. A measurement of a case's own group or loss, or a VA-167 re-read, is recorded with its source and that case reruns (RD-063; text by the Head of Verification, 6 Nov 2026). A case is never struck relative to another case.
 
 **Output per levelled case:**
 
@@ -438,32 +503,36 @@ Group: [Who]
 Group size estimate: [Number + source — mark ⚠ UNVALIDATED if estimated]
 Customer loss magnitude: [lowest low-end £/time/stress at scale across the merged rows — mark ⚠ UNVALIDATED if estimated]
 Spread of losses across merged rows: [highest ÷ lowest, or n/a]
-Required price (computed from Step 1 parameters, on the merged group): [£ — show the calculation; not an invented figure]
+Screen required revenue per customer (computed from Step 1 parameters, on the merged group; screening only): [£ — show the calculation; not an invented figure]
 Penetration rate used: [user-supplied | method default per [source], user-confirmed]
 Loss-to-price ratio: [≥2 viable direction · 1–2 marginal · <1 struck]
 Per-row ratios at the levelled price (diagnostic only): [row: ratio, …]
-Workaround plausibility: [High / Medium / Low / none conceivable — one sentence, for the one form]
-Verdict: [In-PCO / In-PCO, marginal / Struck — directional screen only. Struck applies ONLY under the one strike rule: ratio below one at base, or no workaround conceivable. State which factor failed and what measurement reopens it. A case is never struck for being smaller or worse-fitted than another. Use the optional priority note to flag which In-PCO case to research first. The user selects the PCO in Step 5.]
+FIT urgency: [mission critical / moderately important / nice to have]
+FIT comparable spend: [what the group spends today on issues of comparable urgency, with source]
+FIT price credibility: [credible / possible stretch / not credible — one line of reason]
+FIT leverages: [which key attributes or consequences]
+Verdict (FIT): [In the running / Not credible, with reason. The user selects the broadest case most credibly exceeding its Screen required revenue per customer, with the most room for error]
+Old vault verdict (diagnostic only): [In-PCO / In-PCO, marginal / Struck — directional screen only. Struck applies ONLY under the one strike rule: ratio below one at base. State which factor failed and what measurement reopens it. A case is never struck for being smaller or worse-fitted than another. Use the optional priority note to flag which In-PCO case to research first. The user selects the PCO in Step 5.]
 ```
 
 ---
 
 ### Step 5 — State the Prime Commercial Opportunity
 
-**The user selects the PCO from the completed Step 4 grid. The runner does not decide.** Present the grid with all use-case verdicts, then ask the user to select. The runner's recommendation **defaults to the broadest credible combination** of all surviving use cases — not the single highest-scoring one (see "Choose the biggest PCO possible"). Recommend the widest set that clears the directionality screen, and say plainly that narrowing is R2's job via the KMC. The runner frames this as a recommendation, not a declaration, and waits for the user's choice. Do not write "X is the PCO" until the user has chosen it.
+**The user selects the PCO from the completed Step 4 grid. The runner does not decide.** Present the grid with all use-case verdicts, then ask the user to select. The runner's recommendation **defaults to the broadest credible combination** of all surviving use cases — not the single highest-scoring one (see "Choose the biggest PCO possible"). Recommend by FIT's rule: the broadest case whose Screen required revenue per customer is most credibly exceeded, with the most room for error, and say plainly that narrowing is R2's job via the KMC. The runner frames this as a recommendation, not a declaration, and waits for the user's choice. Do not write "X is the PCO" until the user has chosen it.
 
 Once the user has selected, state the chosen PCO as a single sentence. Where the PCO spans several use cases, the sentence names the broad population and condition they share — not one case — and notes that R2 will isolate the KMC-bearing customers within it.
 
 **Format:** who + the condition they face + why it has the right financial shape.
 
 **Example:**
-> *Tenants in England and Wales who are legally owed a deposit return by a landlord who refuses to pay — approximately 1.3m disputes per year — bear a loss they have no cost-effective mechanism to recover, with an average claim value of £1,200 and a monetizable loss that materially exceeds any viable price point.*
+> *Tenants in England and Wales who are legally owed a deposit return by a landlord who refuses to pay — approximately 1.3m disputes per year — bear a loss they have no cost-effective mechanism to recover, with an average claim value of £1,200 and a monetizable loss that is large against the Screen required revenue per customer.*
 
 **Quality gate:** The PCO statement must:
 - Name a specific, observable condition (not a segment description)
 - State the size of the group, with its source. "Imply" was removed on 11 Nov 2026 (VA-194, RD-084): the the reference venture run 2 PCO implied a group and gave no size
 - Reference the scale of the customer loss
-- Imply the financial shape is viable (loss-to-price ratio passes the directionality test)
+- Show the financial shape is viable: FIT price credibility "credible" or "possible stretch" against the Screen required revenue per customer (FIT alignment, 24 November 2026)
 
 ---
 
@@ -514,11 +583,11 @@ Confidence assessment:
 | Beachhead anchoring | "Our target is early-adopter SMEs in London" | PCO not defined — the venture is optimised for a beachhead before the broader opportunity is evaluated |
 | Both sides bounded | "We're solving deposit disputes with an AI negotiation tool" | Solution space closed before problem space is sized — architecture may be right but for wrong market |
 | Use case = segment | "People aged 25–45 in private rental" | Demographic segment, not a use case. What is the specific condition? What job are they trying to do? |
-| Loss too small | Required price is £200; average customer loss is £150 | Directionality test fails — no viable price point exists within the customer's loss |
-| Workaround implausible | The conventional BFF cost structure is irreducible | R1 may not be solvable for this PCO — needs redesign before proceeding |
+| Loss too small | Screen required revenue per customer is £200; average customer loss is £150 | Directionality test fails — the case screens as too small on these inputs |
 | Premature narrowing | "We picked the landlord case over the others" | A single case chosen at PCO when several cleared the screen — re-introduces the beachhead trap. Carry all surviving cases into the PCO; let R2's KMC qualify customers on evidence |
+| Narrowed after the PCO | "The PCO covers five cases, so run challenge one on used cars" | The runner cut a wide PCO to one case. Run challenge one on the whole PCO; challenge two picks who pays through the key monetizable cost (Tom, 26 November 2026) |
 | Segments screened as cases | Three rows the market delivers the same way, each asked to carry the whole revenue alone; two "fail" | Rows drawn at segment level. Merge them into the levelled case first, then screen once (Step 4, "Level, then screen") |
-| Summed capacity | "Rows 2, 3 and 6 add to £18m against £8.9m required" | A pricing structure assumed at PCO and a threshold written into a quantity. Screen the merged case at one required price on the union group, at the lowest low-end loss |
+| Summed capacity | "Rows 2, 3 and 6 add to £18m against £8.9m required" | A pricing structure assumed at PCO and a threshold written into a quantity. Screen the merged case at one Screen figure on the union group, at the lowest low-end loss |
 | Cut where it passes | A row added, dropped, or a band split so that the ratio clears | Membership is fixed on delivery evidence before the arithmetic. A partition is made on a delivery difference, never on the number |
 
 ---

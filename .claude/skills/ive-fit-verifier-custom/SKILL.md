@@ -1,54 +1,119 @@
 ---
 name: ive-fit-verifier-custom
-description: FIT Verifier gate for IVE ventures. Takes R1 cost structure and R2 value ceiling, runs the financial margin of safety calculation, and returns a verdict before F2 design begins. Failed architectures are diagnosed and returned to the Architecture Generator.
+description: FIT Design Review reader for IVE ventures. At Design Reviews 1 to 3 (after FIT R3, R6 and R9) it prints FIT's four readings — customer return, margin of safety, key revenue drivers and key cost drivers — against FIT's targets, and records the review's choice — proceed, proceed with conditions, or iterate. Not a gate. Nothing it prints stops a design.
 ---
+
+<!-- RD-111 FIT block -->
+> **FIT Startup is the method (Tom, 24 November 2026: "Fit for everything pls"; RD-111).** Run this skill in FIT Startup's order and on FIT's criteria. Where this file and FIT differ, FIT wins: record the difference in the run and tell the Head of R&D.
+> - Read the margin on FIT's targets (margin of safety at least 50%, customer return 50% to 100% small ticket, 300% to 1,000% where large sums are at risk before value arrives). Which reading decides a verdict is the Head of Verification's item 30.
+> - The switch, and each IVE rule retired or changed: `04-Projects/TMTH_Venture_Studio/R_and_D/rd-111/rd-111-fit-switch-2026-11-24.md`.
+> - Price: `04-Projects/TMTH_Venture_Studio/Forge/WS1/pricing-standard.md`. VA-189 (today's route caps price) and VA-191 (per-group ceiling at the key cost removed) are retired wherever this file names them.
+> - Also retired at item 30 (run verification standard, content v1.0; retired from v0.8, 24 November 2026): the per-group price ceiling and the flat 1.25 charge on the cost floor. Each prints only and decides nothing. Item 30 reads FIT's test: margin of safety 50% or more, customer return 50% or more (300% where large sums are at risk upfront), state "robust".
+> - A deciding input with no direct data: `04-Projects/TMTH_Venture_Studio/Forge/WS1/estimating-standard.md`.
+> - Which site page each step fills: `04-Projects/TMTH_Venture_Studio/Forge/WS1/fit-site-step-map.md`. How the site is worked: `04-Projects/TMTH_Venture_Studio/Operations/fit-site-working-rule-2026-11-24.md`.
+> - Write the step's entries in the venture's entries file (`<run folder>/site-entries/`). The keeper enters them on the site and reads them back. This skill does not drive the browser.
+> - The verdict stays with the Head of Verification, on the run verification standard as it stands on the day.
+
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
+
+<!-- FIT alignment 24 Nov 2026 -->
+> **FIT alignment — 24 November 2026.** Authority: Tom, 24 November 2026: "Fit for everything pls" and "Yes, fix them all". Source: FIT Startup Design Reviews 1 to 3 (`06-Resources/IVE/FIT_Startup_snapshot_2026-11-04/landing_page_v14.html`, about lines 6675 to 6968; review fields at 6739, 6744, 6751 and 6756, repeated at about 6837 to 6854 and 6935 to 6952), the review rule (10946 to 10953) and FIT's targets (855). Fault list: `04-Projects/TMTH_Venture_Studio/Operations/plan-90/kr410-root-cause-2026-11-24.md`, section "Design reviews, Simulate and faults A, D and E", faults 1, 5 and 8. Where this file and FIT differ, FIT wins. This note governs every place below that it names.
+>
+> - **FIT's design review reads four things** "to sense-check the financial viability of the current business concept before continuing" (6734): customer ROI (6739), margin of safety (6744), key revenue drivers (6751) and key cost drivers (6756). The three reviews come after R3, R6 and R9.
+> - **The review is not a gate** (10946: "The review is not a gate. Its job is to make the carried exposure explicit and record a decision about it"). It ends with a choice: proceed, proceed with conditions, or iterate (10950 to 10953). FIT also says of carried risk: "Deliberately NOT a gate: progress is never blocked" (10760).
+> - **What this skill prints at each review, each as information:**
+>   - margin of safety = (low willingness to pay − high full unit cost) ÷ high full unit cost, against FIT's target of 50% or more (855)
+>   - customer return = low value ÷ high price − 1, against FIT's targets: 50% to 100% or more for a small ticket, 300% to 1,000% or more for a big ticket (855)
+>   - the key revenue drivers and the key cost drivers, each with its figure and source
+>   - a reading below target prints `WARNING — carried to the next challenge`. A warning is not a stop.
+> - **Changes in this file:**
+>   1. The description, Step 6, Step 7 and the notes: the skill records the review's choice (proceed, proceed with conditions, iterate). It gives no PASS, BORDERLINE or FAIL on the margin and sends nothing back.
+>   2. The 25% test (the "test" line and the F1-to-F2 gate) is now a printed reading. It decides nothing.
+>   3. The 25% per-requirement bands and the 60% Phase II bands print as information beside FIT's 50%. The 60% comes from Simanis, *Built to Hold*, not FIT. FIT's target is 50% (855).
+>   4. The line that said FIT's 50% targets are "Not IVE marks" is replaced. They are the targets each review prints against.
+>   5. Customer return is one of the four review readings. The line that said it "decides nothing" now says it prints against FIT's targets at each review.
+>   6. Key revenue drivers and key cost drivers are added to the review print (Step 4 and Step 6).
+>   7. The skill may also be run after any single requirement, for a printed reading. It never holds a requirement.
+>   8. "Moving a design to engineering" no longer quotes the 6 November IVE pass (v0.6/v0.7, "both 25% or more, a borderline is a fail"). It now states item 30 as in force: content v0.8, 24 November 2026, FIT's test — margin of safety 50% or more and customer return 50% or more (300% where large sums are at risk upfront), at the cautious ends, at the stated at-scale volume. The 25% readings print only. The Head of Verification owns item 30.
+>   9. The F3 barrier scores (C8, C9, C10, Step 5b) have no FIT source. Their threshold of 5, their "verdict bands", C10's "architecture needs redesign" and its NCR trigger now print as diagnostics and risk-register rows. Nothing there sends the design back.
+> - **Not changed:** item 30 and its price-source rule (fault D). Item 30 still reads at the verdict, and the verdict stays with the Head of Verification. The sealed checking scripts (`fit_margin.py`, `check_record_sums.py`) run as before and their results print. The I and T checks and the F3 barrier scores print as before.
+> - **Open for the Head of R&D:** the criteria registry still holds the 25% and 60% bands as gates. This file no longer reads them as gates.
 
 # IVE FIT Verifier
 
 ## Architecture discipline — assess only from confirmed challenges
 
-**Only assess cost floor, value ceiling, and viability using inputs grounded in challenges formally completed (marked ✓) at or before the current point in the IVE sequence.**
+**Only assess cost floor, customer value, willingness to pay and viability using inputs grounded in challenges formally completed (marked ✓) at or before the current point in the IVE sequence.**
 
 Do not include value claims or cost assumptions from mechanisms not yet established. If a value driver or cost input requires a later challenge, flag it as `[REQUIRES C[N]+]` and exclude it from the verdict calculation. The FIT Verifier assesses the architecture as it exists now — not as it will exist when fully designed.
 
 ---
 
-## Moving a design to engineering: an IVE pass (Tom, 6 November 2026)
+## Moving a design to engineering: item 30, FIT's test (content v1.0; FIT's test from v0.8, 24 November 2026)
 
-Tom: "lets stick to ours", then "Yes, IVE pass". The test is item 30 of the run verification standard, v0.6, where desk figures earn at best "provisional" and "verified" needs the deciding inputs measured (`04-Projects/TMTH_Venture_Studio/Forge/WS1/run-verification-standard.md`). This section does not change the challenge gates below.
+Item 30 of the run verification standard now reads FIT's test (`04-Projects/TMTH_Venture_Studio/Forge/WS1/run-verification-standard.md`, content v1.0; FIT's test from v0.8, 24 November 2026; Tom, 24 November 2026: "Fit for everything pls"). It replaces the 6 November "lets stick to ours" IVE pass and the v0.6/v0.7 test. This section does not change the review readings below.
 
-**Item 30 reads two margins at the all-worst case, volume included. Both must be 25 per cent or more, and a borderline is a fail:**
-- fit margin at each challenge: price ceiling ÷ cost floor − 1
-- business margin of the whole design: price ÷ whole cost − 1
+**Item 30 reads FIT's test at the cautious ends, at the stated at-scale volume:**
+- margin of safety 50% or more
+- customer return 50% or more, or 300% or more where large sums are at risk upfront
 
-**Who decides:** this skill prints the readings. The Head of Verification gives the verdict. A PASS in Step 6 of this skill is a gate label, not an IVE pass.
+The old 25% all-worst tests (fit margin = price ceiling ÷ cost floor − 1; business margin = price ÷ whole cost − 1) still print. They decide nothing. "A borderline is a fail" no longer applies. The Head of Verification owns item 30.
 
-**The other two gates:** 25% per requirement, with its 15–24 and under-15 bands, is printed at each challenge as a warning and does not stop the run (Tom, 9 November 2026: "Just optimise for creating something that passes all challenges"; the run stops at C10, where item 30 decides). A low reading tells the later challenges what they must close. 60% at Phase II, with its 25–59 and under-25 bands, decides Phase II capital. All-worst margins print at each challenge and decide only at item 30.
+**Who decides:** this skill prints the readings. The Head of Verification gives the verdict. This skill gives no PASS or FAIL on the margin. Step 6 records the design review's choice: proceed, proceed with conditions, or iterate (FIT v14 10950 to 10953).
 
-**Not IVE marks, not read for a verdict (standard, line 86):** margin 50, customer return 50 or 300, 2.25 and 6, the money-at-risk band, price solved at 25 or 40, stated at-scale volume. These are FIT Startup's and stay a reference under that name. Older records keep their dates; their verdicts are not rewritten. The text this section replaced is in `04-Projects/TMTH_Venture_Studio/R_and_D/rd-068-ive-restored-2026-11-06.md`.
+**The 25% and 60% bands are information only (24 November 2026).** 25% per requirement, with its 15–24 and under-15 bands, prints beside FIT's 50% target and does not stop the run (Tom, 9 November 2026: "Just optimise for creating something that passes all challenges"). A low reading tells the later challenges what they must close. 60% (Simanis, *Built to Hold*), with its 25–59 and under-25 bands, also prints as information. FIT's target is 50% (v14 855). All-worst margins print at each challenge and decide only at item 30.
+
+**FIT's targets are the marks each review prints against (FIT v14 855; 24 November 2026):** margin of safety 50% or more; customer return 50% to 100% or more for a small ticket, 300% to 1,000% or more for a big ticket. (This line used to say these were "Not IVE marks". That was out of date: Tom, 24 November 2026, "Fit for everything pls".) FIT's other figures (2.25 and 6, the money-at-risk band, price solved at 25 or 40, stated at-scale volume) stay a reference under FIT's name. Older records keep their dates; their verdicts are not rewritten. The text replaced on 6 November is in `04-Projects/TMTH_Venture_Studio/R_and_D/rd-068-ive-restored-2026-11-06.md`.
+
+---
+
+Runs FIT's Design Reviews 1 to 3: after FIT R3 (create), after FIT R6 (exchange) and after FIT R9 (retain). It is not a gate between functions (FIT v14 10946).
+
+**The reading:** the four things FIT's review reads (v14 6739 to 6756): customer return, margin of safety, key revenue drivers and key cost drivers. Each prints against FIT's targets. The 25% margin prints beside them as information and decides nothing.
+
+Then the review records one choice (v14 10950 to 10953):
+- **Proceed** — risks understood and carried
+- **Proceed with conditions** — continue, with named risks to resolve by a stated point
+- **Iterate** — reopen requirements and redesign before continuing. This is the review's choice, not a fail. Diagnose which lever is off and name the requirement to reopen.
 
 ---
 
-Gates the transition from F1 (neutralise the value barrier) to F2 (normalise the customer routine). Runs immediately after R1, R2, and R3 are designed — before any F2 work begins.
-
-**The test:** Does the gap between what it costs to deliver the workaround (cost floor, from R1) and what the customer can pay (price ceiling, from R2) clear a 25% financial margin of safety?
-
-If yes: proceed to F2.
-If no: the architecture fails the fundamental viability test. Diagnose which lever is off. Return to R1 or R2 before designing anything in F2.
-
----
+**Star items (run verification standard content v1.0, 25 November 2026):** ★ 18, 24, 28 (independence only), 32 (staff test only). Items 16 and 31 carry no star: they print and correct the record. A reading at exactly its bar passes (50 is a pass). Gate readings per requirement print only; item 27's 60 decides Phase II capital only. Head of R&D, RD-119.
 
 ## Where this fits in the IVE sequence
 
 ```
-PCO → R1 (cost floor) → R2 (value ceiling) → R3 (scaling)
-                                                    ↓
-                                          ★ FIT VERIFIER GATE ★
-                                          Pass → F2 begins (R4–R7)
-                                          Fail → back to R1 or R2
+R1 → R2 → R3 → Design Review 1 → R4 → R5 → R6 → Design Review 2
+   → R7 → R8 → R9 → Design Review 3 → Simulate
+(FIT numbers. Each review prints four readings and records
+ proceed / proceed with conditions / iterate. No review blocks progress.)
 ```
 
-This is not a model-building exercise. It is a check. It takes five to ten minutes. Do not skip it.
+This is not a model-building exercise. It is a sense-check. It takes five to ten minutes. Do not skip it.
 
 ---
 
@@ -57,25 +122,19 @@ This is not a model-building exercise. It is a check. It takes five to ten minut
 **F — Financial Margin of Safety (FMOS)**
 The gap between the low-point estimate of customers' willingness to pay and the high-point estimate of total unit costs (including cost of capital), expressed as a percentage of the high-point unit cost estimate. Source: Simanis, *Built to Hold* (Jan 2025, p. 7).
 
-`FMOS = (Price Ceiling − Cost Floor) / Cost Floor`
+`FMOS = (Low willingness to pay − High full unit cost) / High full unit cost`
 
 A 50% FMOS means the venture remains profitable even if total unit costs rise 50% above the high-end cost estimate (or if unit prices fall 33% below the low-end price estimate). The average cost overrun for complex engineering projects is 62% (Flyvbjerg & Gardner, 2023) — so ≥60% is the IVE target before Phase II.
 
-Gate thresholds — **TWO gates** (canonical single source: `04-Projects/TMTH_Venture_Studio/Forge/WS1/criteria-registry.md`). Apply the gate that matches what you are running:
+**The target the reading prints against is FIT's: 50% or more (v14 855).** Below 50%, print `WARNING — carried to the next challenge`. Design continues.
 
-**Per-requirement / F1→F2 early-warning gate** — this is the gate the design loop runs after each requirement. It decides whether design continues. It is not item 30's test.
-- **≥ 25%**: PASS — clears the per-requirement minimum. Proceed.
-- **15–24%**: BORDERLINE — proceed only with the gap logged as a critical Phase II assumption. PASS and BORDERLINE stay labels on the gate reading, and the gate reading decides whether design continues. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30's test decides the move to engineering.
-- **< 15%**: FAIL label — printed as a warning. The run continues to the next challenge, which works on the gap (Tom, 9 November 2026). Return to R1 or R2 only where no later challenge can move the binding input.
-
-**Phase II capital gate** — after all 10 requirements, the go/no-go for Phase II capital.
-- **≥ 60%**: PASS — clears the IVE Phase II target (avg complex-project overrun is 62%, Flyvbjerg & Gardner 2023).
-- **25–59%**: BORDERLINE — viable but below target; tighten toward ≥ 60% or carry as the critical assumption Phase II fieldwork tests first.
-- **< 25%**: FAIL.
+Our own bands print beside it as information only (24 November 2026). They label nothing and decide nothing. Their canonical record is `04-Projects/TMTH_Venture_Studio/Forge/WS1/criteria-registry.md`:
+- **Per-requirement bands:** 25% or more · 15–24% · under 15%. Printed as information. A low reading tells the later requirements what to close.
+- **Phase II bands (Simanis, *Built to Hold*):** 60% or more · 25–59% · under 25%. Printed as information. FIT's target is 50%. The average complex-project overrun is 62% (Flyvbjerg & Gardner, 2023), which is why the 60% line is printed.
 
 **Corner set — the "residue at its legal minimum" corner (VA-149, RD-035 (Head of R&D, 21 Sep 2026, object-after 23 Sep 12:30)).** Wherever the cost floor carries a statutory or licensed line — hours a rule reserves to a licensed person, a filing, a regulated assessment — the verifier runs one more corner. That corner is the floor with the line at the minimum the law fixes, read from the statute or regulator text R1 cited, not from the hours the profession spends. The margin is reported at that corner beside the others. Testing the neighbourhood of an assumed figure (a fee line, a rate, a client count) and never the figure itself is the defect a loop-back of 17 September 2026 found. `[evidence: VA-149]` A floor that carries such a line with no R1 source for the minimum is reported as **unverifiable at this corner**, and the verdict is capped at PROVISIONAL.
 
-Always report FMOS against **both**: the per-requirement verdict AND the gap to the 60% Phase II target. (This reconciles the prior single-band scheme, which FAILed a 20% venture that design-loop and AOM correctly call BORDERLINE.)
+Always report FMOS against FIT's 50% target first, then print the gap to 25% and to 60% as information.
 
 **I — Intrinsic Performance Capability**
 Does the BFF have a built-in cost-reduction mechanism, or does it rely on operational efficiency? A BFF that is cheap only when run perfectly is not IVE-grade architecture.
@@ -106,7 +165,7 @@ Do not proceed without these four. They frame every number that follows.
 
 ## Step 2: Collect the R1 cost floor
 
-The cost floor is the total cost to deliver one unit across **all four cost layers**. FMOS calculated on only some layers is always too optimistic — and will clear a gate that the full architecture fails.
+The cost floor is the total cost to deliver one unit across **all four cost layers**. FMOS calculated on only some layers is always too optimistic — and will show a margin that the full architecture does not have.
 
 **The four layers (PVC → RC → SC → IC):**
 
@@ -153,23 +212,20 @@ These line items are not used in the FMOS calculation — they exist solely to p
 
 ---
 
-## Step 3: Collect the R2 price ceiling
+## Step 3: Collect the R2 customer value and willingness to pay
 
-The price ceiling is the low end of the price the customer would pay, from research or a sourced comparison, and never above value. Value is the Key Monetizable Cost — the specific cost the customer currently bears that the venture eliminates or absorbs. The Key Monetizable Cost sets value. It is not the price. Before R2 names value, the ceiling is indicative and the record marks it so.
+Keep the five pricing figures apart (`Forge/WS1/pricing-standard.md` section 1a; RD-120). The Screen required revenue per customer is a screening figure only. It is not collected here and enters no reading.
 
-Ask:
+Collect, from the R2 record:
+- **Customer economic value** — the low and high of the R2 value curve. The Key Monetizable Cost (the cost the customer bears now that the venture removes or takes on) is part of the evidence for it. It is not the price.
+- **Willingness to pay** — the low and high, from FIT's credible price or the chosen price under the pricing standard (P1 to P5). Never above value. The cost floor does not set it. Comparable spend is evidence, not a limit.
+- **Selected selling price** — the price chosen from the surplus between value and full unit cost, under FIT's customer return and margin of safety targets.
 
-> "What is the Key Monetizable Cost from R2? And what price per unit do research or a sourced comparison support?"
+If no research or sourced comparison exists yet, print willingness to pay as that value, mark it "upper limit: no customer return taken off", and prompt:
 
-Collect:
-- **Key Monetizable Cost** (the customer's current burden — the theoretical maximum transfer)
-- **Price Ceiling** (the low end of the sourced price, and never above value)
+> "What research or sourced comparison would show the price this customer would pay? Customer return (low value ÷ high price − 1) prints at each design review against FIT's targets: 50% to 100% or more small ticket, 300% to 1,000% or more big ticket (v14 855). A reading below target prints a warning carried forward. It stops nothing."
 
-If no research or sourced comparison exists yet, the ceiling is that value. Mark it "upper limit: no customer return taken off", and prompt:
-
-> "What research or sourced comparison would show the price this customer would pay? Customer return prints as information (VA-181) and decides nothing."
-
-Label it: **Price Ceiling (£X per unit)**.
+The checker `fit_margin.py` still names the low willingness to pay "price ceiling" in its model file and output. Enter the low willingness to pay there.
 
 ---
 
@@ -216,19 +272,20 @@ Label it: **Price Ceiling (£X per unit)**.
 > sourced and consistent. It cannot check that any figure is true of the world.
 > An empty model of the right shape passes every check in it.
 
-The relation the script computes:
+The relation the margin of safety reads (run verification standard item 30):
 
 ```
-FMOS = (Price Ceiling − Cost Floor) / Cost Floor × 100%
+FMOS = (Low willingness to pay − High full unit cost) / High full unit cost × 100%
 ```
 
-The denominator is the **cost floor**, not the price ceiling. This expresses the margin as a markup over cost — consistent with Simanis (*Built to Hold*, Jan 2025, p. 7). A 50% FMOS means WTP = 1.5 × Cost, so costs can rise 50% before breaking even.
+The denominator is **cost**, not price. This expresses the margin as a markup over cost — consistent with Simanis (*Built to Hold*, Jan 2025, p. 7). A 50% FMOS means costs can rise 50% before the low willingness to pay stops covering them.
 
-Then calculate the price clearing 60% margin (the IVE Phase II target) and the price clearing 25% margin (the minimum gate), to show headroom or gap.
+Then print the willingness to pay that FIT's 50% target would need, with 25% and 60% beside it, as information. None of these is a price to charge, a limit on value or a limit on cost.
 
 ```
-Price clearing 60% margin = Cost Floor × 1.60
-Price clearing 25% margin = Cost Floor × 1.25
+Willingness to pay needed for 50% (FIT target) = Cost Floor × 1.50
+Willingness to pay needed for 25% (information) = Cost Floor × 1.25
+Willingness to pay needed for 60% (information) = Cost Floor × 1.60
 ```
 
 Show the working with full layer breakdown:
@@ -240,12 +297,19 @@ Show the working with full layer breakdown:
 | **SC** | £X | CapEx + dev + acquisition ÷ volume — or `[REQUIRES R3]` |
 | **IC** | £X | WC (customer financing) + cost of capital |
 | **Cost Floor (all layers)** | **£X** | Sum PVC + RC + SC + IC |
-| Price Ceiling (R2) | £X | KMC × customer surplus fraction |
-| Net contribution | £X | Price Ceiling − Cost Floor |
+| Modelled required price | £X | NPV nil at the target return, cost inputs high (item 30 full unit cost) |
+| Willingness to pay, low (R2) | £X | Research, comparison or chosen price under P1 to P5 |
+| Customer economic value, low (R2) | £X | R2 value curve. Never cut to fit a price |
+| Selected selling price | £X | Chosen from the surplus. Never copied from the Screen figure |
+| Net contribution | £X | Low willingness to pay − Cost Floor |
 | **FMOS** | **X%** | Net contribution ÷ **Cost Floor** |
-| Price clearing 60% margin (target) | £X | Cost Floor × 1.60 |
-| Price clearing 25% margin (minimum gate) | £X | Cost Floor × 1.25 |
-| Gap to price ceiling | £X | Clears by £X, or short by £X |
+| Gap to FIT's 50% | £X | Clears by £X, or short by £X |
+| **Customer return** | **X%** | Low value ÷ high price − 1. FIT target 50–100%+ small ticket, 300–1,000%+ big ticket |
+| **Required penetration** | **X%** | At the selected price and these costs (below) |
+| **Key revenue drivers** | — | List each, with figure and source (FIT v14 6751) |
+| **Key cost drivers** | — | List each, with figure and source (FIT v14 6756) |
+
+**Recalculate market size, required penetration and investment economics** whenever the selected price, the costs or the investment need change (pricing standard section 1a). Required revenue comes from the modelled investment, the target return and the net margin after delivery and operating cost, with the capital charge left out. Required penetration = required revenue ÷ (selected price × target population), over the PCO period. Print `REQUIRED PENETRATION · [x]% at selected price £[p] (Screen assumed [y]%)`. If operating cost is at or above the selected price, print that no penetration meets it.
 
 If SC is excluded (R3 not yet run), add a flag row: "⚠ SC layer not included — FMOS is indicative only."
 
@@ -267,7 +331,7 @@ The Airbnb example from the paper: the sunk-cost home asset circumvented the KVB
 
 **Apply two sub-checks:**
 
-**I-Value (value ceiling):** Does the core strategy directly target and circumvent the KVB? Does it raise the value ceiling structurally — not by adding features, but by removing the root cause of customer suffering?
+**I-Value (customer value):** Does the core strategy directly target and circumvent the KVB? Does it raise the customer value curve structurally — not by adding features, but by removing the root cause of customer suffering?
 - PASS: Strategy removes the KVB at the design level
 - FLAG: Strategy reduces the KVB but doesn't circumvent it — customers still bear the root cost in part
 
@@ -277,7 +341,7 @@ The Airbnb example from the paper: the sunk-cost home asset circumvented the KVB
 
 **Overall I verdict:**
 - **PASS:** Both I-Value and I-Cost pass — the strategy achieves high value conversion (more customer value per dollar of input)
-- **PARTIAL:** One passes, one flags — the architecture has an intrinsic ceiling or floor weakness
+- **PARTIAL:** One passes, one flags — the architecture has an intrinsic customer value or cost floor weakness
 - **FAIL:** Both flag — the venture's economics depend on execution quality, not design quality
 
 ### T — Theorem-Driven Design
@@ -311,74 +375,73 @@ Known fragile results — flag immediately if cited: ego depletion (Baumeister) 
 
 ---
 
-## Step 6: Verdict
+## Step 6: Design review record
 
-**Which band applies:** the templates below are worded for the **Phase II capital gate** (≥ 60% PASS). When running the **per-requirement gate** (the design-loop SIMULATE step), use the per-requirement bands instead — PASS ≥ 25%, BORDERLINE 15–24%, FAIL < 15% — and keep the same prose. See the two-gate canonical in Step 4 / the criteria registry. PASS and BORDERLINE stay labels on the gate reading, and the gate reading decides whether design continues. All-worst margins print beside it and do not decide (VA-179, amended 6 Nov 2026). Item 30 decides the move to engineering. These verdicts are gate labels. An IVE pass is the Head of Verification's verdict, as set out at the top of this skill.
+This step records FIT's design review (v14 6675 to 6968). It is not a verdict and not a gate (v14 10946). The verdict on the design stays with the Head of Verification (item 30).
 
-### PASS (FMOS ≥ 60%, I and T clear)
+**Print the four readings** (v14 6739 to 6756), each against FIT's target (v14 855):
 
-> **Verdict: PASS**
+| Reading | Figure | FIT target | Status |
+|---|---|---|---|
+| Customer return | X% | 50–100%+ small ticket · 300–1,000%+ big ticket | on target / `WARNING — carried to the next challenge` |
+| Margin of safety | X% | 50% or more | on target / `WARNING — carried to the next challenge` |
+| Key revenue drivers | list | — | each with figure and source |
+| Key cost drivers | list | — | each with figure and source |
+
+Beside the margin, print as information only: the gap to 25% and to 60% (Simanis). Print the I and T check results from Step 5 as findings.
+
+**Record the review's choice** (v14 10950 to 10953). This is a decision, not a pass or fail. A low reading does not force iterate.
+
+### Proceed
+
+> **Design review [1/2/3]: proceed.** Risks understood and carried. Margin of safety X% against FIT's 50%. Customer return X% against FIT's target. [Any warning, carried to the next challenge, with the requirement that must close it.]
 >
-> The architecture clears the IVE Phase II target. FMOS is X% — the venture remains profitable even if unit costs run X% above the high-end estimate. The BFF has intrinsic cost-reduction capability. The Workaround Strategy is theory-grounded.
->
-> **Proceed to F2.** Begin with R4 (Circumvent Customer Doubt about Value / Want Block).
+> **Next:** [the next FIT requirement, or Simulate after Design Review 3].
 
-### BORDERLINE (FMOS 25–59%)
+### Proceed with conditions
 
-> **Verdict: BORDERLINE — proceed with conditions**
+> **Design review [1/2/3]: proceed with conditions.** Margin of safety X%. A cost overrun of more than X% removes the profit. The average overrun on complex projects is 62% (Flyvbjerg & Gardner, 2023).
 >
-> FMOS is X% — above the 25% minimum gate but below the 60% Phase II target. The architecture is viable at this cost structure, but a cost overrun of more than X% eliminates profitability. Given that average cost overruns on complex projects run at 62% (Flyvbjerg & Gardner, 2023), this is a meaningful risk.
->
-> Before proceeding to F2, identify and resolve at least one of the following:
+> **Conditions, each with the point by which it is resolved:**
 >
 > - [Specific cost lever: e.g. "The working capital cost per unit must fall from £X to £Y — achievable if average resolution time falls from X months to Y months at scale"]
-> - [Or: "The Key Monetizable Cost needs to be re-validated — the current price ceiling of £X produces only X% FMOS, which leaves limited room for cost overruns"]
->
-> **Either tighten the architecture toward ≥60% before proceeding, or flag these as the critical assumptions Phase II fieldwork must test first.**
+> - [Or: "The Key Monetizable Cost needs to be re-validated — the current low willingness to pay of £X gives X% margin of safety"]
 
-### FAIL — cost floor too high (FMOS < 25%, gap driven by cost)
+### Iterate — options when the gap is driven by cost
 
-> **Verdict: FAIL — return to R1**
->
-> FMOS is X%. At the current cost floor of £X per unit, the price clearing 25% margin, the minimum gate, is £[Cost Floor × 1.25] — which exceeds the price ceiling of £Z by £[gap]. The architecture cannot survive even modest cost overruns.
->
-> **Diagnosis:** The BFF is too expensive. The Workaround Strategy does not achieve sufficient cost reduction relative to the conventional BFF.
->
-> **Options before returning to R1:**
-> 1. Is there a scaling mechanism in R3 that materially reduces the cost floor at volume? If so, re-run the calculation at the R3-adjusted cost.
-> 2. Is the cost-of-goods component of the cost floor (working capital) dominant? A different BFF that reduces the capital commitment per unit may be the fix.
-> 3. Does a different Workaround Strategy exist — one that bypasses the cost bottleneck more completely?
->
-> **Do not proceed to F2. Return to R1 with this diagnosis.**
+Use this only when the review chooses iterate. It names what to reopen. It is not a fail.
 
-### FAIL — price ceiling too low (FMOS < 25%, gap driven by ceiling)
+> **Design review [1/2/3]: iterate.** Margin of safety X%. At the current cost floor of £X per unit, FIT's 50% needs a willingness to pay of £[Cost Floor × 1.50]. The low willingness to pay is £Z.
+>
+> **Diagnosis:** the cost floor is the binding input.
+>
+> **Options:**
+> 1. Is there a scaling mechanism that materially reduces the cost floor at volume? If so, re-run the calculation at the adjusted cost.
+> 2. Is the working capital part of the cost floor dominant? A form that reduces the capital commitment per unit may be the fix.
+> 3. Does a different Workaround Strategy exist — one that bypasses the cost bottleneck more completely? (Reopen R1.)
 
-> **Verdict: FAIL — return to R2**
+### Iterate — options when the gap is driven by willingness to pay or value
+
+> **Design review [1/2/3]: iterate.** Margin of safety X%. The cost floor (£X) is reasonable, but the low willingness to pay (£Y) is below what FIT's 50% needs (£[Cost Floor × 1.50]).
 >
-> FMOS is X%. The cost floor (£X) is reasonable, but the price ceiling (£Y) is too low — the customer's Key Monetizable Cost doesn't create enough headroom. Even at minimum gate, the price clearing 25% margin is £[Cost Floor × 1.25], and the ceiling only reaches £Y.
+> **Diagnosis:** the monetised cost may not be large enough to fund the workaround. Either the KMC is underestimated, or the wrong cost is being monetised.
 >
-> **Diagnosis:** The venture is targeting a monetizable cost that isn't large enough to fund the workaround. Either the KMC is underestimated, or the wrong cost is being monetized.
->
-> **Options before returning to R2:**
-> 1. Is the KMC fully captured? Are there hidden costs (time, stress, downstream consequences) the customer currently bears that haven't been quantified?
+> **Options:**
+> 1. Is the KMC fully captured? Are there hidden costs (time, stress, downstream consequences) the customer bears that are not yet counted?
 > 2. Is there a larger cost further up or down the customer's value chain that the venture can address instead?
-> 3. Is the customer segment right? A different segment may have the same problem but a larger KMC.
->
-> **Do not proceed to F2. Return to R2 with this diagnosis.**
+> 3. Is the customer segment right? A different segment may have the same problem but a larger KMC. (Reopen R2.)
 
-### FAIL — T check (no theorem)
+### Finding — T check (no theorem)
 
-> **Verdict: FAIL — architecture lacks a mechanism of action**
->
-> The Workaround Strategy is a design choice without a grounded theory. The cost floor assumption is therefore unsupported — there is no reason to believe the BFF will produce the expected cost reduction in practice.
->
-> **Return to R1.** Run `/theory-of-change-custom` as R1. Do not proceed until the Workaround Theory of Change is grounded in a named mechanism with analogical precedent.
+> **Finding: the architecture lacks a named mechanism of action.** The Workaround Strategy is a design choice without a grounded theory, so the cost floor assumption has no stated reason behind it. Printed for the review. Run `/theory-of-change-custom` on R1 to ground it. This finding does not stop the design.
 
 ---
 
 ## Step 5b: F3 barrier quantification (C8, C9, C10 only)
 
-F3 challenges (R8–R10) require an additional quantified barrier test beyond F/I/T. Each challenge has its own scoring framework. Run the relevant one after F/I/T when verifying a completed F3 challenge.
+F3 challenges (R8–R10; FIT R7 to R9) print an additional quantified barrier score beyond F/I/T. Each challenge has its own scoring framework. Run the relevant one after F/I/T when reading a completed F3 challenge.
+
+*FIT alignment (Tom, 24 November 2026: "Yes, fix them all"): FIT has no barrier score. The three scores below, their reference line of 5, their labels and any NCR trigger are printed diagnostics. They decide nothing. A low score prints `WARNING — carried to the next challenge` and goes in the risk register. It does not send the design back and is not a non-conformance. Only a design review's choice to iterate changes the design.*
 
 ---
 
@@ -388,7 +451,7 @@ Tests whether the switching cost clears an architecturally meaningful threshold.
 
 **SC Ratio = switching cost / annual spend with vendor**
 
-**Three-dimension composite — max 7, threshold ≥5:**
+**Three-dimension composite — max 7, printed reference line 5 (no FIT source):**
 
 | Dimension | 0 | 1 | 2 | 3 |
 |-----------|---|---|---|---|
@@ -396,7 +459,7 @@ Tests whether the switching cost clears an architecturally meaningful threshold.
 | **Portability** — can accumulated assets transfer to a competitor? | Fully portable | Partially portable | Non-portable | — |
 | **Trajectory** — does switching cost grow materially in first 24 months? | Static | Moderate growth | Compounds (D&C asset mass efficiencies) | — |
 
-**Verdict bands:**
+**Printed labels (diagnostic, no FIT source):**
 - 6–7: Architecturally durable — competitor must offer multi-year value surplus to poach
 - 4–5: Strong — significant price/quality advantage required to switch
 - ≤3: Weak — overcome by modest competitor improvement
@@ -409,7 +472,7 @@ Tests whether the switching cost clears an architecturally meaningful threshold.
 
 Tests whether the compounding accuracy advantage is durable and capital-independent. The flywheel is the mechanism by which the resource moat widens automatically: more claims → better calibration → better pricing → more volume → more claims (Arrow 1962 learning-by-doing).
 
-**Three-dimension composite — max 7, threshold ≥5:**
+**Three-dimension composite — max 7, printed reference line 5 (no FIT source):**
 
 | Dimension | 0 | 1 | 2 | 3 |
 |-----------|---|---|---|---|
@@ -417,7 +480,7 @@ Tests whether the compounding accuracy advantage is durable and capital-independ
 | **Replication lag** — how long for a competitor to reach flywheel maturity? | <12 months | 12–36 months | >36 months / structurally impossible | — |
 | **Capital independence** — can the flywheel be replicated through investment? | Capital-replicable — can be bought, synthesised, or fast-tracked | Partially — can be accelerated but not fully replicated | Capital-independent — requires verified real-world outcomes that cannot be synthesised | — |
 
-**Verdict bands:**
+**Printed labels (diagnostic, no FIT source):**
 - 6–7: Architecturally durable flywheel — widens automatically, cannot be skipped with capital
 - 4–5: Strong — meaningful lead but replication window exists
 - ≤3: Weak — flywheel can be caught or bypassed
@@ -430,7 +493,7 @@ Tests whether the compounding accuracy advantage is durable and capital-independ
 
 Tests whether key suppliers can hold the architecture to ransom. Higher score = lower hold-up risk = better architecture. Run per supplier — score each independently, then identify the binding constraint.
 
-**Three-dimension composite — max 7, threshold ≥5:**
+**Three-dimension composite — max 7, printed reference line 5 (no FIT source):**
 
 | Dimension | 0 | 1 | 2 | 3 |
 |-----------|---|---|---|---|
@@ -438,18 +501,18 @@ Tests whether key suppliers can hold the architecture to ransom. Higher score = 
 | **Alternative availability** — how many qualified replacements exist? | Single-source — no alternatives | Limited (1–2 alternatives, significant setup) | Multiple alternatives (3+, standardised onboarding) | Commodity — available from competitive market, minimal setup |
 | **Replacement time** — time to restore full capacity if primary supplier withdraws | >12 months | 3–12 months | <3 months | — |
 
-**Verdict bands:**
+**Printed labels (diagnostic, no FIT source):**
 - 6–7: Low hold-up risk — supplier is structurally replaceable
 - 4–5: Moderate risk — replacement feasible but disruptive; monitoring required
-- ≤3: High hold-up risk — supplier has genuine leverage; architecture needs redesign
+- ≤3: High hold-up risk — supplier has genuine leverage; print a warning and a risk-register row for the design review
 
-**NCR trigger:** any supplier scoring ≤3 is an architecture non-conformance — the leverage strategy (SR3) has not resolved the identified risk. Any supplier scoring 4–5 (borderline) where the architecture describes a fix but has not specified the design commitment (timing, minimum count, structural terms) → flag as open NCR pending design resolution.
+**Printed flag (old "NCR trigger", diagnostic only):** a supplier scoring ≤3 prints `WARNING — leverage strategy (SR3) has not resolved this supplier's hold-up risk — carried to the next review` and goes in the risk register. A supplier scoring 4–5 where the architecture describes a fix but has not specified the design commitment (timing, minimum count, structural terms) prints as an open item in the risk register. Neither is a non-conformance or a stop.
 
 ---
 
 ## Step 7: Output a summary card
 
-After the verdict, produce a one-page summary as an HTML file.
+After the review record, produce a one-page summary as an HTML file.
 
 Save to: `04-Projects/{venture-slug}/fit-verifier-{date}.html`
 
@@ -457,11 +520,11 @@ Use the standard design system (DM Sans + Lora, #f5f4f1 background, #0f2744 navy
 
 - **Venture** and **unit** at the top
 - **FMOS calculation table** (Step 4 output)
-- **I check** — PASS / FLAG with one-line note
-- **T check** — PASS / FLAG / FAIL with one-line note
-- **Verdict** in a navy panel — PASS (green border) / BORDERLINE (amber border) / FAIL (red border)
-- **Routing instruction** — one sentence: what happens next
-- **Date** and a footer: "FIT Verifier — IVE gate between F1 and F2"
+- **The four review readings** — customer return, margin of safety, key revenue drivers, key cost drivers — each against FIT's target, with any `WARNING — carried to the next challenge`
+- **I check** and **T check** — printed as findings, one line each
+- **Review choice** in a navy panel — proceed / proceed with conditions / iterate (FIT v14 10950 to 10953)
+- **Next step** — one sentence
+- **Date** and a footer: "FIT Design Review [1/2/3] — not a gate (FIT v14 10946)"
 
 Open in browser after saving.
 
@@ -469,7 +532,7 @@ Open in browser after saving.
 
 ## Step 8: Output a unit economics table
 
-After the verdict card, produce a companion unit economics HTML file. This is a standard output at every gate — it shows the cost structure at the current challenge state, updates with each gate, and provides a drillable view of what drives every line item.
+After the review card, produce a companion unit economics HTML file. This is a standard output at every gate — it shows the cost structure at the current challenge state, updates with each gate, and provides a drillable view of what drives every line item.
 
 Save to: `04-Projects/{venture-slug}/{venture-slug}-unit-economics-{challenge}-{date}.html`
 
@@ -483,9 +546,9 @@ Save to: `04-Projects/{venture-slug}/{venture-slug}-unit-economics-{challenge}-{
 | Total VC per unit | Subtotal row |
 | **Whole costs / unit** | Unit sales per month (dim row) · "Cost categories" sub-label · individual RC/SC/IC items allocated per unit across three volumes |
 | Subtotal | Total allocated whole costs / unit |
-| **Price clearing target margin vs ceiling** | Total cost per unit · Price clearing target margin · Price ceiling (from R2) · dim note on excluded items (challenges not yet designed) |
+| **Cost, value and price** | Total cost per unit · modelled required price · willingness to pay and customer value (from R2) · selected price · required penetration · dim note on excluded items (challenges not yet designed) |
 | **Surplus / (deficit)** | Difference per unit with tags · Total difference per month (highlighted row) |
-| Summary table | FMOS at ceiling per scenario · breakeven volumes |
+| Summary table | FMOS at low willingness to pay per scenario · breakeven volumes |
 | Footer note | What's excluded at this gate and why · source file reference |
 
 **Drillable rows:**
@@ -510,9 +573,9 @@ Open in browser after saving.
 
 - This is a custom skill, protected from Dex updates
 - Edit `.claude/skills/ive-fit-verifier-custom/SKILL.md` to modify
-- **Runs after:** `/balm-challenge-1-custom` (R1), `/balm-challenge-2-custom` (R2), `/balm-challenge-3-custom` (R3)
+- **Runs at:** Design Review 1 (after FIT R3, `/balm-challenge-7-custom`), Design Review 2 (after FIT R6, `/balm-challenge-6-custom`) and Design Review 3 (after FIT R9, `/balm-challenge-10-custom`). May also be run after any single requirement for a printed reading.
 - **If fin-sim has been run:** pull 'total costs per unit' directly from `{venture-slug}-fin-sim.html` rather than re-collecting cost components
-- **On PASS:** next skill is the R4 requirement (F2 begins)
-- **On FAIL:** route back to R1 (`/balm-challenge-1-custom`) or R2 (`/balm-challenge-2-custom`) with the diagnosis from Step 6
-- **FMOS formula:** `(Price Ceiling − Cost Floor) / Cost Floor` — denominator is **cost**, not price. Source: Simanis, *Built to Hold* (Jan 2025, p. 7). A 50% FMOS = costs can overrun 50% before breaking even. Gates: 60% (Phase II capital) and 25% (per requirement). Neither is the test for "verified" or for engineering; item 30's FIT test is. Do NOT use the gross margin formula `(P−C)/P` — that is a different metric and gives a materially lower number.
+- **On proceed or proceed with conditions:** next skill is the next FIT requirement, or Simulate after Design Review 3
+- **On iterate (a choice, not a fail):** reopen the requirement the Step 6 diagnosis names
+- **FMOS formula:** `(Low willingness to pay − High full unit cost) / High full unit cost` — denominator is **cost**, not price. Source: Simanis, *Built to Hold* (Jan 2025, p. 7). A 50% FMOS = costs can overrun 50% before breaking even. Target: FIT's 50% (v14 855). The 25% and 60% bands print as information only. Neither is the test for "verified" or for engineering; item 30's FIT test is. Do NOT use the gross margin formula `(P−C)/P` — that is a different metric and gives a materially lower number.
 - **Related skills:** `/ive-fin-sim-custom` (full model), `/theory-of-change-custom` (R1/R2 ToC), `/verify-balm-custom` (completeness audit). Note: `/ive-ctm-custom` and `/ive-aom-custom` are deprecated — CTM/AOM update mode now lives inside each `balm-challenge-N-custom` skill (Sections 5 and 6). Diagram format specs: `.claude/skills/shared/ctm-diagram-spec.md` and `.claude/skills/shared/aom-diagram-spec.md`.

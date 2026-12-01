@@ -3,6 +3,32 @@ name: ive-consistency-audit-custom
 description: Consistency Audit Agent for IVE ventures. Holds all 10 BALM requirement solutions in context simultaneously, maps the cross-requirement dependency matrix, and surfaces logical contradictions — replacing the completeness check in verify-balm-custom with a logical consistency check. Runs after all 10 requirements are designed.
 ---
 
+<!-- RD-112 nine requirements block -->
+> **Nine requirements, in FIT's order (Tom, 24 November 2026: "Sure"; RD-112).** Requirements carry FIT's numbers from today. Run them in this order:
+>
+> | Step | FIT requirement | Skill to run | Old IVE number |
+> |---|---|---|---|
+> | Create | R1 critical limiting operation | `balm-challenge-1-custom` | R1 |
+> | Create | R2 value bottleneck | `balm-challenge-2-custom` | R2 |
+> | Create | R3 gateway barrier | `balm-challenge-7-custom` | R7 |
+> | Design Review 1 | after R3 | `ive-fit-verifier-custom` | after old R3 |
+> | Exchange | R4 want | `balm-challenge-4-custom` | R4 |
+> | Exchange | R5 use | `balm-challenge-5-custom` | R5 |
+> | Exchange | R6 buy | `balm-challenge-6-custom` | R6 |
+> | Design Review 2 | after R6 | `ive-fit-verifier-custom` | after old R7 |
+> | Retain | R7 customer defection | `balm-challenge-8-custom` | R8 |
+> | Retain | R8 pricing race | `balm-challenge-9-custom` | R9 |
+> | Retain | R9 supplier control | `balm-challenge-10-custom` | R10 |
+> | Design Review 3 | after R9 | `ive-fit-verifier-custom` | after old R10 |
+> | Simulate | payment-timing check, not a requirement | `balm-challenge-3-custom` | R3 |
+>
+> - Source: *The Wrong Level* p. 11 to p. 14 (three functions, nine requirements, gateway third). Map of old to new numbers: `04-Projects/TMTH_Venture_Studio/R_and_D/fit-sources/nine-requirements-map-2026-11-24.md`.
+> - Skill folders keep their old numbers so the regression checks still find them. A folder's number is not the requirement's number.
+> - Where text below says R1 to R10, "ten", F1 (R1 to R3), F2 (R4 to R7) or F3 (R8 to R10), read it through the table: create is R1 to R3, exchange is R4 to R6, retain is R7 to R9, and there are nine requirements. A bare "R3" in old text means the working-capital work, which now runs at Simulate.
+> - Old IVE R3's work is kept. It runs at Simulate as the payment-timing check: cash lines for money owed to the venture and not yet paid, costs paid before revenue arrives, and the cost of financing that gap (item 16). It counts toward no requirement total and carries no requirement verdict.
+> - A new verdict record names requirements by FIT number, R1 to R9. Old run records keep their old numbers and are not rewritten.
+
+
 # IVE Consistency Audit Agent
 
 Runs after all 10 BALM requirements are designed. Its job is to catch contradictions that are invisible to a practitioner working through requirements one at a time.
@@ -23,6 +49,7 @@ R1 → R2 → R3 → FIT Verifier → R4 → R5 → R6 → R7 → R8 → R9 → 
                                                               ↓
                                               PASS → architecture is internally consistent
                                               FAIL → contradictions diagnosed, resolutions proposed
+                                              (labels only: both go to Design Review 3)
 ```
 
 Do not run this skill until all 10 requirements have been designed. It requires the full set.
@@ -40,10 +67,10 @@ R6 must design a cash flow solution that works within the Business Form Factor R
 
 *Contradiction signal:* R6 proposes a payment timing or format that R1's BFF makes structurally impossible.
 
-**R1 cost structure → R2 value ceiling**
-Already verified by the FIT Verifier, but worth re-checking at full audit: does the R2 price ceiling still hold against the R1 cost structure as finally designed? Cost assumptions sometimes drift between the FIT gate and the completion of all 10 requirements.
+**R1 cost structure → R2 customer value and price**
+Already verified by the FIT Verifier, but worth re-checking at full audit: do the R2 willingness to pay and selected selling price still give the margin of safety and customer return of item 30 against the full unit cost of the R1 cost structure as finally designed? Cost assumptions sometimes drift between the FIT gate and the completion of all 10 requirements.
 
-*Contradiction signal:* R1 cost structure has changed since the FIT Verifier ran and now pushes the price clearing the target margin above the R2 ceiling.
+*Contradiction signal:* R1 cost structure has changed since the FIT Verifier ran and now gives a margin of safety under 50% against low willingness to pay. Second signal (RD-120): any requirement uses the Screen required revenue per customer as a selling price, a value or a cost limit.
 
 **R3 Scaling mechanism → R8 Lock-in**
 R3 designs the mechanism for reaching scale without a proportional increase in cost. R8 designs a switching cost. If R3's scaling mechanism involves open partner networks or interoperability (to reach scale cheaply), it may compromise R8's lock-in — because open systems are harder to exit-proof.
@@ -93,7 +120,7 @@ Ask the user to provide the key outputs for each requirement. For each, the mini
 | Requirement | What to collect |
 |---|---|
 | R1 — Workaround | BFF description + cost structure + Workaround Theory of Change |
-| R2 — Efficacy | Key Monetizable Cost + price ceiling + Attendant Routine summary |
+| R2 — Efficacy | Key Monetizable Cost + customer value + willingness to pay + selected selling price + Attendant Routine summary |
 | R3 — Scaling | Scaling mechanism + working capital solution |
 | R4 — Attraction | Want Block identified + proof mechanism at point of encounter |
 | R5 — Adoption | Use Block identified + adoption pathway + what data is captured |
@@ -198,7 +225,7 @@ If the answer to any of these is "yes, it's a process" — it is not an audit co
 >   1. Change R[B] to: [specific design change — always the later requirement]
 >   2. Add a bridging mechanism: [description]
 >
-> Resolve each contradiction and re-run the audit before finalising the architecture.
+> Print each contradiction with its resolution options, write it in the risk register and take it to Design Review 3 and the Head of Verification. Resolve what you can and re-run the audit. PASS and FAIL here are labels: the audit is not a gate and holds nothing (FIT v14 10760, 10946; RD-121, 26 November 2026).
 
 **Directionality rule — never revise an earlier requirement to satisfy a later one.**
 
@@ -240,7 +267,7 @@ The document contains:
 5. **Phase 5 process notes** — items that are not architectural conditions but are implementation requirements that follow from the architecture. These belong in Phase 5 process definitions. Listed here so they are not lost.
 6. **Routing instruction:**
    - PASS: "Architecture is internally consistent. Proceed to implementation sequencing."
-   - FAIL: "Resolve contradictions in requirements [list] and re-run `/ive-consistency-audit-custom`."
+   - FAIL: "Contradictions in requirements [list] are in the risk register for Design Review 3. Re-run `/ive-consistency-audit-custom` when the design changes. Nothing is held."
 
 Open in browser after saving.
 
@@ -250,10 +277,10 @@ Open in browser after saving.
 
 - This is a custom skill, protected from Dex updates
 - Edit `.claude/skills/ive-consistency-audit-custom/SKILL.md` to modify
-- **Runs after:** all 10 BALM requirements are designed — this is the final gate before implementation
+- **Runs after:** all 10 BALM requirements are designed — a final check that goes to Design Review 3, not a gate (RD-121)
 - **Complements, does not replace:** `verify-balm-custom` checks completeness (fields present); this skill checks consistency (fields don't contradict). Run both.
-- **On FAIL:** the resolution is always a change to one of the requirement solutions. Identify which requirement to return to, make the design change, and re-run the audit.
-- **Known dependency pairs:** R1→R6, R1 cost→R2 ceiling, R3→R8, R5→R8, R7→R9, R4→R7, R6→R2, R8→R10, R9→R10 — always check all of these, plus any additional tensions surfaced in Step 3
+- **On FAIL:** the resolution is always a change to one of the requirement solutions. Identify which requirement the change belongs to, make the design change, and re-run the audit. The audit sends nothing back by itself; a design review's "iterate" choice does.
+- **Known dependency pairs:** R1→R6, R1 cost→R2 price and value, R3→R8, R5→R8, R7→R9, R4→R7, R6→R2, R8→R10, R9→R10 — always check all of these, plus any additional tensions surfaced in Step 3
 - **Model stack reference:** Before running this audit, read `04-Projects/TMTH_Venture_Studio/TMTH_IVE_Wiki/wiki/Methodology/Model_Stack.md`. It documents the full dependency chain (BALM → CTM → AOM → ARM → Fin-Sim → FMOS) and the build sequence. The consistency audit checks BALM-level coherence; the model stack explains how BALM solutions propagate into the downstream models — which is why BALM contradictions matter beyond the design document itself.
 - **Related skills:** `/verify-balm-custom` (completeness), `/ive-fit-verifier-custom` (financial gate at F1/F2 boundary), `/balm-challenge-1-custom` through all requirement skills
 - **Condition vs process discipline:** Before marking any item as a condition, apply the Step 3b test. Many apparent "borderline" findings are Phase 5 process design requirements — they don't affect the PASS verdict and don't require BFF revision. The discipline is: conditions change the architecture; process notes specify how the architecture runs.

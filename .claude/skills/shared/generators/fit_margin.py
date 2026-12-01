@@ -59,6 +59,12 @@ Usage:
     python3 fit_margin.py --template > my-fit-model.yaml
 
 Exit 0 PASS, 1 BORDERLINE or FAIL, 2 REFUSED (the model could not be checked).
+
+RD-119 (Head of R&D, 25 November 2026; run verification standard content v1.0 and
+FIT v14 line 10760, the risk register is "not a gate"): a `per_requirement` reading
+prints only. Its word (PASS, BORDERLINE, FAIL against 25 and 15) still prints, and the
+exit is 0 unless the model is refused. `phase_ii` is unchanged: item 27's 60 decides
+Phase II capital, so BORDERLINE or FAIL there still exits 1.
 """
 import datetime
 import os
@@ -573,6 +579,11 @@ def run(path):
               "margin is optimistic. **" % len(excluded))
     print("  This verdict is arithmetic on declared inputs. It is not evidence "
           "that any input is true of the world.")
+    if gate == "per_requirement":
+        # RD-119 / standard v1.0: a requirement's gate reading prints only.
+        print("  This per-requirement reading prints only (standard v1.0, 25 November 2026); "
+              "it does not stop the design. Item 27 decides Phase II capital only.")
+        return 0
     return 0 if word == "PASS" else 1
 
 

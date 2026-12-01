@@ -2,7 +2,7 @@
 
 Workbook: `spoke-business-case-evidence.xlsx` · built from the model data file on 2026-09-22 · currency GBP.
 
-Cite a figure in the business case as its name in this table, for example `margin_of_safety` or `cost_per_transaction`. Every name is also a defined name inside the workbook. Values are at the base scenario; the workbook recomputes them live.
+Cite a figure in the business case as its name in this table, for example `margin_of_safety` or `cost_per_transaction`. Every name is also a defined name inside the workbook. Values are at the base scenario; the workbook recomputes them live. A name containing `required_price`, or a row reading "price clearing the target margin", holds cost × (1 + target margin) as the builder prints it. It is information only: not FIT's modelled required price, not a selling price and not the Screen required revenue per customer (pricing standard 1a, RD-120).
 
 ## Results
 

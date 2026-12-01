@@ -1,6 +1,6 @@
 # Fin-sim model data file — specification (v1.5, 11 November 2026)
 
-**v1.5 (11 November 2026, Head of R&D, RD-081, VA-192; object-after 13 November 2026 with the Head of Verification's countersignature):** a top-level `scale` block. The at-scale volume a year (units × transactions per unit per month × 12) must equal the market size times the share at scale. The market size is read from the venture's market model, where C2 states it for each customer group. The share at scale is argued at C4 (conversion among those reached) and C7 (reach through gateway partners). The builder prints the volume as a share of the market. It stops the run if that share is above 100%, if the market size is not the record's figure, or if the volume does not equal market size × share. A model dated on or after 13 November 2026 without the block is refused. An earlier model builds and prints a warning. Reason: a simulation ran on 20.6 million bookings a year with no market size behind it. Against the range then held for the market, that volume was between 10% and 760% of it (feedback log, 11 November 2026). The block sits at top level so no cell address or number moves. Every v1.4 file dated before 13 November 2026 is still valid.
+**v1.5 (11 November 2026, Head of R&D, RD-081, VA-192; object-after 13 November 2026 with the Head of Verification's countersignature):** a top-level `scale` block. The at-scale volume a year (units × transactions per unit per month × 12) must equal the market size times the share at scale. The market size is read from the venture's market model, where C2 states it for each customer group. The share at scale is argued at C4 (conversion among those reached) and C7 (reach through gateway partners). The builder prints the volume as a share of the market. It prints a warning if that share is above 100% (RD-121, 26 November 2026; it stopped the run before then). It refuses to build if the market size is not the record's figure, or if the volume does not equal market size × share. A model dated on or after 13 November 2026 without the block is refused. An earlier model builds and prints a warning. Reason: a simulation ran on 20.6 million bookings a year with no market size behind it. Against the range then held for the market, that volume was between 10% and 760% of it (feedback log, 11 November 2026). The block sits at top level so no cell address or number moves. Every v1.4 file dated before 13 November 2026 is still valid.
 
 **Record figures (11 November 2026, Head of R&D, RD-082, RD-083, RD-086, VA-193; object-after 13 November 2026 with the Head of Verification's countersignature):** this spec governs the model file. The figures a challenge record prints from it are checked by `.claude/skills/shared/generators/check_record_sums.py --gate`. Each cost is a `COST LINE`, each printed result a `SUM` line, and each cost the text says is in a row an `IN COST LINE` claim. A result that does not recalculate fails the financial limb. No cell, block or number in this spec moves.
 
@@ -48,7 +48,7 @@ Test: `.claude/skills/ive-fin-sim-custom/scripts/test_generate_business_case_xls
 The builder checks that the volume a year equals `market_size.value` × `share_at_scale.value`, within 1%. It writes the line "volume X a year = Y% of a market of Z" to the run output and the cell index.
 
 ### `products` — list, up to four (the Start Up Loans sales sheet holds four)
-`name` · `share_of_transactions` (shares sum to 1) · `price` (the interim price — the credible price from the value ceiling work, not the price clearing the target margin) · `cost_of_goods` per transaction.
+`name` · `share_of_transactions` (shares sum to 1) · `price` (the selected selling price from R2's price selection, at or below willingness to pay; never the Screen required revenue per customer and never cost × 1.25; pricing standard section 1a, RD-120) · `cost_of_goods` per transaction.
 
 ### `hr` — IFC step 2, activities to headcount
 - `available_hours_per_person_month` — productive hours, not contracted hours.
@@ -94,14 +94,14 @@ A list of `{price, label, status}`. For each case the builder scales every produ
 
 ## What the builder computes (so the file need not)
 
-Number of units · customer base · transactions · revenue and cost of goods by product · hours, headcount and cost by role · depreciation · running cost · working capital · start-up charge · investment return · tax · head-office total and its allocation per unit · whole cost per unit and per transaction · interim price · margin of safety = (price − cost) ÷ cost · band against the registry gates (25% or more, 15% to 24%, under 15%; a reading, not a verdict, v1.4) · price clearing the target margin = cost × (1 + target) · that price by product (same uplift) · one-at-a-time sensitivity and the binding input · worst-corner margin · unit and venture profit and loss · year-one sales, cash flow and the stress test · the roll-out, the loan schedule and asset replacement by year · the forecast profit and loss, cash flow and balance sheet by year · the Check tab.
+Number of units · customer base · transactions · revenue and cost of goods by product · hours, headcount and cost by role · depreciation · running cost · working capital · start-up charge · investment return · tax · head-office total and its allocation per unit · whole cost per unit and per transaction · interim price · margin of safety = (price − cost) ÷ cost · band against the registry gates (25% or more, 15% to 24%, under 15%; a reading, not a verdict, v1.4) · price clearing the target margin = cost × (1 + target), printed by the builder today as information only; it decides nothing and is neither the modelled required price nor item 30's margin of safety (RD-120) · that price by product (same uplift) · one-at-a-time sensitivity and the binding input · worst-corner margin · unit and venture profit and loss · year-one sales, cash flow and the stress test · the roll-out, the loan schedule and asset replacement by year · the forecast profit and loss, cash flow and balance sheet by year · the Check tab.
 
 ## Where the numbers come from
 
 | block | source in the design record |
 |---|---|
 | `market` | PCO and R2 (the key market characteristic and the target customer); R3 (the operating unit and its population) |
-| `products.price` | R2 value ceiling; R6 (what people pay for) |
+| `products.price` | R2 selected selling price and willingness to pay; R6 (what people pay for) |
 | `products.cost_of_goods`, `hr`, `assets`, `running` | R1 cost floor — the activity-based cost build |
 | `startup` | R3 (the scaling architecture) and the launch plan |
 | `finance` | the finance standard; cost of capital from the funding route |

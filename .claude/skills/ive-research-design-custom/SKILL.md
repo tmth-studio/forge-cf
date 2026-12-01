@@ -195,7 +195,7 @@ After fieldwork, build the full Attendant Routines map with data from observatio
 1. **Total the costs** at each step (time × estimated hourly value + cash spend + stress weight)
 2. **Rank steps by total cost** — the highest-cost step is the primary KMC candidate
 3. **Test KMC transferability:** can the venture's BFF eliminate or absorb this cost? If yes: confirmed KMC. If no: move to the next highest-cost step.
-4. **Calculate the price ceiling:** what share of the KMC can the venture claim while leaving enough surplus that the customer is better off?
+4. **Size customer value, then read price separately:** record the full value the customer gains (the Key Monetizable Cost removed), and record willingness to pay on its own line. The selected selling price is chosen from the surplus between value and full unit cost, under `Forge/WS1/pricing-standard.md` section 1a (RD-120).
 
 ### F2 analysis — Block classification
 

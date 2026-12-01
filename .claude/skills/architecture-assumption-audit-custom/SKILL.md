@@ -89,13 +89,13 @@ Work through each model layer in order. For each assumption found:
 - Any figure described as "illustrative," "placeholder," or "assumed" is T4 — extract it
 - Any figure citing a published source is T2 minimum — check the source quality
 - Any figure from operator conversations is T1 — verify the conversation is documented
-- Do not extract accounting identities (e.g. FMOS = (ceiling − floor) ÷ floor) — those are calculations, not assumptions
-- Do extract the inputs to those identities (e.g. the price ceiling, the cost floor components)
+- Do not extract accounting identities (e.g. margin of safety = (low willingness to pay − high full unit cost) ÷ high full unit cost) — those are calculations, not assumptions
+- Do extract the inputs to those identities (e.g. willingness to pay, customer economic value, the selected selling price and the cost floor components, each on its own line; pricing standard section 1a, RD-120)
 
 **Assumption categories to watch for in each layer:**
 
 *VDR:*
-- Price ceiling (the customer's WTP / KMC)
+- Customer economic value (the Key Monetizable Cost removed), willingness to pay and the selected selling price — three separate assumptions (RD-120). The Screen required revenue per customer is a screening figure and is never audited as any of them
 - TAM size and composition
 - Penetration rate by segment
 - Claim/dispute rate
@@ -130,11 +130,11 @@ Work through each model layer in order. For each assumption found:
 
 For each extracted assumption, derive the sensitivity rating. The ARM's sensitivity table (if it exists) is the primary source. For assumptions not covered by the ARM:
 
-1. Identify which FMOS inputs the assumption affects (cost floor, price ceiling, or both)
+1. Identify which FMOS inputs the assumption affects (cost floor, willingness to pay, customer value, or more than one)
 2. Stress-test: if the assumption is 2× worse in the pessimistic direction, what happens to FMOS?
 3. Assign the sensitivity rating (Critical / High / Medium / Low)
 
-**Critical shortcut:** any assumption that directly determines the cost floor or the price ceiling is at least High sensitivity. Any assumption that scales linearly with transaction volume at the layer level (e.g. dispute rate, payout rate) is Critical — because it affects both the loss cost and the revenue model simultaneously.
+**Critical shortcut:** any assumption that directly determines the cost floor, willingness to pay or customer value is at least High sensitivity. Any assumption that scales linearly with transaction volume at the layer level (e.g. dispute rate, payout rate) is Critical — because it affects both the loss cost and the revenue model simultaneously.
 
 ### Step 3 — Assign priority scores
 
@@ -159,7 +159,7 @@ For each P1 and P2 assumption, write a specific validation action — the minimu
 - **T2 → T1:** operator conversation or primary research (state what to ask, who, and what a T1 answer looks like)
 
 **Emergent assumptions** (no survey can validate — but emergent ≠ unknowable-until-built; VA-31): the assumption is *endogenised into the requirements*, so the estimate comes from requirement quality, not fieldwork. The validation action is **NOT "survey" and NOT merely "build"** — it is, in order:
-- **Identify the internalising requirement(s)** — which requirement is supposed to produce this behaviour, and what observable real-world quantity anchors it (e.g. WTP → R2's KMC anchor + the R4–R7 forces that would drag behaviour below the ceiling).
+- **Identify the internalising requirement(s)** — which requirement is supposed to produce this behaviour, and what observable real-world quantity anchors it (e.g. WTP → R2's KMC anchor + the R4–R7 forces that would drag willingness to pay below customer value).
 - **Adversarially verify those requirement(s) and harden the anchor** — the estimate is only as good as (a) the internalising requirement being soundly, adversarially-verified solved (not justification-mode) and (b) its anchor grounded in observable fact. Hardening the anchor (benchmark the foregone/observed cost) is where desk research still earns its keep. State the band as "predicted-by, conditional on R-n holding," never "proven."
 - **Build only to confirm** — name the minimum operating system that lets the property manifest and what in-band vs out-of-band would show (for a corpus/credence-good venture: the seed/bootstrap). The pilot confirms the estimate; it does not originate it. Never prescribe a survey.
 
@@ -200,7 +200,7 @@ Before finalising the register, run these checks:
 This skill fits between the ARM and the financial simulation in the model stack:
 
 ```
-CTM → AOM → ARM → [Assumption Audit] → Financial Simulation → price clearing the target margin → FMOS
+CTM → AOM → ARM → [Assumption Audit] → Financial Simulation → full unit cost → selected selling price → margin of safety and customer return
 ```
 
 The audit is not a gate — it does not block the financial simulation. It produces the ranked validation agenda that runs in parallel with (and informs) the financial simulation. A P1 assumption that fails validation triggers a loop back to the ARM (same loop-back discipline as the design loop).
@@ -215,9 +215,9 @@ The top P1 assumptions at C8 would include:
 
 1. **Dispute rate per completed transaction** — Critical / T3 — the ARM sensitivity shows FMOS falling from well above the gate to near it when the rate doubles. Validation action: obtain historical dispute-rate data from marketplace operators, segmented by transaction value band. A T1-quality answer: more than 12 months of data from two or more operators, expressed per completed transaction with a value-band breakdown.
 
-2. **The customer's in-house cost of the same risk per transaction** — Critical / T3 — the ARM sensitivity shows the gate failing if the ceiling is below the cost floor at the base dispute rate. Validation action: request trust-and-safety cost disclosure from an operator during outreach. A T1-quality answer: operations and support headcount plus budget divided by annual transaction volume, from at least one primary operator.
+2. **The customer's in-house cost of the same risk per transaction** — Critical / T3 — the ARM sensitivity shows the gate failing if customer value is below the cost floor at the base dispute rate. Validation action: request trust-and-safety cost disclosure from an operator during outreach. A T1-quality answer: operations and support headcount plus budget divided by annual transaction volume, from at least one primary operator.
 
-3. **Expected payout per claim** — High / T4 — the ARM sensitivity: if the payout doubles, the full floor rises past the ceiling. Validation action: obtain loss-ratio data from comparable legal-expense or cover products. T1-quality: actual loss ratio (claims paid over premiums earned) for a comparable product.
+3. **Expected payout per claim** — High / T4 — the ARM sensitivity: if the payout doubles, the full floor rises past willingness to pay. Validation action: obtain loss-ratio data from comparable legal-expense or cover products. T1-quality: actual loss ratio (claims paid over premiums earned) for a comparable product.
 
 These are illustrative — the audit extracts and ranks all assumptions systematically rather than selecting manually.
 

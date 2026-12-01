@@ -40,8 +40,8 @@ WHAT IT CHECKS. Exit 0 clean, 1 one or more lines refused, 2 the file cannot be 
       input is a figure the result is read against, and is not checked.
       "minus 94.5 per cent" is read as -94.5%.
   K1  KMC TRACE: removed = KMC - residual
-  K2  KMC TRACE: ceiling is at most removed, and at most the own route less the
-      residual where the route is reachable
+  K2  KMC TRACE: ceiling (the largest value that may be read) is at most removed.
+      A route the customer can use today limits nothing (RD-111, RD-120)
   K3  KMC TRACE: the KMC is a cost line named "KMC <group>", with at least two
       items, whose total is the KMC printed
 
@@ -237,9 +237,8 @@ class Record:
                 ceiling = num(m.group(7))
                 if not close_enough(kmc - resid, m.group(4)):
                     p.append((n, "K1", f"KMC TRACE {group}: removed £{removed} is not KMC £{kmc} less residual £{resid}"))
-                caps = [removed] + ([route - resid] if route is not None else [])
-                if ceiling > min(caps) + 0.5 * 10 ** (-decimals(m.group(7))) + 1e-9:
-                    p.append((n, "K2", f"KMC TRACE {group}: ceiling £{ceiling} is above £{min(caps):.2f}"))
+                if ceiling > removed + 0.5 * 10 ** (-decimals(m.group(7))) + 1e-9:
+                    p.append((n, "K2", f"KMC TRACE {group}: ceiling £{ceiling} is above the net value £{removed:.2f}"))
                 got = self.resolve(idx, f"KMC {group}")
                 if got is None:
                     p.append((n, "K3", f"KMC TRACE {group}: no cost line 'KMC {group}' gives the KMC a figure"))
